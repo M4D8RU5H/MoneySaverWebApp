@@ -1,0 +1,13 @@
+{
+  "tailwindCSS.includeLanguages": {
+    "postcss": "css",
+    "javascript": "javascript",
+    "typescript": "typescript",
+    "javascriptreact": "javascript",
+    "typescriptreact": "typescript"
+  },
+  "files.associations": {
+    "*.css": "postcss"
+  },
+  "css.validate": false
+}
