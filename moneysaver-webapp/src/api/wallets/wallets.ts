@@ -32,10 +32,10 @@ import type {
   UpdateTransactionRequest,
   UpdateWalletRequest,
   WalletResponse
-} from '.././model';
+} from '../../models/api';
 
-import { axiosInstance } from '../../axios-instance';
-import type { ErrorType } from '../../axios-instance';
+import { axiosInstance } from '../../api-instance/axios-instance';
+import type { ErrorType } from '../../api-instance/axios-instance';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];

@@ -25,17 +25,16 @@ import type {
 
 import type {
   ErrorResponse,
-  GetBudgetTransactionsParams,
   GetTransactionsParams,
   GetWalletTransactionsParams,
   PagedTransactionsResponse,
   ProblemDetails,
   RemoveTransactionsFromWalletsRequest,
   TransactionListItemResponse
-} from '.././model';
+} from '../../models/api';
 
-import { axiosInstance } from '../../axios-instance';
-import type { ErrorType } from '../../axios-instance';
+import { axiosInstance } from '../../api-instance/axios-instance';
+import type { ErrorType } from '../../api-instance/axios-instance';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
@@ -222,104 +221,6 @@ export function useGetWalletTransactions<TData = Awaited<ReturnType<typeof getWa
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetWalletTransactionsQueryOptions(walletId,params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
-
-
-
-
-/**
- * @summary Retrieves transactions (expenses) scoped to a specific budget.
- */
-export const getBudgetTransactions = (
-    budgetId: string,
-    params?: GetBudgetTransactionsParams,
- options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
-) => {
-      
-      
-      return axiosInstance<PagedTransactionsResponse>(
-      {url: `/api/users/me/budgets/${budgetId}/transactions`, method: 'GET',
-        params, signal
-    },
-      options);
-    }
-  
-
-
-
-export const getGetBudgetTransactionsQueryKey = (budgetId: string,
-    params?: GetBudgetTransactionsParams,) => {
-    return [
-    `/api/users/me/budgets/${budgetId}/transactions`, ...(params ? [params] : [])
-    ] as const;
-    }
-
-    
-export const getGetBudgetTransactionsQueryOptions = <TData = Awaited<ReturnType<typeof getBudgetTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(budgetId: string,
-    params?: GetBudgetTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetBudgetTransactionsQueryKey(budgetId,params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBudgetTransactions>>> = ({ signal }) => getBudgetTransactions(budgetId,params, requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, enabled: !!(budgetId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBudgetTransactions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetBudgetTransactionsQueryResult = NonNullable<Awaited<ReturnType<typeof getBudgetTransactions>>>
-export type GetBudgetTransactionsQueryError = ErrorType<ProblemDetails | ErrorResponse>
-
-
-export function useGetBudgetTransactions<TData = Awaited<ReturnType<typeof getBudgetTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
- budgetId: string,
-    params: undefined |  GetBudgetTransactionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetTransactions>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBudgetTransactions>>,
-          TError,
-          Awaited<ReturnType<typeof getBudgetTransactions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetBudgetTransactions<TData = Awaited<ReturnType<typeof getBudgetTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
- budgetId: string,
-    params?: GetBudgetTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetTransactions>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBudgetTransactions>>,
-          TError,
-          Awaited<ReturnType<typeof getBudgetTransactions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetBudgetTransactions<TData = Awaited<ReturnType<typeof getBudgetTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
- budgetId: string,
-    params?: GetBudgetTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Retrieves transactions (expenses) scoped to a specific budget.
- */
-
-export function useGetBudgetTransactions<TData = Awaited<ReturnType<typeof getBudgetTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
- budgetId: string,
-    params?: GetBudgetTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetBudgetTransactionsQueryOptions(budgetId,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

@@ -2,17 +2,18 @@ module.exports = {
   moneySaver: {
     output: {
       mode: 'tags-split',
-      target: './src/api/generated/moneySaver.ts',
-      schemas: './src/api/generated/model',
+      target: './src/api/moneySaver.ts',
+      schemas: './src/models/api',
       client: 'react-query',
-      httpClient: 'axios', // <--- WYMUSZENIE AXIOSA
+      httpClient: 'axios',
       clean: true,
       override: {
-        useOperationId: true, // <--- UŻYWA TWOICH NAZW (np. GetCurrencies)
+        useOperationId: true,
         mutator: {
-          path: './src/api/axios-instance.ts',
+          path: './src/api-instance/axios-instance.ts',
           name: 'axiosInstance',
-        },
+        }
+
       },
     },
     input: {

@@ -37,6 +37,3 @@ Thumbs.db
 
 # Vite
 .vite/
-
-# API Generation
-swagger.json

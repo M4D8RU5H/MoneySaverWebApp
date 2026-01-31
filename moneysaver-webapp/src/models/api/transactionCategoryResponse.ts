@@ -10,13 +10,25 @@ import type { TransactionType } from './transactionType';
  * Represents a transaction category with its visual and functional configuration.
  */
 export interface TransactionCategoryResponse {
-  /** @nullable */
+  /**
+   * Unique identifier of the transaction category.
+   * @nullable
+   */
   categoryId?: string | null;
-  /** @nullable */
+  /**
+   * The display name of the category.
+   * @nullable
+   */
   name?: string | null;
-  /** @nullable */
+  /**
+   * URL or identifier for the visual icon associated with the category.
+   * @nullable
+   */
   iconUrl?: string | null;
-  /** @nullable */
+  /**
+   * Hexadecimal color code for UI representation.
+   * @nullable
+   */
   colorHex?: string | null;
   type?: TransactionType;
 }

@@ -1,5 +1,5 @@
-import { useGetCurrencies } from '../api/generated/currencies/currencies';
-import type { GetCurrenciesQueryError } from '../api/generated/currencies/currencies';
+import { useGetCurrencies } from '../api//currencies/currencies';
+import type { GetCurrenciesQueryError } from '../api//currencies/currencies';
 
 export const CurrencyList = () => {
     const { data, isLoading, isError, error } = useGetCurrencies();
