@@ -2,18 +2,20 @@ module.exports = {
   moneySaver: {
     output: {
       mode: 'tags-split',
-      target: './src/api/moneySaver.ts',
-      schemas: './src/models/api',
+      target: './src/api/generated/moneySaver.ts',
+      schemas: './src/api/generated/models',
       client: 'react-query',
       httpClient: 'axios',
       clean: true,
       override: {
         useOperationId: true,
         mutator: {
-          path: './src/api-instance/axios-instance.ts',
+          path: './src/api/axios-instance.ts',
           name: 'axiosInstance',
-        }
-
+        },
+        modelName: function(name) {
+          return name.charAt(0).toUpperCase() + name.slice(1);
+        },
       },
     },
     input: {
