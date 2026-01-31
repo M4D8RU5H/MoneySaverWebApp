@@ -1,28 +1,20 @@
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { useLogin as useApiLogin } from "@/api/generated/auth/auth";
-import type { ErrorResponse } from "@/api/generated/models";
-import type { AxiosError } from "axios";
 
 export const useLogin = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation(["auth", "common"]);
 
   return useApiLogin({
     mutation: {
       onSuccess: (response) => {
-        // Zakładamy, że AuthenticationResponse ma pole 'token'
-        const token = response.token; 
-        
-        if (token) {
-          localStorage.setItem("token", token);
-          toast.success("Welcome back!");
+        if (response.token) {
+          localStorage.setItem("token", response.token);
+          toast.success(t("auth:login.success")); 
           navigate("/dashboard");
         }
-      },
-      onError: (error: AxiosError<ErrorResponse>) => {
-        // W .NET często błędy są w 'detail' lub 'message'
-        const message = error.response?.data?.detail || "Authentication failed";
-        toast.error(message);
       },
     },
   });

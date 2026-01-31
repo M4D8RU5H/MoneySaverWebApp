@@ -4,14 +4,32 @@ import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from "sonner";
 
-import App from './App';
-import './index.css';
+import '@/lib/i18n'; 
 
-// Inicjalizacja QueryClient - serca TanStack Query
+import App from '@/App';
+import '@/index.css';
+
+// 1. Logika automatycznego wykrywania motywu (System Preference)
+const rootElement = document.documentElement;
+const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+const applyTheme = (isDark: boolean) => {
+  if (isDark) {
+    rootElement.classList.add('dark');
+  } else {
+    rootElement.classList.remove('dark');
+  }
+};
+
+// Wywołaj na starcie
+applyTheme(darkModeMediaQuery.matches);
+
+// Słuchaj zmian w systemie (np. gdy użytkownik przełączy tryb w Windows/macOS)
+darkModeMediaQuery.addEventListener('change', (e) => applyTheme(e.matches));
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      // Profesjonalne ustawienie: nie odświeżaj danych przy każdym kliknięciu w okno
       refetchOnWindowFocus: false,
       retry: 1,
     },
@@ -23,8 +41,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <App />
-        {/* Toaster z sonner musi być w drzewie, aby widzieć powiadomienia */}
-        <Toaster position="top-right" richColors closeButton />
+        {/* Usunięcie sztywnego tła z Toastera, aby pasował do motywu */}
+        <Toaster position="top-right" richColors closeButton theme="system" />
       </BrowserRouter>
     </QueryClientProvider>
   </React.StrictMode>
