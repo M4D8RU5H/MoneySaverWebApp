@@ -1,8 +1,9 @@
-import { useState } from "react"; // Dodany hook stanu
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Loader2, Wallet, Mail, Lock, Eye, EyeOff } from "lucide-react"; // Import ikon oka
+import { Loader2, Wallet, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -18,15 +19,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 import type { LoginUserRequest } from "@/api/generated/models";
 import { useLogin } from "../hooks/use-login";
-
-const formSchema = z.object({
-  email: z.string().email({ message: "Invalid email address" }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters" }),
-}) satisfies z.ZodType<LoginUserRequest>;
+import { getErrorMessage } from "@/lib/i18n/get-error-message";
 
 export const LoginForm = () => {
+  const { t, i18n } = useTranslation("auth");
   const [showPassword, setShowPassword] = useState(false);
   const { mutate: login, isPending } = useLogin();
+
+  const formSchema = z.object({
+    email: z.string().email({ message: t("errors.validation.invalid_email") }),
+    password: z.string().min(6, { message: t("errors.validation.password_too_short") }),
+  }) satisfies z.ZodType<LoginUserRequest>;
 
   const form = useForm<LoginUserRequest>({
     resolver: zodResolver(formSchema),
@@ -34,35 +37,57 @@ export const LoginForm = () => {
   });
 
   function onSubmit(values: LoginUserRequest) {
-    login({ data: values });
+    login({ data: values }, {
+      onError: (error) => {
+        const message = getErrorMessage(error, t, i18n);
+        const apiError = (error as any)?.response?.data;
+        const firstError = apiError?.errors?.[0];
+
+        if (firstError?.propertyName) {
+          const fieldName = firstError.propertyName.toLowerCase() as keyof LoginUserRequest;
+          form.setError(fieldName, { type: "server", message });
+        } else {
+          form.setError("root", { message });
+        }
+      }
+    });
   }
 
   return (
-    <Card className="w-full sm:max-w-120 shadow-2xl border-none ring-1 ring-black/5">
+    <Card className="w-full sm:max-w-md shadow-2xl border-none bg-card text-card-foreground">
       <CardHeader className="space-y-1 text-center">
-        <div className="mx-auto bg-primary text-white p-3 rounded-2xl w-fit mb-4 shadow-lg shadow-primary/20">
+        <div className="mx-auto bg-primary text-primary-foreground p-3 rounded-2xl w-fit mb-4 shadow-lg">
           <Wallet className="h-6 w-6" />
         </div>
-        <CardTitle className="text-2xl font-bold tracking-tight">MoneySaver</CardTitle>
-        <CardDescription>Manage your wealth with precision</CardDescription>
+        <CardTitle className="text-2xl font-bold tracking-tight">
+          {t("login.title")}
+        </CardTitle>
+        <CardDescription>
+          {t("login.description")}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             
-            {/* Email Field */}
+            {form.formState.errors.root && (
+              <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm font-medium animate-in fade-in">
+                {form.formState.errors.root.message}
+              </div>
+            )}
+
             <FormField
               control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t("login.email.label")}</FormLabel>
                   <FormControl>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
                       <Input 
                         type="email" 
-                        placeholder="email@example.com" 
+                        placeholder={t("login.email.placeholder")}
                         {...field} 
                         className="pl-10 h-11" 
                       />
@@ -73,31 +98,25 @@ export const LoginForm = () => {
               )}
             />
 
-            {/* Password Field */}
             <FormField
               control={form.control}
               name="password"
               render={({ field }) => (
-                <FormItem className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <FormLabel>Password</FormLabel>
-                    <span className="text-xs text-primary hover:underline cursor-pointer font-medium">
-                      Forgot password?
-                    </span>
-                  </div>
+                <FormItem>
+                  <FormLabel>{t("login.password.label")}</FormLabel>
                   <FormControl>
                     <div className="relative">
                       <Lock className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
                       <Input 
                         type={showPassword ? "text" : "password"}
-                        placeholder="••••••" 
+                        placeholder={t("login.password.placeholder")}
                         {...field} 
                         className="pl-10 pr-10 h-11" 
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-3 text-muted-foreground hover:text-foreground transition-colors"
+                        className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
                       >
                         {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                       </button>
@@ -108,13 +127,21 @@ export const LoginForm = () => {
               )}
             />
 
-            {/* Submit Button */}
-            <div className="pt-4">
-              <Button type="submit" className="w-full h-11 text-base font-semibold" disabled={isPending}>
-                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {isPending ? "Signing in..." : "Sign In"}
-              </Button>
-            </div>
+            <Button 
+              type="submit" 
+              variant="default"
+              className="w-full h-11 text-base font-semibold mt-2" 
+              disabled={isPending}
+            >
+              {isPending ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  {t("login.signing_in")}
+                </>
+              ) : (
+                t("login.submit")
+              )}
+            </Button>
           </form>
         </Form>
       </CardContent>
