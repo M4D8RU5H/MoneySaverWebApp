@@ -1,27 +1,35 @@
-// src/api/axios-instance.ts
 import axios, { type AxiosRequestConfig, AxiosError } from 'axios';
+import { toast } from 'sonner'; 
 
-// 1. Definicja instancji
 export const AXIOS_INSTANCE = axios.create({ 
   baseURL: 'https://localhost:7101' 
 });
 
-// 2. TUTAJ DODAJESZ INTERCEPTOR
-// Reaguje on na każdą odpowiedź z serwera
 AXIOS_INSTANCE.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Jeśli serwer zwróci 401 (Unauthorized), sesja wygasła
-    if (error.response?.status === 401) {
+    const isLoginRequest = error.config?.url?.includes('/auth/login');
+    const status = error.response?.status;
+
+    if (status === 401 && !isLoginRequest) {
       localStorage.removeItem('token');
-      // Przekierowanie "twarde" działa najlepiej w interceptorach poza Reactem
       window.location.href = '/login'; 
+      return Promise.reject(error);
     }
+
+    // Global error handlig for 500 and 403 error codes
+    if (!isLoginRequest) {
+      if (status >= 500) {
+        toast.error('Błąd serwera. Spróbuj ponownie później.');
+      } else if (status === 403) {
+        toast.error('Brak uprawnień do wykonania tej akcji.');
+      }
+    }
+
     return Promise.reject(error);
   }
 );
 
-// 3. Funkcja mutatora dla Orvala
 export const axiosInstance = <T>(
   config: AxiosRequestConfig,
   options?: AxiosRequestConfig
