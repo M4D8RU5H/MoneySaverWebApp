@@ -62,12 +62,25 @@
   --primary: oklch(0.98 0 0);
   --primary-foreground: oklch(0.12 0.04 264);
   
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  /* Zmiana: Wyraźniejszy kontrast dla elementów interaktywnych */
+  --border: oklch(0.32 0.03 265);    /* Wyraźnie widoczna linia podziału */
+  --input: oklch(0.28 0.03 265);     /* Subtelniejsze od border, ale jaśniejsze od karty */
   --ring: oklch(0.98 0 0);
 
   --sidebar: oklch(0.18 0.04 265);
-  --sidebar-foreground: oklch(0.98 0 0);
+  
+  /* Rozjaśniamy napisy tylko w sidebarze */
+  --sidebar-foreground: oklch(0.90 0.02 264); 
+  
+  /* Jaśniejszy kolor dla nieaktywnych/drugorzędnych elementów w sidebarze */
+  --sidebar-muted-foreground: oklch(0.70 0.02 264); 
+
+  /* Wyraźniejsza opcja 'hover' i 'active' w sidebarze */
+  --sidebar-accent: oklch(0.30 0.04 265);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  
+  --sidebar-border: oklch(0.25 0.04 265);
+  --sidebar-primary: oklch(0.98 0 0);
 }
 
 @theme inline {
