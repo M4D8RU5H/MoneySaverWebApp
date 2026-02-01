@@ -4,7 +4,9 @@ import LoginPage from "@/pages/auth/login-page";
 import { lazy, Suspense } from "react";
 import { Loader2 } from "lucide-react";
 
+// Lazy loaded pages
 const DashboardOverview = lazy(() => import("@/pages/dashboard/dashboard-overview-page"));
+const RegisterPage = lazy(() => import("@/pages/auth/register-page"));
 
 const PageLoader = () => (
   <div className="h-full w-full flex items-center justify-center min-h-100">
@@ -16,6 +18,14 @@ export const router = createBrowserRouter([
   {
     path: "/login",
     element: <LoginPage />,
+  },
+  {
+    path: "/register",
+    element: (
+      <Suspense fallback={<PageLoader />}>
+        <RegisterPage />
+      </Suspense>
+    ),
   },
   {
     path: "/",
