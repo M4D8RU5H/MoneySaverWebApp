@@ -8,7 +8,6 @@ import type { CurrencyResponse } from './currencyResponse';
 
 /**
  * Detailed information about a specific wallet, used for detail views and edit forms.
-Provides a comprehensive overview of financial standing and visual configuration.
  */
 export interface WalletResponse {
   /**
@@ -26,20 +25,18 @@ export interface WalletResponse {
    * @nullable
    */
   description?: string | null;
-  /** The starting balance set when the wallet was created.
-This value is static and serves as the baseline for balance calculations. */
+  /** The starting balance set when the wallet was created. */
   initialBalance?: number;
-  /** The current real-time balance. 
-Calculated as: MoneySaver.Contracts.Wallets.Responses.WalletResponse.InitialBalance + Total Credits - Total Debits. */
+  /** The current real-time balance. */
   currentBalance?: number;
   currency?: CurrencyResponse;
   /**
-   * URL or identifier for the wallet's visual icon.
+   * Unique identifier of the icon representing the wallet.
    * @nullable
    */
-  iconUrl?: string | null;
+  iconKey?: string | null;
   /**
-   * Hexadecimal color code for UI themes and charts.
+   * Hexadecimal color code for UI representation.
    * @nullable
    */
   colorHex?: string | null;

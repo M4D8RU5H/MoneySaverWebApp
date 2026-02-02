@@ -7,12 +7,11 @@
 
 /**
  * Represents the data required to update an existing financial wallet.
-The wallet identifier must be provided in the request URL, not in the body.
  */
 export interface UpdateWalletRequest {
   /**
    * The updated display name of the wallet.
-   * @minLength 3
+   * @minLength 0
    * @maxLength 50
    */
   name: string;
@@ -23,16 +22,15 @@ export interface UpdateWalletRequest {
    * @nullable
    */
   description?: string | null;
-  /** The adjusted initial balance. 
-Note: Changing this value will recompute the current total balance. */
+  /** The adjusted initial balance. */
   initialBalance?: number;
   /**
-   * The updated URL or identifier for the wallet icon.
+   * Unique identifier of the icon representing the wallet.
    * @minLength 1
    */
-  iconUrl: string;
+  iconKey: string;
   /**
-   * The updated hexadecimal color code for UI representation.
+   * The updated hexadecimal color code for UI representation (e.g., #RRGGBB).
    * @minLength 1
    * @pattern ^#(?:[0-9a-fA-F]{3}){1,2}$
    */

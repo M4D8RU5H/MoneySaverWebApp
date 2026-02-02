@@ -26,7 +26,9 @@ import type {
 import type {
   CreateTransactionCategoryRequest,
   ErrorResponse,
+  GetCategoriesParams,
   ProblemDetails,
+  TransactionCategoryListResponse,
   TransactionCategoryResponse,
   UpdateTransactionCategoryRequest
 } from '.././models';
@@ -40,7 +42,8 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 /**
- * @summary Creates a new transaction category.
+ * Creates a new category for the authenticated user with a unique name within the user's context.
+ * @summary Registers a new transaction category.
  */
 export const createCategory = (
     createTransactionCategoryRequest: CreateTransactionCategoryRequest,
@@ -90,7 +93,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CreateCategoryMutationError = ErrorType<ErrorResponse | ProblemDetails>
 
     /**
- * @summary Creates a new transaction category.
+ * @summary Registers a new transaction category.
  */
 export const useCreateCategory = <TError = ErrorType<ErrorResponse | ProblemDetails>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCategory>>, TError,{data: CreateTransactionCategoryRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
@@ -103,16 +106,18 @@ export const useCreateCategory = <TError = ErrorType<ErrorResponse | ProblemDeta
       return useMutation(getCreateCategoryMutationOptions(options), queryClient);
     }
     /**
- * @summary Lists all transaction categories belonging to the authenticated user.
+ * Returns a list of all active transaction categories. Can be filtered by type (Income/Expense).
+ * @summary Retrieves all categories associated with the authenticated user.
  */
 export const getCategories = (
-    
+    params?: GetCategoriesParams,
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
       
       
-      return axiosInstance<TransactionCategoryResponse[]>(
-      {url: `/api/users/me/transaction-categories`, method: 'GET', signal
+      return axiosInstance<TransactionCategoryListResponse>(
+      {url: `/api/users/me/transaction-categories`, method: 'GET',
+        params, signal
     },
       options);
     }
@@ -120,23 +125,23 @@ export const getCategories = (
 
 
 
-export const getGetCategoriesQueryKey = () => {
+export const getGetCategoriesQueryKey = (params?: GetCategoriesParams,) => {
     return [
-    `/api/users/me/transaction-categories`
+    `/api/users/me/transaction-categories`, ...(params ? [params] : [])
     ] as const;
     }
 
     
-export const getGetCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ProblemDetails>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export const getGetCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ErrorResponse | ProblemDetails>>(params?: GetCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetCategoriesQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetCategoriesQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCategories>>> = ({ signal }) => getCategories(requestOptions, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCategories>>> = ({ signal }) => getCategories(params, requestOptions, signal);
 
       
 
@@ -146,11 +151,11 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetCategoriesQueryResult = NonNullable<Awaited<ReturnType<typeof getCategories>>>
-export type GetCategoriesQueryError = ErrorType<ProblemDetails>
+export type GetCategoriesQueryError = ErrorType<ErrorResponse | ProblemDetails>
 
 
-export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ProblemDetails>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>> & Pick<
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ErrorResponse | ProblemDetails>>(
+ params: undefined |  GetCategoriesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCategories>>,
           TError,
@@ -159,8 +164,8 @@ export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories
       >, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ProblemDetails>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>> & Pick<
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ErrorResponse | ProblemDetails>>(
+ params?: GetCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCategories>>,
           TError,
@@ -169,20 +174,20 @@ export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories
       >, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ProblemDetails>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ErrorResponse | ProblemDetails>>(
+ params?: GetCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary Lists all transaction categories belonging to the authenticated user.
+ * @summary Retrieves all categories associated with the authenticated user.
  */
 
-export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ProblemDetails>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<ErrorResponse | ProblemDetails>>(
+ params?: GetCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetCategoriesQueryOptions(options)
+  const queryOptions = getGetCategoriesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -193,7 +198,8 @@ export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories
 
 
 /**
- * @summary Retrieves a specific transaction category by its identifier.
+ * Fetch full details of a specific transaction category by its ID.
+ * @summary Retrieves detailed information about a specific category.
  */
 export const getCategory = (
     id: string,
@@ -264,7 +270,7 @@ export function useGetCategory<TData = Awaited<ReturnType<typeof getCategory>>, 
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary Retrieves a specific transaction category by its identifier.
+ * @summary Retrieves detailed information about a specific category.
  */
 
 export function useGetCategory<TData = Awaited<ReturnType<typeof getCategory>>, TError = ErrorType<ErrorResponse | ProblemDetails>>(
@@ -283,7 +289,8 @@ export function useGetCategory<TData = Awaited<ReturnType<typeof getCategory>>, 
 
 
 /**
- * @summary Updates an existing transaction category.
+ * Updates the visual (icon, color) or descriptive (name) properties of an existing category.
+ * @summary Modifies an existing transaction category.
  */
 export const updateCategory = (
     id: string,
@@ -334,7 +341,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateCategoryMutationError = ErrorType<ErrorResponse | ProblemDetails>
 
     /**
- * @summary Updates an existing transaction category.
+ * @summary Modifies an existing transaction category.
  */
 export const useUpdateCategory = <TError = ErrorType<ErrorResponse | ProblemDetails>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCategory>>, TError,{id: string;data: UpdateTransactionCategoryRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
@@ -347,9 +354,12 @@ export const useUpdateCategory = <TError = ErrorType<ErrorResponse | ProblemDeta
       return useMutation(getUpdateCategoryMutationOptions(options), queryClient);
     }
     /**
- * @summary Permanently removes a transaction category.
+ * This operation performs a **soft delete**. The category is archived to preserve 
+the integrity of existing financial reports and transaction logs.
+Archived categories cannot be assigned to new transactions.
+ * @summary Removes a transaction category from active use.
  */
-export const removeCategory = (
+export const deleteCategory = (
     id: string,
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
@@ -363,11 +373,11 @@ export const removeCategory = (
   
 
 
-export const getRemoveCategoryMutationOptions = <TError = ErrorType<ProblemDetails | ErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeCategory>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof removeCategory>>, TError,{id: string}, TContext> => {
+export const getDeleteCategoryMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCategory>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteCategory>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['removeCategory'];
+const mutationKey = ['deleteCategory'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -377,10 +387,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeCategory>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteCategory>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  removeCategory(id,requestOptions)
+          return  deleteCategory(id,requestOptions)
         }
 
 
@@ -390,21 +400,21 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type RemoveCategoryMutationResult = NonNullable<Awaited<ReturnType<typeof removeCategory>>>
+    export type DeleteCategoryMutationResult = NonNullable<Awaited<ReturnType<typeof deleteCategory>>>
     
-    export type RemoveCategoryMutationError = ErrorType<ProblemDetails | ErrorResponse>
+    export type DeleteCategoryMutationError = ErrorType<ErrorResponse | ProblemDetails>
 
     /**
- * @summary Permanently removes a transaction category.
+ * @summary Removes a transaction category from active use.
  */
-export const useRemoveCategory = <TError = ErrorType<ProblemDetails | ErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeCategory>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+export const useDeleteCategory = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCategory>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof removeCategory>>,
+        Awaited<ReturnType<typeof deleteCategory>>,
         TError,
         {id: string},
         TContext
       > => {
-      return useMutation(getRemoveCategoryMutationOptions(options), queryClient);
+      return useMutation(getDeleteCategoryMutationOptions(options), queryClient);
     }
     

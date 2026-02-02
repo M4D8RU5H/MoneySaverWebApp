@@ -39,27 +39,24 @@ export interface UpdateBudgetRequest {
   /** The updated inclusive end date of the budget period. */
   endDate: string;
   /**
-   * URL to the updated icon representing the budget.
+   * Unique identifier of the icon representing the budget.
    * @minLength 1
    */
-  iconUrl: string;
+  iconKey: string;
   /**
-   * Updated hexadecimal color code for the UI.
+   * Hexadecimal color code for UI representation.
    * @minLength 1
-   * @pattern ^#(?:[0-9a-fA-F]{3}){1,2}$
    */
   colorHex: string;
   /**
    * Complete list of wallet identifiers assigned to this budget.
 Previous assignments will be replaced.
-Must contain at least one wallet.
    * @minItems 1
    */
   walletIdsToAssign: string[];
   /**
    * Complete list of transaction category identifiers assigned to this budget.
 Previous assignments will be replaced.
-Must contain at least one category.
    * @minItems 1
    */
   transactionCategoryIdsToAssign: string[];

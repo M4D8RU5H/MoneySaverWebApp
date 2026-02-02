@@ -19,11 +19,6 @@ import type {
   UseQueryResult
 } from '@tanstack/react-query';
 
-import type {
-  ColorResult,
-  IconResult
-} from '.././models';
-
 import { axiosInstance } from '../../axios-instance';
 import type { ErrorType } from '../../axios-instance';
 
@@ -33,16 +28,16 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 /**
- * Returns a collection of icon identifiers compatible with the frontend icon library.
- * @summary Retrieves a list of all supported system icons for categories and accounts.
+ * Returns all unique icon keys compatible with the system's design language.
+ * @summary Retrieves a collection of supported icon identifiers.
  */
-export const getSupportedIcons = (
+export const getIcons = (
     
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
       
       
-      return axiosInstance<IconResult[]>(
+      return axiosInstance<string[]>(
       {url: `/api/metadata/icons`, method: 'GET', signal
     },
       options);
@@ -51,69 +46,69 @@ export const getSupportedIcons = (
 
 
 
-export const getGetSupportedIconsQueryKey = () => {
+export const getGetIconsQueryKey = () => {
     return [
     `/api/metadata/icons`
     ] as const;
     }
 
     
-export const getGetSupportedIconsQueryOptions = <TData = Awaited<ReturnType<typeof getSupportedIcons>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedIcons>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export const getGetIconsQueryOptions = <TData = Awaited<ReturnType<typeof getIcons>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getIcons>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetSupportedIconsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetIconsQueryKey();
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSupportedIcons>>> = ({ signal }) => getSupportedIcons(requestOptions, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getIcons>>> = ({ signal }) => getIcons(requestOptions, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSupportedIcons>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getIcons>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetSupportedIconsQueryResult = NonNullable<Awaited<ReturnType<typeof getSupportedIcons>>>
-export type GetSupportedIconsQueryError = ErrorType<unknown>
+export type GetIconsQueryResult = NonNullable<Awaited<ReturnType<typeof getIcons>>>
+export type GetIconsQueryError = ErrorType<unknown>
 
 
-export function useGetSupportedIcons<TData = Awaited<ReturnType<typeof getSupportedIcons>>, TError = ErrorType<unknown>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedIcons>>, TError, TData>> & Pick<
+export function useGetIcons<TData = Awaited<ReturnType<typeof getIcons>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getIcons>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getSupportedIcons>>,
+          Awaited<ReturnType<typeof getIcons>>,
           TError,
-          Awaited<ReturnType<typeof getSupportedIcons>>
+          Awaited<ReturnType<typeof getIcons>>
         > , 'initialData'
       >, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetSupportedIcons<TData = Awaited<ReturnType<typeof getSupportedIcons>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedIcons>>, TError, TData>> & Pick<
+export function useGetIcons<TData = Awaited<ReturnType<typeof getIcons>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getIcons>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getSupportedIcons>>,
+          Awaited<ReturnType<typeof getIcons>>,
           TError,
-          Awaited<ReturnType<typeof getSupportedIcons>>
+          Awaited<ReturnType<typeof getIcons>>
         > , 'initialData'
       >, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetSupportedIcons<TData = Awaited<ReturnType<typeof getSupportedIcons>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedIcons>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export function useGetIcons<TData = Awaited<ReturnType<typeof getIcons>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getIcons>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary Retrieves a list of all supported system icons for categories and accounts.
+ * @summary Retrieves a collection of supported icon identifiers.
  */
 
-export function useGetSupportedIcons<TData = Awaited<ReturnType<typeof getSupportedIcons>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedIcons>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export function useGetIcons<TData = Awaited<ReturnType<typeof getIcons>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getIcons>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetSupportedIconsQueryOptions(options)
+  const queryOptions = getGetIconsQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -124,16 +119,16 @@ export function useGetSupportedIcons<TData = Awaited<ReturnType<typeof getSuppor
 
 
 /**
- * Returns a collection of hex color codes defined for consistent branding.
- * @summary Retrieves the supported color palette for UI elements and financial categories.
+ * Returns a collection of hex codes authorized for use in the application.
+ * @summary Retrieves the authorized color palette.
  */
-export const getSupportedColors = (
+export const getColors = (
     
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
       
       
-      return axiosInstance<ColorResult[]>(
+      return axiosInstance<string[]>(
       {url: `/api/metadata/colors`, method: 'GET', signal
     },
       options);
@@ -142,69 +137,69 @@ export const getSupportedColors = (
 
 
 
-export const getGetSupportedColorsQueryKey = () => {
+export const getGetColorsQueryKey = () => {
     return [
     `/api/metadata/colors`
     ] as const;
     }
 
     
-export const getGetSupportedColorsQueryOptions = <TData = Awaited<ReturnType<typeof getSupportedColors>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedColors>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export const getGetColorsQueryOptions = <TData = Awaited<ReturnType<typeof getColors>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getColors>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetSupportedColorsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetColorsQueryKey();
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSupportedColors>>> = ({ signal }) => getSupportedColors(requestOptions, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getColors>>> = ({ signal }) => getColors(requestOptions, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSupportedColors>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getColors>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetSupportedColorsQueryResult = NonNullable<Awaited<ReturnType<typeof getSupportedColors>>>
-export type GetSupportedColorsQueryError = ErrorType<unknown>
+export type GetColorsQueryResult = NonNullable<Awaited<ReturnType<typeof getColors>>>
+export type GetColorsQueryError = ErrorType<unknown>
 
 
-export function useGetSupportedColors<TData = Awaited<ReturnType<typeof getSupportedColors>>, TError = ErrorType<unknown>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedColors>>, TError, TData>> & Pick<
+export function useGetColors<TData = Awaited<ReturnType<typeof getColors>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getColors>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getSupportedColors>>,
+          Awaited<ReturnType<typeof getColors>>,
           TError,
-          Awaited<ReturnType<typeof getSupportedColors>>
+          Awaited<ReturnType<typeof getColors>>
         > , 'initialData'
       >, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetSupportedColors<TData = Awaited<ReturnType<typeof getSupportedColors>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedColors>>, TError, TData>> & Pick<
+export function useGetColors<TData = Awaited<ReturnType<typeof getColors>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getColors>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getSupportedColors>>,
+          Awaited<ReturnType<typeof getColors>>,
           TError,
-          Awaited<ReturnType<typeof getSupportedColors>>
+          Awaited<ReturnType<typeof getColors>>
         > , 'initialData'
       >, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetSupportedColors<TData = Awaited<ReturnType<typeof getSupportedColors>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedColors>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export function useGetColors<TData = Awaited<ReturnType<typeof getColors>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getColors>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary Retrieves the supported color palette for UI elements and financial categories.
+ * @summary Retrieves the authorized color palette.
  */
 
-export function useGetSupportedColors<TData = Awaited<ReturnType<typeof getSupportedColors>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedColors>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export function useGetColors<TData = Awaited<ReturnType<typeof getColors>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getColors>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetSupportedColorsQueryOptions(options)
+  const queryOptions = getGetColorsQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

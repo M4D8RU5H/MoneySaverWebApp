@@ -7,7 +7,6 @@
 
 /**
  * Represents the data required to create a new financial budget.
-This DTO defines the contract exposed by the API for budget creation.
  */
 export interface CreateBudgetRequest {
   /**
@@ -39,25 +38,23 @@ export interface CreateBudgetRequest {
   /** The inclusive end date of the budget period. */
   endDate: string;
   /**
-   * URL to the icon representing the budget.
+   * Unique identifier of the icon representing the budget.
    * @minLength 1
    */
-  iconUrl: string;
+  iconKey: string;
   /**
    * Hexadecimal color code for UI representation.
    * @minLength 1
-   * @pattern ^#(?:[0-9a-fA-F]{3}){1,2}$
+   * @pattern ^#(?:[0-9a-fA-F]{3,4}){1,2}$
    */
   colorHex: string;
   /**
    * List of wallet identifiers to be tracked by this budget.
-Must contain at least one wallet.
    * @minItems 1
    */
   walletIdsToAssign: string[];
   /**
    * List of transaction category identifiers to be included in this budget.
-Must contain at least one category.
    * @minItems 1
    */
   transactionCategoryIdsToAssign: string[];

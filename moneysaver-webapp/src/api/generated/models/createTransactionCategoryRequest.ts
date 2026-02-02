@@ -8,7 +8,6 @@ import type { TransactionType } from './transactionType';
 
 /**
  * Represents the data required to create a new transaction category.
-The unique identifier is generated automatically by the system.
  */
 export interface CreateTransactionCategoryRequest {
   /**
@@ -18,14 +17,12 @@ export interface CreateTransactionCategoryRequest {
    */
   name: string;
   /**
-   * URL or identifier for the visual icon associated with the category.
-   * @minLength 0
-   * @maxLength 200
+   * Unique identifier of the icon representing the category.
+   * @minLength 1
    */
-  iconUrl: string;
+  iconKey: string;
   /**
-   * Hexadecimal color code for UI representation.
-Must be in the format '#RRGGBB'.
+   * Hexadecimal color code for UI representation (e.g., #RRGGBB).
    * @minLength 1
    * @pattern ^#(?:[0-9a-fA-F]{3}){1,2}$
    */

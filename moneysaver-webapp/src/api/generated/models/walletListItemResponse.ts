@@ -26,10 +26,10 @@ calculated as InitialBalance + Sum(Transactions). */
   currentBalance?: number;
   currency?: CurrencyResponse;
   /**
-   * URL or identifier for the visual icon associated with the wallet.
+   * Unique identifier of the icon representing the wallet.
    * @nullable
    */
-  iconUrl?: string | null;
+  iconKey?: string | null;
   /**
    * Hexadecimal color code for UI representation and themes.
    * @nullable
