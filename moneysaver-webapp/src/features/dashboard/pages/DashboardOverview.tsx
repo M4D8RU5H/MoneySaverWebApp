@@ -51,7 +51,11 @@ export const DashboardOverview = () => {
           amount={cashFlow?.expense.formattedValue ?? "0.00"} 
           changePercentage={cashFlow?.expense.changePercentage} 
           changeDescription="vs poprzed. mies."
-          trend={cashFlow?.expense.trend === 'up' ? 'down' : 'up'} 
+          trend={
+            cashFlow?.expense.trend === 'up' ? 'down' : 
+            cashFlow?.expense.trend === 'down' ? 'up' : 
+            'neutral'
+          } 
           icon={ArrowDownRight} 
           isLoading={isLoading}
         />
