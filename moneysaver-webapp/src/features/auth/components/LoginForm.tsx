@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { AuthCard } from "./AuthCard";
-import { useLoginForm } from "../hooks/use-login-form";
+import { useLoginForm } from "../hooks/useLoginForm";
 
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);

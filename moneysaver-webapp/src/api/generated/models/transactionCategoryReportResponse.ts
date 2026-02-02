@@ -20,7 +20,7 @@ export interface TransactionCategoryReportResponse {
   items?: TransactionCategoryReportItemResponse[] | null;
   /** The total monetary amount of all transactions included in the report. */
   totalAmount?: number;
-  commonCurrency?: CurrencyResponse;
+  currency?: CurrencyResponse;
   /** The start date (inclusive) of the reporting period. */
   fromDate?: string;
   /** The end date (inclusive) of the reporting period. */

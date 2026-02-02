@@ -1,4 +1,3 @@
-// src/features/auth/components/RegisterForm.tsx
 import { useState } from "react";
 import { Loader2, Mail, Lock, Eye, EyeOff, Coins } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -22,13 +21,11 @@ import {
 } from "@/components/ui/select";
 
 import { AuthCard } from "./AuthCard";
-import { useRegisterForm } from "../hooks/use-register-form";
-import { useSupportedCurrencies } from "@/features/currencies";
+import { useRegisterForm } from "../hooks/useRegisterForm";
 
 export const RegisterForm = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const { form, handleFormSubmit, isRegistering, t } = useRegisterForm();
-  const { options: currencyOptions, isLoading: isLoadingCurrencies } = useSupportedCurrencies();
+  const { form, onSubmit, isRegistering, isLoadingCurrencies, currencyOptions, t } = useRegisterForm();
 
   return (
     <AuthCard 
@@ -37,7 +34,7 @@ export const RegisterForm = () => {
       errors={form.formState.errors}
     >
       <Form {...form}>
-        <form onSubmit={handleFormSubmit} className="space-y-4">
+        <form onSubmit={onSubmit} className="space-y-4">
           
           <FormField
             control={form.control}
@@ -49,6 +46,57 @@ export const RegisterForm = () => {
                   <div className="relative">
                     <Mail className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
                     <Input {...field} placeholder={t("register.email.placeholder")} className="pl-10 h-11" />
+                  </div>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("register.password.label")}</FormLabel>
+                <FormControl>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
+                    <Input 
+                      type={showPassword ? "text" : "password"} 
+                      placeholder={t("register.password.placeholder")}
+                      {...field} 
+                      className="pl-10 pr-10 h-11" 
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
+                    >
+                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                    </button>
+                  </div>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="confirmPassword"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("register.confirm_password.label")}</FormLabel>
+                <FormControl>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
+                    <Input 
+                      type={showPassword ? "text" : "password"} 
+                      placeholder={t("register.confirm_password.placeholder")}
+                      {...field} 
+                      className="pl-10 h-11" 
+                    />
                   </div>
                 </FormControl>
                 <FormMessage />
@@ -75,7 +123,7 @@ export const RegisterForm = () => {
                       </div>
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent className="bg-popover z-50">
+                  <SelectContent>
                     {currencyOptions.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
                         {option.label}
@@ -86,72 +134,15 @@ export const RegisterForm = () => {
                 <FormMessage />
               </FormItem>
             )}
-          />
-
-          <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>{t("register.password.label")}</FormLabel>
-                <FormControl>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
-                    <Input 
-                      type={showPassword ? "text" : "password"} 
-                      placeholder={t("register.password.placeholder")}
-                      {...field} 
-                      className="pl-10 pr-10 h-11" 
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-3 text-muted-foreground hover:text-foreground shadow-none"
-                    >
-                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                    </button>
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="confirmPassword"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>{t("register.confirm_password.label")}</FormLabel>
-                <FormControl>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
-                    <Input 
-                      type={showPassword ? "text" : "password"} 
-                      placeholder={t("register.confirm_password.placeholder")}
-                      {...field} 
-                      className="pl-10 pr-10 h-11" 
-                    />
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          />          
 
           <Button 
             type="submit" 
             className="w-full h-11 text-base font-semibold mt-2" 
             disabled={isRegistering || isLoadingCurrencies}
           >
-            {isRegistering ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                {t("register.submitting")}
-              </>
-            ) : (
-              t("register.submit")
-            )}
+            {isRegistering && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {isRegistering ? t("register.submitting") : t("register.submit")}
           </Button>
 
           <p className="text-center text-sm text-muted-foreground mt-4">

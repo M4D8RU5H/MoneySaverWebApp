@@ -3,40 +3,26 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useTranslation } from "react-i18next";
-import { useRegister } from "./use-register";
+import { useLogin } from "./useLgin";
 import { getErrorMessage } from "@/lib/i18n/get-error-message";
-import type { RegisterUserRequest } from "@/api/generated/models";
+import type { LoginUserRequest } from "@/api/generated/models";
 
-export const useRegisterForm = () => {
+export const useLoginForm = () => {
   const { t, i18n } = useTranslation("auth");
-  const { mutate: register, isPending: isRegistering } = useRegister();
+  const { mutate: login, isPending } = useLogin();
 
   const formSchema = useMemo(() => z.object({
     email: z.email({ message: t("errors.validation.invalid_email") }),
-    currencyCode: z.string().min(1, { message: t("errors.validation.invalid_currency") }),
     password: z.string().min(6, { message: t("errors.validation.password_too_short") }),
-    confirmPassword: z.string(),
-  }).refine((data) => data.password === data.confirmPassword, {
-    message: t("errors.user.password.mismatch"),
-    path: ["confirmPassword"],
   }), [t]);
 
-  type RegisterFormValues = z.infer<typeof formSchema>;
-
-  const form = useForm<RegisterFormValues>({
+  const form = useForm<LoginUserRequest>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: "",
-      currencyCode: "PLN",
-      password: "",
-      confirmPassword: "",
-    },
+    defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit = (values: RegisterFormValues) => {
-    const { confirmPassword, ...registerRequest } = values;
-    
-    register({ data: registerRequest as RegisterUserRequest }, {
+  const onSubmit = (values: LoginUserRequest) => {
+    login({ data: values }, {
       onError: (error: any) => {
         const apiData = error?.response?.data;
         const apiErrors = apiData?.errors;
@@ -45,7 +31,7 @@ export const useRegisterForm = () => {
         if (Array.isArray(apiErrors) && apiErrors.length > 0) {
           apiErrors.forEach((err: any) => {
             const fieldName = err.propertyName 
-              ? (err.propertyName.charAt(0).toLowerCase() + err.propertyName.slice(1)) as keyof RegisterFormValues
+              ? (err.propertyName.charAt(0).toLowerCase() + err.propertyName.slice(1)) as keyof LoginUserRequest
               : null;
 
             if (fieldName && fieldName in form.getValues()) {
@@ -63,8 +49,8 @@ export const useRegisterForm = () => {
 
   return {
     form,
-    handleFormSubmit: form.handleSubmit(onSubmit),
-    isRegistering,
+    handleFormSubmit: form.handleSubmit(onSubmit), 
+    isPending,
     t,
     errors: form.formState.errors,
   };

@@ -1,1 +1,1 @@
-export * from "./hooks/use-supported-currencies";
+export * from "./hooks/useSupportedCurrencies";
