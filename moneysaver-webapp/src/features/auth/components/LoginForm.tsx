@@ -17,18 +17,15 @@ import { useLoginForm } from "../hooks/useLoginForm";
 
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
-  // Destrukturyzujemy handleFormSubmit, który jest już opakowany w form.handleSubmit
   const { form, handleFormSubmit, isPending, t } = useLoginForm();
 
   return (
     <AuthCard 
       title={t("login.title")} 
       description={t("login.description")}
-      // Przekazujemy błędy bezpośrednio ze stanu formularza
       errors={form.formState.errors}
     >
       <Form {...form}>
-        {/* Używamy handleFormSubmit wyciągniętego z hooka */}
         <form onSubmit={handleFormSubmit} className="space-y-4">
           
           <FormField
