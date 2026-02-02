@@ -4,6 +4,7 @@
  * MoneySaver.API
  * OpenAPI spec version: 1.0
  */
+import type { CurrencyResponse } from './currencyResponse';
 
 /**
  * Represents a cash flow summary report for a specified time period.
@@ -15,6 +16,7 @@ export interface CashFlowReportResponse {
   totalExpense?: number;
   /** The net cash flow calculated as total income minus total expense. */
   netCashFlow?: number;
+  currency?: CurrencyResponse;
   /** The start date (inclusive) of the reporting period. */
   fromDate?: string;
   /** The end date (inclusive) of the reporting period. */

@@ -133,6 +133,69 @@ export function useGetTransactions<TData = Awaited<ReturnType<typeof getTransact
 
 
 /**
+ * @summary Performs a bulk deletion of multiple transactions across wallets.
+ */
+export const removeTransactions = (
+    removeTransactionsFromWalletsRequest: RemoveTransactionsFromWalletsRequest,
+ options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return axiosInstance<void>(
+      {url: `/api/users/me/transactions`, method: 'DELETE',
+      headers: {'Content-Type': 'application/json', },
+      data: removeTransactionsFromWalletsRequest, signal
+    },
+      options);
+    }
+  
+
+
+export const getRemoveTransactionsMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeTransactions>>, TError,{data: RemoveTransactionsFromWalletsRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeTransactions>>, TError,{data: RemoveTransactionsFromWalletsRequest}, TContext> => {
+
+const mutationKey = ['removeTransactions'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeTransactions>>, {data: RemoveTransactionsFromWalletsRequest}> = (props) => {
+          const {data} = props ?? {};
+
+          return  removeTransactions(data,requestOptions)
+        }
+
+
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemoveTransactionsMutationResult = NonNullable<Awaited<ReturnType<typeof removeTransactions>>>
+    export type RemoveTransactionsMutationBody = RemoveTransactionsFromWalletsRequest
+    export type RemoveTransactionsMutationError = ErrorType<ErrorResponse | ProblemDetails>
+
+    /**
+ * @summary Performs a bulk deletion of multiple transactions across wallets.
+ */
+export const useRemoveTransactions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeTransactions>>, TError,{data: RemoveTransactionsFromWalletsRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof removeTransactions>>,
+        TError,
+        {data: RemoveTransactionsFromWalletsRequest},
+        TContext
+      > => {
+      return useMutation(getRemoveTransactionsMutationOptions(options), queryClient);
+    }
+    /**
  * @summary Retrieves transactions scoped to a specific wallet.
  */
 export const getWalletTransactions = (
@@ -327,67 +390,3 @@ export function useGetTransaction<TData = Awaited<ReturnType<typeof getTransacti
 
 
 
-/**
- * @summary Performs a bulk deletion of multiple transactions across wallets.
- */
-export const bulkRemoveTransactions = (
-    removeTransactionsFromWalletsRequest: RemoveTransactionsFromWalletsRequest,
- options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
-) => {
-      
-      
-      return axiosInstance<void>(
-      {url: `/api/users/me/transactions/bulk-remove`, method: 'DELETE',
-      headers: {'Content-Type': 'application/json', },
-      data: removeTransactionsFromWalletsRequest, signal
-    },
-      options);
-    }
-  
-
-
-export const getBulkRemoveTransactionsMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bulkRemoveTransactions>>, TError,{data: RemoveTransactionsFromWalletsRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof bulkRemoveTransactions>>, TError,{data: RemoveTransactionsFromWalletsRequest}, TContext> => {
-
-const mutationKey = ['bulkRemoveTransactions'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bulkRemoveTransactions>>, {data: RemoveTransactionsFromWalletsRequest}> = (props) => {
-          const {data} = props ?? {};
-
-          return  bulkRemoveTransactions(data,requestOptions)
-        }
-
-
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type BulkRemoveTransactionsMutationResult = NonNullable<Awaited<ReturnType<typeof bulkRemoveTransactions>>>
-    export type BulkRemoveTransactionsMutationBody = RemoveTransactionsFromWalletsRequest
-    export type BulkRemoveTransactionsMutationError = ErrorType<ErrorResponse | ProblemDetails>
-
-    /**
- * @summary Performs a bulk deletion of multiple transactions across wallets.
- */
-export const useBulkRemoveTransactions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bulkRemoveTransactions>>, TError,{data: RemoveTransactionsFromWalletsRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof bulkRemoveTransactions>>,
-        TError,
-        {data: RemoveTransactionsFromWalletsRequest},
-        TContext
-      > => {
-      return useMutation(getBulkRemoveTransactionsMutationOptions(options), queryClient);
-    }
-    

@@ -31,7 +31,8 @@ import type {
   TransactionListItemResponse,
   UpdateTransactionRequest,
   UpdateWalletRequest,
-  WalletResponse
+  WalletResponse,
+  WalletTotalBalanceResponse
 } from '.././models';
 
 import { axiosInstance } from '../../axios-instance';
@@ -601,4 +602,95 @@ export const useRemoveWallet = <TError = ErrorType<ErrorResponse | ProblemDetail
       > => {
       return useMutation(getRemoveWalletMutationOptions(options), queryClient);
     }
+    /**
+ * Balances from multiple wallets are aggregated and converted into the user's primary currency.
+Useful for high-level dashboard overviews.
+ * @summary Calculates the total balance across all wallets belonging to the authenticated user.
+ */
+export const getTotalBalance = (
     
+ options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return axiosInstance<WalletTotalBalanceResponse>(
+      {url: `/api/users/me/wallets/total-balance`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getGetTotalBalanceQueryKey = () => {
+    return [
+    `/api/users/me/wallets/total-balance`
+    ] as const;
+    }
+
+    
+export const getGetTotalBalanceQueryOptions = <TData = Awaited<ReturnType<typeof getTotalBalance>>, TError = ErrorType<ProblemDetails>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTotalBalance>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTotalBalanceQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTotalBalance>>> = ({ signal }) => getTotalBalance(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTotalBalance>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetTotalBalanceQueryResult = NonNullable<Awaited<ReturnType<typeof getTotalBalance>>>
+export type GetTotalBalanceQueryError = ErrorType<ProblemDetails>
+
+
+export function useGetTotalBalance<TData = Awaited<ReturnType<typeof getTotalBalance>>, TError = ErrorType<ProblemDetails>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTotalBalance>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTotalBalance>>,
+          TError,
+          Awaited<ReturnType<typeof getTotalBalance>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetTotalBalance<TData = Awaited<ReturnType<typeof getTotalBalance>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTotalBalance>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTotalBalance>>,
+          TError,
+          Awaited<ReturnType<typeof getTotalBalance>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetTotalBalance<TData = Awaited<ReturnType<typeof getTotalBalance>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTotalBalance>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Calculates the total balance across all wallets belonging to the authenticated user.
+ */
+
+export function useGetTotalBalance<TData = Awaited<ReturnType<typeof getTotalBalance>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTotalBalance>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetTotalBalanceQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+

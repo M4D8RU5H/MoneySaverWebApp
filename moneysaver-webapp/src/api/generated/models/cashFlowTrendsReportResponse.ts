@@ -4,6 +4,7 @@
  * MoneySaver.API
  * OpenAPI spec version: 1.0
  */
+import type { CurrencyResponse } from './currencyResponse';
 import type { TrendGranularity } from './trendGranularity';
 import type { TrendPointResponse } from './trendPointResponse';
 
@@ -23,6 +24,7 @@ Each point corresponds to a day, week, or month depending on MoneySaver.Contract
   totalExpense?: number;
   /** The net cash flow (TotalIncome - TotalExpense) over the reporting period. */
   totalNet?: number;
+  currency?: CurrencyResponse;
   /** The start date (inclusive) of the reporting period. */
   fromDate?: string;
   /** The end date (inclusive) of the reporting period. */

@@ -26,6 +26,7 @@ import type {
 import type {
   BudgetListResponse,
   BudgetResponse,
+  BudgetsSummaryResponse,
   CreateBudgetRequest,
   ErrorResponse,
   GetBudgetTransactionsParams,
@@ -414,6 +415,98 @@ export const useRemoveBudget = <TError = ErrorType<ErrorResponse | ProblemDetail
       return useMutation(getRemoveBudgetMutationOptions(options), queryClient);
     }
     /**
+ * Provides aggregated totals including limits and spent amounts converted to the user's common currency. 
+Use this for dashboard high-level overviews.
+ * @summary Retrieves a financial summary of all budgets for the authenticated user.
+ */
+export const getBudgetsSummary = (
+    
+ options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return axiosInstance<BudgetsSummaryResponse>(
+      {url: `/api/users/me/budgets/summary`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getGetBudgetsSummaryQueryKey = () => {
+    return [
+    `/api/users/me/budgets/summary`
+    ] as const;
+    }
+
+    
+export const getGetBudgetsSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetBudgetsSummaryQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBudgetsSummary>>> = ({ signal }) => getBudgetsSummary(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetBudgetsSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getBudgetsSummary>>>
+export type GetBudgetsSummaryQueryError = ErrorType<ProblemDetails>
+
+
+export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBudgetsSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getBudgetsSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBudgetsSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getBudgetsSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Retrieves a financial summary of all budgets for the authenticated user.
+ */
+
+export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetBudgetsSummaryQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+/**
  * @summary Retrieves transactions (expenses) scoped to a specific budget.
  */
 export const getBudgetTransactions = (
