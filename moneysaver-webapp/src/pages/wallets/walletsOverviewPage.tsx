@@ -1,0 +1,5 @@
+import { WalletsOverview } from "@/features/wallets/pages/WalletsOverview";
+
+export default function WalletOverviewPage() {
+    return <WalletsOverview />;
+}

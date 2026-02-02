@@ -11,26 +11,53 @@ import type { CurrencyResponse } from './currencyResponse';
  * Represents a detailed view of a financial budget, including tracking of expenditures and assigned resources.
  */
 export interface BudgetResponse {
-  /** @nullable */
+  /**
+   * Unique identifier of the budget.
+   * @nullable
+   */
   budgetId?: string | null;
-  /** @nullable */
+  /**
+   * The name of the budget.
+   * @nullable
+   */
   name?: string | null;
-  /** @nullable */
+  /**
+   * An optional detailed description of the budget's purpose.
+   * @nullable
+   */
   description?: string | null;
+  /** The maximum amount of money allocated for this budget. */
   limit?: number;
+  /** Current total of expenditures linked to this budget. */
   spentAmount?: number;
+  /** The amount remaining until the budget limit is reached. */
   remainingAmount?: number;
+  /** Spending progress expressed as a percentage (0-100+). */
   spentPercentage?: number;
   currency?: CurrencyResponse;
+  /** The beginning date of the budget's validity period. */
   startDate?: string;
+  /** The expiration date of the budget's validity period. */
   endDate?: string;
-  /** @nullable */
-  iconUrl?: string | null;
-  /** @nullable */
+  /**
+   * Unique identifier of the icon representing the budget.
+   * @nullable
+   */
+  iconKey?: string | null;
+  /**
+   * Hexadecimal color code for UI representation.
+   * @nullable
+   */
   colorHex?: string | null;
   status?: BudgetStatus;
-  /** @nullable */
+  /**
+   * List of wallet identifiers whose transactions contribute to this budget.
+   * @nullable
+   */
   assignedWalletIds?: string[] | null;
-  /** @nullable */
+  /**
+   * List of category identifiers included in this budget's tracking.
+   * @nullable
+   */
   assignedTransactionCategoryIds?: string[] | null;
 }

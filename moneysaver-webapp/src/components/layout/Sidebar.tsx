@@ -7,10 +7,11 @@ const NAVIGATION_GROUPS = [
   {
     title: "menu",
     items: [
-      { icon: LayoutDashboard, label: "dashboard", path: "/dashboard" },
-      { icon: Wallet, label: "wallets", path: "/wallets" },
-      { icon: ArrowLeftRight, label: "transactions", path: "/transactions" },
-      { icon: PieChart, label: "budgets", path: "/budgets" },
+      { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
+      { icon: ArrowLeftRight, label: "Transactions", path: "/transactions" },
+      { icon: Wallet, label: "Wallets", path: "/wallets" },
+      { icon: PieChart, label: "Budgets", path: "/budgets" },
+      { icon: PieChart, label: "Kategorie transakcji", path: "/transaction-categories" },
     ]
   },
   {

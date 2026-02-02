@@ -19,20 +19,17 @@ export interface TransactionCategoryReportItemResponse {
    * @nullable
    */
   categoryName?: string | null;
-  /** The total monetary amount of all transactions assigned to this category
-within the report scope. */
+  /** The total monetary amount of all transactions assigned to this category. */
   amount?: number;
-  /** The percentage share of this category relative to the total amount
-of all categories in the report. */
+  /** The percentage share of this category relative to the total amount (0-100). */
   percentage?: number;
   /**
-   * The URL or identifier of the icon associated with this category,
-intended for UI representation.
+   * Unique identifier of the icon representing the category.
    * @nullable
    */
-  iconUrl?: string | null;
+  iconKey?: string | null;
   /**
-   * The hexadecimal color code used to visually represent the category in charts and reports.
+   * The hexadecimal color code used for UI charts and representation.
    * @nullable
    */
   colorHex?: string | null;

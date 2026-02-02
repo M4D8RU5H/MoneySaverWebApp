@@ -7,12 +7,11 @@
 
 /**
  * Represents the data required to create a new financial wallet.
-The unique identifier is generated automatically by the system.
  */
 export interface CreateWalletRequest {
   /**
    * The display name of the wallet.
-   * @minLength 3
+   * @minLength 0
    * @maxLength 50
    */
   name: string;
@@ -32,12 +31,12 @@ export interface CreateWalletRequest {
   /** The starting amount of money in the wallet at the time of creation. */
   initialBalance?: number;
   /**
-   * URL or identifier for the visual icon associated with the wallet.
+   * Unique identifier of the icon representing the wallet.
    * @minLength 1
    */
-  iconUrl: string;
+  iconKey: string;
   /**
-   * Hexadecimal color code for UI representation and themes.
+   * Hexadecimal color code for UI representation (e.g., #RRGGBB).
    * @minLength 1
    * @pattern ^#(?:[0-9a-fA-F]{3}){1,2}$
    */

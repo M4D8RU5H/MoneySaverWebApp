@@ -11,20 +11,38 @@ import type { CurrencyResponse } from './currencyResponse';
  * Represents a summary of a budget for list-view displays, including spending progress.
  */
 export interface BudgetListItemResponse {
-  /** @nullable */
+  /**
+   * Unique identifier of the budget.
+   * @nullable
+   */
   budgetId?: string | null;
-  /** @nullable */
+  /**
+   * The display name of the budget.
+   * @nullable
+   */
   name?: string | null;
+  /** The total amount allowed for this budget period. */
   limit?: number;
+  /** The total amount spent from assigned wallets in selected categories. */
   spentAmount?: number;
+  /** The amount remaining until the limit is reached. */
   remainingAmount?: number;
+  /** Spending progress expressed as a percentage (0-100+). */
   spentPercentage?: number;
   currency?: CurrencyResponse;
+  /** Start date of the budget period. */
   startDate?: string;
+  /** End date of the budget period. */
   endDate?: string;
-  /** @nullable */
-  iconUrl?: string | null;
-  /** @nullable */
+  /**
+   * Unique identifier of the icon representing the budget.
+   * @nullable
+   */
+  iconKey?: string | null;
+  /**
+   * Hexadecimal color code for UI representation.
+   * @nullable
+   */
   colorHex?: string | null;
   status?: BudgetStatus;
 }

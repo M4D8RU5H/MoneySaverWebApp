@@ -1,12 +1,13 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import LoginPage from "@/pages/auth/login-page"; 
+import LoginPage from "@/pages/auth/loginPage"; 
 import { lazy, Suspense } from "react";
 import { Loader2 } from "lucide-react";
 
 // Lazy loaded pages
-const DashboardOverview = lazy(() => import("@/pages/dashboard/dashboard-overview-page"));
-const RegisterPage = lazy(() => import("@/pages/auth/register-page"));
+const RegisterPage = lazy(() => import("@/pages/auth/registerPage"));
+const DashboardOverviewPage = lazy(() => import("@/pages/dashboard/dashboardOverviewPage"));
+const WalletOverviewPage = lazy(() => import("@/pages/wallets/walletsOverviewPage"));
 
 const PageLoader = () => (
   <div className="h-full w-full flex items-center justify-center min-h-100">
@@ -39,7 +40,15 @@ export const router = createBrowserRouter([
         path: "dashboard",
         element: (
           <Suspense fallback={<PageLoader />}>
-            <DashboardOverview />
+            <DashboardOverviewPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "wallets",
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <WalletOverviewPage />
           </Suspense>
         ),
       },

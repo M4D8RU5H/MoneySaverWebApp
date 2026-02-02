@@ -7,7 +7,6 @@
 
 /**
  * Represents the data required to update an existing transaction category.
-The category identifier should be provided in the request URL.
  */
 export interface UpdateTransactionCategoryRequest {
   /**
@@ -17,14 +16,12 @@ export interface UpdateTransactionCategoryRequest {
    */
   name: string;
   /**
-   * The updated URL or identifier for the category icon.
-   * @minLength 0
-   * @maxLength 200
+   * Unique identifier of the icon representing the category.
+   * @minLength 1
    */
-  iconUrl: string;
+  iconKey: string;
   /**
-   * The updated hexadecimal color code for UI representation.
-Must be in the format '#RRGGBB'.
+   * The updated hexadecimal color code for UI representation (e.g., #RRGGBB).
    * @minLength 1
    * @pattern ^#(?:[0-9a-fA-F]{3}){1,2}$
    */

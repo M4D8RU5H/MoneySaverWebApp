@@ -36,7 +36,7 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 /**
  * @summary Retrieves a list of all supported currencies in the system.
  */
-export const getCurrencies = (
+export const getSupportedCurrencies = (
     
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
@@ -51,69 +51,69 @@ export const getCurrencies = (
 
 
 
-export const getGetCurrenciesQueryKey = () => {
+export const getGetSupportedCurrenciesQueryKey = () => {
     return [
     `/api/currencies`
     ] as const;
     }
 
     
-export const getGetCurrenciesQueryOptions = <TData = Awaited<ReturnType<typeof getCurrencies>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrencies>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export const getGetSupportedCurrenciesQueryOptions = <TData = Awaited<ReturnType<typeof getSupportedCurrencies>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedCurrencies>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetCurrenciesQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetSupportedCurrenciesQueryKey();
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCurrencies>>> = ({ signal }) => getCurrencies(requestOptions, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSupportedCurrencies>>> = ({ signal }) => getSupportedCurrencies(requestOptions, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCurrencies>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSupportedCurrencies>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetCurrenciesQueryResult = NonNullable<Awaited<ReturnType<typeof getCurrencies>>>
-export type GetCurrenciesQueryError = ErrorType<unknown>
+export type GetSupportedCurrenciesQueryResult = NonNullable<Awaited<ReturnType<typeof getSupportedCurrencies>>>
+export type GetSupportedCurrenciesQueryError = ErrorType<unknown>
 
 
-export function useGetCurrencies<TData = Awaited<ReturnType<typeof getCurrencies>>, TError = ErrorType<unknown>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrencies>>, TError, TData>> & Pick<
+export function useGetSupportedCurrencies<TData = Awaited<ReturnType<typeof getSupportedCurrencies>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedCurrencies>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCurrencies>>,
+          Awaited<ReturnType<typeof getSupportedCurrencies>>,
           TError,
-          Awaited<ReturnType<typeof getCurrencies>>
+          Awaited<ReturnType<typeof getSupportedCurrencies>>
         > , 'initialData'
       >, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCurrencies<TData = Awaited<ReturnType<typeof getCurrencies>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrencies>>, TError, TData>> & Pick<
+export function useGetSupportedCurrencies<TData = Awaited<ReturnType<typeof getSupportedCurrencies>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedCurrencies>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getCurrencies>>,
+          Awaited<ReturnType<typeof getSupportedCurrencies>>,
           TError,
-          Awaited<ReturnType<typeof getCurrencies>>
+          Awaited<ReturnType<typeof getSupportedCurrencies>>
         > , 'initialData'
       >, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCurrencies<TData = Awaited<ReturnType<typeof getCurrencies>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrencies>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export function useGetSupportedCurrencies<TData = Awaited<ReturnType<typeof getSupportedCurrencies>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedCurrencies>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * @summary Retrieves a list of all supported currencies in the system.
  */
 
-export function useGetCurrencies<TData = Awaited<ReturnType<typeof getCurrencies>>, TError = ErrorType<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrencies>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+export function useGetSupportedCurrencies<TData = Awaited<ReturnType<typeof getSupportedCurrencies>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSupportedCurrencies>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetCurrenciesQueryOptions(options)
+  const queryOptions = getGetSupportedCurrenciesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

@@ -21,10 +21,10 @@ export interface TransactionCategoryResponse {
    */
   name?: string | null;
   /**
-   * URL or identifier for the visual icon associated with the category.
+   * Unique identifier of the icon representing the category.
    * @nullable
    */
-  iconUrl?: string | null;
+  iconKey?: string | null;
   /**
    * Hexadecimal color code for UI representation.
    * @nullable
