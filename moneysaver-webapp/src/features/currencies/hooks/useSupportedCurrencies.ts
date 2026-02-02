@@ -1,36 +1,26 @@
-import { useMemo } from "react";
-import { useGetCurrencies } from "@/api/generated/currencies/currencies";
+import { useGetSupportedCurrencies } from "@/api/generated/currencies/currencies";
+import { type CurrencyListResponse, type CurrencyListItemResponse } from "@/api/generated/models";
+import { type UseQueryResult } from "@tanstack/react-query";
 
-export interface CurrencyOption {
-  value: string;
-  label: string;
-  symbol: string;
-}
+export type UseSupportedCurrenciesResult = UseQueryResult<CurrencyListResponse, Error>;
 
-export const useSupportedCurrencies = () => {
-  const { data, isLoading, error } = useGetCurrencies();
-
-  const options = useMemo<CurrencyOption[]>(() => {
-    const currencyList = data?.currencies ?? [];
-
-    return currencyList
-      .filter((c): c is typeof c & { code: string } => !!c.code) 
-      .map((c) => ({
-        value: c.code,
-        label: `${c.code} - ${c.description ?? ""}`,
-        symbol: c.symbol ?? "",
-      }))
-      .sort((a, b) => {
-        if (a.value === "PLN") return -1;
-        if (b.value === "PLN") return 1;
-        return a.label.localeCompare(b.label);
-      });
-  }, [data]);
-
-  return {
-    options,
-    isLoading,
-    error,
-    hasData: options.length > 0,
-  };
+export const useSupportedCurrencies = (
+  options?: Parameters<typeof useGetSupportedCurrencies>[0]
+): UseSupportedCurrenciesResult => {
+  return useGetSupportedCurrencies({
+    ...options,
+    query: {
+      ...options?.query,
+      select: (data: CurrencyListResponse): CurrencyListResponse => ({
+        ...data,
+        currencies: (data.currencies ?? [])
+          .filter((c): c is CurrencyListItemResponse & { code: string } => !!c.code)
+          .sort((a, b) => {
+            if (a.code === "PLN") return -1;
+            if (b.code === "PLN") return 1;
+            return a.code.localeCompare(b.code);
+          }),
+      }),
+    },
+  }) as UseSupportedCurrenciesResult;
 };
