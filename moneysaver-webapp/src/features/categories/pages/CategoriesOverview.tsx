@@ -19,10 +19,10 @@ export const CategoriesOverview = () => {
             {t("overview.subtitle")}
           </p>
         </div>
-        <Button className="font-bold gap-2 self-start sm:self-center shadow-lg shadow-primary/20">
-          <Plus className="size-5 stroke-3" />
-          {t("overview.actions.add")}
-        </Button>
+          <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20  h-11 px-5">
+            <Plus className="size-5 stroke-3" />
+            {t("overview.actions.add")}
+          </Button>
       </div>
 
       <Tabs defaultValue={TransactionType.Expense} className="w-full space-y-6">
