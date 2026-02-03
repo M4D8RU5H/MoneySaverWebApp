@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import plAuth from '@/locales/pl/auth.json';
+import plTransactions from '@/locales/pl/transactions.json';
 import plWallets from '@/locales/pl/wallets.json'; 
 import plCategories from '@/locales/pl/categories.json';
 
@@ -13,6 +14,7 @@ i18n
     resources: {
       pl: { 
         auth: plAuth,
+        transactions: plTransactions,
         wallets: plWallets,
         categories: plCategories
       }
