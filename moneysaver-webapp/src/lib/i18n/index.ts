@@ -3,7 +3,8 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import plAuth from '@/locales/pl/auth.json';
-import plWallets from '@/locales/pl/wallets.json'; // 1. Zaimportuj nowy plik
+import plWallets from '@/locales/pl/wallets.json'; 
+import plCategories from '@/locales/pl/categories.json';
 
 i18n
   .use(LanguageDetector)
@@ -12,12 +13,13 @@ i18n
     resources: {
       pl: { 
         auth: plAuth,
-        wallets: plWallets // 2. Zarejestruj zasób
+        wallets: plWallets,
+        categories: plCategories
       }
     },
     lng: 'pl', 
     fallbackLng: 'pl',
-    ns: ['auth', 'wallets'], // 3. Dodaj do listy przestrzeni nazw
+    ns: ['auth', 'wallets', 'categories'], 
     defaultNS: 'auth', 
     interpolation: { escapeValue: false },
     detection: {

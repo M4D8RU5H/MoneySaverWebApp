@@ -14,7 +14,9 @@ export const DashboardOverview = () => {
       {/* Header Section */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">Dashboard</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
+            Dashboard
+          </h1>
           <p className="text-sm lg:text-base text-muted-foreground">
             Witaj z powrotem! Oto podsumowanie Twoich finansów.
           </p>

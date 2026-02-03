@@ -1,0 +1,25 @@
+{
+  "overview": {
+    "title": "Kategorie",
+    "subtitle": "Zarządzaj swoimi kategoriami transakcji i ich wyglądem",
+    "actions": {
+      "add": "Dodaj kategorię"
+    },
+    "tabs": {
+      "expenses": "Wydatki",
+      "income": "Przychody"
+    }
+  },
+  "list": {
+    "error_loading": "Wystąpił błąd podczas ładowania kategorii.",
+    "add_new": "Nowa kategoria",
+    "actions": {
+      "edit": "Edytuj",
+      "delete": "Usuń"
+    }
+  },
+  "types": {
+    "Income": "Przychód",
+    "Expense": "Wydatek"
+  }
+}

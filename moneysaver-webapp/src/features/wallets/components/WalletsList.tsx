@@ -1,8 +1,9 @@
-import { Wallet, Plus, MoreHorizontal } from "lucide-react";
+import { Wallet, MoreHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useWallets } from "../hooks/useWallets";
 import { formatCurrency } from "@/utils";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getIconByKey } from "@/features/visuals/icon-mapper";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
@@ -17,79 +18,88 @@ export const WalletsList = () => {
   const { data, isLoading, isError } = useWallets();
 
   if (isLoading) return <WalletsListSkeleton />;
-
-  if (isError) {
-    return (
-      <div className="p-4 text-center text-destructive bg-destructive/10 rounded-lg">
-        {t("list.error_loading")}
-      </div>
-    );
-  }
+  if (isError) return <div className="p-4 text-destructive">{t("list.error_loading")}</div>;
 
   const wallets = data?.wallets ?? [];
 
   return (
-    <div className="space-y-4">
-      {wallets.length === 0 ? (
-        <Card className="border-dashed">
-          <CardContent className="flex flex-col items-center justify-center py-10 text-muted-foreground">
-            <Wallet className="h-10 w-10 mb-2 opacity-20" />
-            <p>{t("list.empty_state")}</p>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {wallets.map((wallet) => (
-            <Card key={wallet.walletId} className="relative overflow-hidden transition-all hover:shadow-md">
-              <div 
-                className="absolute top-0 left-0 w-1 h-full" 
-                style={{ backgroundColor: wallet.colorHex ?? "var(--primary)" }} 
-              />
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 ml-1">
-                <CardTitle className="text-sm font-medium truncate pr-4">
-                  {wallet.name}
-                </CardTitle>
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {wallets.map((wallet) => {
+        const WalletIcon = getIconByKey(wallet.iconKey ?? ""); 
+        const themeColor = wallet.colorHex ?? "var(--primary)";
+        
+        return (
+          <Card 
+            key={wallet.walletId} 
+            className="group relative border-none bg-card shadow-md ring-1 ring-border overflow-hidden transition-all duration-300 hover:shadow-xl"
+          >
+            <div 
+              className="absolute top-0 left-0 w-1.5 h-full z-10 transition-all duration-300 ease-in-out group-hover:w-4 opacity-90 group-hover:opacity-100" 
+              style={{ 
+                backgroundColor: themeColor,
+                boxShadow: `2px 0 15px ${themeColor}30` 
+              }} 
+            />
+            
+            <CardContent className="p-6 pl-10 relative z-20">
+              <div className="flex justify-between items-start">
+                <div className="flex flex-col gap-6">
+                  <div 
+                    className="flex items-center justify-center size-16 rounded-2xl shadow-inner transition-transform duration-300"
+                    style={{ 
+                      backgroundColor: `${themeColor}20`, 
+                      color: themeColor 
+                    }}
+                  >
+                    <WalletIcon className="size-10 stroke-[1.5]" />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h3 className="text-[13px] font-black text-muted-foreground/60 tracking-[0.15em] uppercase">
+                      {wallet.name}
+                    </h3>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl font-bold tracking-tight text-foreground">
+                        {formatCurrency(wallet.currentBalance ?? 0, wallet.currency)}
+                      </span>
+                      <span className="text-[12px] font-black text-muted-foreground/30 uppercase">
+                        {wallet.currency?.code}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="h-8 w-8 p-0">
-                      <MoreHorizontal className="h-4 w-4" />
+                    <Button variant="ghost" className="size-10 p-0 -mt-2 -mr-2 rounded-full hover:bg-muted/50">
+                      <MoreHorizontal className="size-6 text-muted-foreground/50" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem>{t("list.actions.edit")}</DropdownMenuItem>
-                    <DropdownMenuItem className="text-destructive">
-                      {t("list.actions.delete")}
-                    </DropdownMenuItem>
+                  <DropdownMenuContent align="end" className="w-44">
+                    <DropdownMenuItem className="cursor-pointer font-medium">{t("list.actions.edit")}</DropdownMenuItem>
+                    <DropdownMenuItem className="text-destructive cursor-pointer font-bold">{t("list.actions.delete")}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-              </CardHeader>
-              <CardContent className="ml-1">
-                <div className="text-2xl font-bold">
-                  {formatCurrency(wallet.currentBalance ?? 0, wallet.currency)}
-                </div>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {wallet.currency?.description}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
+              </div>
+            </CardContent>
+          </Card>
+        );
+      })}
     </div>
   );
 };
 
 const WalletsListSkeleton = () => (
-  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {[1, 2, 3].map((i) => (
-      <Card key={i} className="h-32">
-        <CardHeader className="pb-2">
-          <Skeleton className="h-4 w-1/2" />
-        </CardHeader>
-        <CardContent>
-          <Skeleton className="h-8 w-3/4 mb-2" />
-          <Skeleton className="h-3 w-1/4" />
-        </CardContent>
+      <Card key={i} className="h-48 p-6 pl-10">
+        <div className="space-y-6">
+          <Skeleton className="size-16 rounded-2xl" />
+          <div className="space-y-3">
+            <Skeleton className="h-3 w-28" />
+            <Skeleton className="h-8 w-44" />
+          </div>
+        </div>
       </Card>
     ))}
   </div>
