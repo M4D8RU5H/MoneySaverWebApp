@@ -1,0 +1,39 @@
+{
+  "header": {
+    "title": "Dashboard",
+    "welcome": "Witaj z powrotem! Oto podsumowanie Twoich finansów.",
+    "actions": {
+      "add": "Dodaj transakcję"
+    }
+  },
+  "stats": {
+    "total_balance": {
+      "title": "Suma środków",
+      "description": "ostatnie 30 dni"
+    },
+    "income": {
+      "title": "Przychody (ten miesiąc)",
+      "description": "vs poprzed. mies."
+    },
+    "expense": {
+      "title": "Wydatki (ten miesiąc)",
+      "description": "vs poprzed. mies."
+    },
+    "budgets": {
+      "title": "Budżety (łącznie)",
+      "description": "wykorzystany limit"
+    }
+  },
+  "charts": {
+    "structure": {
+      "title": "Struktura wydatków",
+      "placeholder": "Miejsce na wykres (Recharts)"
+    }
+  },
+  "recent_transactions": {
+    "title": "Ostatnie transakcje",
+    "view_all": "Zobacz wszystkie",
+    "today": "Dziś",
+    "yesterday": "Wczoraj"
+  }
+}

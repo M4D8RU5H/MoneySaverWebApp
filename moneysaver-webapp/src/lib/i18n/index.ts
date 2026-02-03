@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import plAuth from '@/locales/pl/auth.json';
+import plDashboard from '@/locales/pl/dashboard.json';
 import plTransactions from '@/locales/pl/transactions.json';
 import plWallets from '@/locales/pl/wallets.json'; 
 import plCategories from '@/locales/pl/categories.json';
@@ -14,6 +15,7 @@ i18n
     resources: {
       pl: { 
         auth: plAuth,
+        dashboard: plDashboard,
         transactions: plTransactions,
         wallets: plWallets,
         categories: plCategories
@@ -21,7 +23,7 @@ i18n
     },
     lng: 'pl', 
     fallbackLng: 'pl',
-    ns: ['auth', 'wallets', 'categories'], 
+    ns: ['auth', 'dashboard', 'transactions', 'wallets', 'categories'], 
     defaultNS: 'auth', 
     interpolation: { escapeValue: false },
     detection: {
