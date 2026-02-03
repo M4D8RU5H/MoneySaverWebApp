@@ -1,0 +1,59 @@
+{
+  "overview": {
+    "title": "Transakcje",
+    "subtitle": "Historia ostatnich operacji finansowych",
+    "actions": {
+      "add": "Dodaj transakcję"
+    }
+  },
+  "types": {
+    "Expense": "Wydatek",
+    "Income": "Przychód"
+  },
+  "form": {
+    "title": {
+      "add": "Nowa transakcja",
+      "edit": "Edytuj transakcję"
+    },
+    "amount": {
+      "label": "Kwota",
+      "placeholder": "0.00"
+    },
+    "wallet": {
+      "label": "Portfel",
+      "placeholder": "Wybierz portfel"
+    },
+    "category": {
+      "label": "Kategoria",
+      "placeholder": "Wybierz kategorię"
+    },
+    "date": {
+      "label": "Data",
+      "placeholder": "Wybierz datę"
+    },
+    "description": {
+      "label": "Opis (opcjonalnie)",
+      "placeholder": "Na co wydano, skąd wpływ..."
+    },
+    "submit": "Zapisz transakcję",
+    "submitting": "Zapisywanie...",
+    "success_message": "Transakcja została zapisana poprawnie",
+    "validation": {
+      "wallet_required": "Wybierz portfel",
+      "category_required": "Wybierz kategorię",
+      "amount_invalid": "Wprowadź poprawną kwotę",
+      "amount_positive": "Kwota musi być większa niż 0",
+      "amount_precision": "Maksymalnie dwa miejsca po przecinku",
+      "date_required": "Data jest wymagana",
+      "description_max": "Opis może mieć maksymalnie 200 znaków"
+    }
+  },
+  "list": {
+    "empty": "Brak transakcji w wybranym okresie",
+    "load_more": "Załaduj więcej",
+    "actions": {
+      "edit": "Edytuj",
+      "delete": "Usuń"
+    }
+  }
+}
