@@ -8,6 +8,7 @@ import { Loader2 } from "lucide-react";
 const RegisterPage = lazy(() => import("@/pages/auth/registerPage"));
 const DashboardOverviewPage = lazy(() => import("@/pages/dashboard/dashboardOverviewPage"));
 const WalletOverviewPage = lazy(() => import("@/pages/wallets/walletsOverviewPage"));
+const CategoriesPage = lazy(() => import("@/pages/categories/categoriesOverviewPage"));
 
 const PageLoader = () => (
   <div className="h-full w-full flex items-center justify-center min-h-100">
@@ -49,6 +50,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<PageLoader />}>
             <WalletOverviewPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "transaction-categories",
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <CategoriesPage />
           </Suspense>
         ),
       },
