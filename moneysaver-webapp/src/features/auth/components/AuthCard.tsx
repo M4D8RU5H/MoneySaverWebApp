@@ -1,7 +1,7 @@
 import { Wallet } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { type FieldErrors } from "react-hook-form"; 
-import { AlertCircle } from "lucide-react"; // Dodaj ikonę dla ostrzeżeń
+import { AlertCircle } from "lucide-react"; 
 
 interface AuthCardProps {
   title: string;
@@ -11,7 +11,6 @@ interface AuthCardProps {
 }
 
 export const AuthCard = ({ title, description, children, errors }: AuthCardProps) => {
-  // Wyciągamy błąd globalny (root) - react-hook-form często trzyma go w root.server lub root
   const globalError = errors?.root?.message || (errors?.root as any)?.server?.message;
 
   return (

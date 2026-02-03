@@ -1,36 +1,39 @@
 {
   "overview": {
     "title": "Moje Portfele",
-    "description": "Zarządzaj swoimi kontami i monitoruj saldo w różnych walutach"
-  },
-  "stats": {
-    "total_balance": "Suma środków",
-    "wallets_count": "Liczba portfeli",
-    "main_currency": "Waluta bazowa",
-    "allocation": "Alokacja środków",
-    "converted_to": "W walucie {{code}}",
-    "active_accounts": "Aktywne konta",
-    "total_visibility": "Widoczność całkowita"
-  },
-  "list": {
-    "title": "Lista portfeli",
-    "add_new": "Dodaj portfel",
-    "empty_state": "Nie masz jeszcze żadnych portfeli. Dodaj pierwszy, aby zacząć śledzić wydatki.",
-    "error_loading": "Wystąpił błąd podczas ładowania listy portfeli.",
+    "description": "Zarządzaj swoimi kontami i monitoruj saldo w różnych walutach",
     "actions": {
-      "edit": "Edytuj portfel",
-      "delete": "Usuń portfel"
-    }
-  },
-  "errors": {
-    "wallet": {
-      "not_found": "Nie znaleziono portfela.",
-      "insufficient_funds": "Niewystarczające środki na wybranym portfelu.",
-      "duplicate_name": "Portfel o tej nazwie już istnieje.",
-      "limit_reached": "Osiągnąłeś maksymalną liczbę portfeli."
+      "add": "Dodaj portfel"
     },
-    "currency": {
-      "unsupported": "Wybrana waluta nie jest obsługiwana."
+    "stats": {
+      "total_balance": "Suma środków",
+      "wallets_count": "Liczba portfeli",
+      "main_currency": "Waluta bazowa",
+      "allocation": "Alokacja środków",
+      "converted_to": "W walucie {{code}}",
+      "active_accounts": "Aktywne konta",
+      "total_visibility": "Widoczność całkowita"
+    },
+    "list": {
+      "title": "Lista portfeli",
+      "add_new": "Dodaj portfel",
+      "empty_state": "Nie masz jeszcze żadnych portfeli. Dodaj pierwszy, aby zacząć śledzić wydatki.",
+      "error_loading": "Wystąpił błąd podczas ładowania listy portfeli.",
+      "actions": {
+        "edit": "Edytuj portfel",
+        "delete": "Usuń portfel"
+      }
+    },
+    "errors": {
+      "wallet": {
+        "not_found": "Nie znaleziono portfela.",
+        "insufficient_funds": "Niewystarczające środki na wybranym portfelu.",
+        "duplicate_name": "Portfel o tej nazwie już istnieje.",
+        "limit_reached": "Osiągnąłeś maksymalną liczbę portfeli."
+      },
+      "currency": {
+        "unsupported": "Wybrana waluta nie jest obsługiwana."
+      }
     }
   }
 }

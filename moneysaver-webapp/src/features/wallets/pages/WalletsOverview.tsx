@@ -1,4 +1,6 @@
-import { Plus, Wallet, TrendingUp, Landmark, PieChart } from "lucide-react";
+"use client"
+
+import { Plus, Wallet, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useWallets } from "../hooks/useWallets";
 import { WalletList } from "../components/WalletList";
@@ -26,23 +28,24 @@ export const WalletsOverview = () => {
             {t("overview.description")}
           </p>
         </div>
-        <Button className="w-full sm:w-auto gap-2 shadow-lg shadow-primary/20 h-11 px-5">
-          <Plus className="size-5" /> {t("list.add_new")}
+        <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
+          <Plus className="size-5 stroke-3" />
+          {t("overview.actions.add")}
         </Button>
       </div>
 
       {/* Stats Grid */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard 
-          title={t("stats.total_balance")} 
+          title={t("overview.stats.total_balance")} 
           amount={formatCurrency(totalBalance, commonCurrency)} 
-          changeDescription={t("stats.converted_to", { code: commonCurrency?.code })}
+          changeDescription={t("overview.stats.converted_to", { code: commonCurrency?.code })}
           icon={Wallet}
           isLoading={isLoading}
         />
 
         <StatsCard 
-          title={t("stats.main_currency")} 
+          title={t("overview.stats.main_currency")} 
           amount={commonCurrency?.code ?? "---"} 
           changeDescription={commonCurrency?.description ?? ""}
           icon={TrendingUp}
@@ -53,7 +56,7 @@ export const WalletsOverview = () => {
       {/* Main Content: Wallets List */}
       <div className="flex items-center">
         <h2 className="text-xl font-semibold tracking-tight">
-          {t("list.title")} ({walletsCount})
+          {t("overview.list.title")} ({walletsCount})
         </h2>
       </div>
       
