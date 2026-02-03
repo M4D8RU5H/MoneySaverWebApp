@@ -1,7 +1,7 @@
 import { MoreHorizontal, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCategories } from "../hooks/useCategories";
-import { getIconByKey } from "@/features/visuals/icon-mapper";
+import { getIconByKey } from "@/features/visuals/utils/icon-mapper";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,7 +17,7 @@ interface CategoriesListProps {
   type: TransactionType;
 }
 
-export const CategoriesList = ({ type }: CategoriesListProps) => {
+export const CategoryList = ({ type }: CategoriesListProps) => {
   const { t } = useTranslation("categories");
   const { data, isLoading, isError } = useCategories({ type });
 
@@ -80,7 +80,6 @@ export const CategoriesList = ({ type }: CategoriesListProps) => {
         );
       })}
 
-      {/* Przycisk dopasowany do wysokości kafelka (h-[92px]) */}
       <button className="flex items-center justify-center gap-2 p-4 h-23 rounded-xl border-2 border-dashed border-border text-muted-foreground/50 hover:border-primary/50 hover:text-primary transition-all group">
         <Plus className="size-7" />
         <span className="text-[15px] font-bold tracking-tight">{t("list.add_new")}</span>

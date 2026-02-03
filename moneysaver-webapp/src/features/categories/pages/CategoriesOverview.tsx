@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CategoriesList } from "../components/CategoriesList";
+import { CategoryList } from "../components/CategoryList";
 import { TransactionType } from "@/api/generated/models";
 import { Plus, TrendingDown, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -50,11 +50,11 @@ export const CategoriesOverview = () => {
         </div>
 
         <TabsContent value={TransactionType.Expense} className="mt-0 focus-visible:outline-none">
-          <CategoriesList type={TransactionType.Expense} />
+          <CategoryList type={TransactionType.Expense} />
         </TabsContent>
 
         <TabsContent value={TransactionType.Income} className="mt-0 focus-visible:outline-none">
-          <CategoriesList type={TransactionType.Income} />
+          <CategoryList type={TransactionType.Income} />
         </TabsContent>
       </Tabs>
     </div>

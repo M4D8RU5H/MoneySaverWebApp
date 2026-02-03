@@ -1,3 +1,3 @@
 export * from './dateUtils';
-export * from './currencyUtils';
+export * from '../features/currencies/utils/currency-format';
 export * from './formErrors'

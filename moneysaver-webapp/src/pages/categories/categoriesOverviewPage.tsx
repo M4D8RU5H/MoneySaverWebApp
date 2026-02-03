@@ -1,4 +1,4 @@
-import { CategoriesOverview } from "@/features/transaction-categories/pages/CategoriesOverview";
+import { CategoriesOverview } from "@/features/categories/pages/CategoriesOverview";
 
 export default function CategoriesPage() {
     return <CategoriesOverview />;
