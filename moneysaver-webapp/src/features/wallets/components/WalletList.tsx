@@ -2,7 +2,7 @@ import { Wallet, MoreHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useWallets } from "../hooks/useWallets";
 import { formatCurrency } from "@/utils";
-import { getIconByKey } from "@/features/visuals/icon-mapper";
+import { getIconByKey } from "@/features/visuals/utils/icon-mapper";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
 
-export const WalletsList = () => {
+export const WalletList = () => {
   const { t } = useTranslation("wallets");
   const { data, isLoading, isError } = useWallets();
 

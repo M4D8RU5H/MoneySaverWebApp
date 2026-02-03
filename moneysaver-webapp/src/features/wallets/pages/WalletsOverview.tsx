@@ -1,7 +1,7 @@
 import { Plus, Wallet, TrendingUp, Landmark, PieChart } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useWallets } from "../hooks/useWallets";
-import { WalletsList } from "../components/WalletsList";
+import { WalletList } from "../components/WalletList";
 import { StatsCard } from "@/components/ui/statscard";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/utils";
@@ -58,7 +58,7 @@ export const WalletsOverview = () => {
       </div>
       
       <div className="pt-2">
-        <WalletsList />
+        <WalletList />
       </div>
     </div>
   );
