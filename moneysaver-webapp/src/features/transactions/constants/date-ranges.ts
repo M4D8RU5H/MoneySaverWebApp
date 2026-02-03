@@ -1,8 +1,20 @@
-import { subDays, subMonths, format } from "date-fns";
+import { 
+  subDays, 
+  subMonths, 
+  format, 
+  startOfToday, 
+  startOfWeek, 
+  startOfMonth, 
+  startOfYear 
+} from "date-fns";
 
 export const DateRangePreset = {
-  LastWeek: 'lastweek',       
-  LastMonth: 'lastmonth',     
+  Today: 'today',
+  ThisWeek: 'thisWeek',
+  ThisMonth: 'thisMonth',
+  ThisYear: 'thisYear',
+  Last7Days: 'last7days',       
+  Last30Days: 'last30days',     
   Last3Months: 'last3months',
   Last6Months: 'last6months',
   Last12Months: 'last12months',
@@ -15,9 +27,17 @@ export const resolveDateRange = (preset: DateRangePresetType) => {
   const fmt = (d: Date) => format(d, "yyyy-MM-dd");
 
   switch (preset) {
-    case DateRangePreset.LastWeek:
+    case DateRangePreset.Today:
+      return { fromDate: fmt(startOfToday()), toDate: fmt(now) };
+    case DateRangePreset.ThisWeek:
+      return { fromDate: fmt(startOfWeek(now, { weekStartsOn: 1 })), toDate: fmt(now) };
+    case DateRangePreset.ThisMonth:
+      return { fromDate: fmt(startOfMonth(now)), toDate: fmt(now) };
+    case DateRangePreset.ThisYear:
+      return { fromDate: fmt(startOfYear(now)), toDate: fmt(now) };
+    case DateRangePreset.Last7Days:
       return { fromDate: fmt(subDays(now, 7)), toDate: fmt(now) };
-    case DateRangePreset.LastMonth:
+    case DateRangePreset.Last30Days:
       return { fromDate: fmt(subDays(now, 30)), toDate: fmt(now) };
     case DateRangePreset.Last3Months:
       return { fromDate: fmt(subMonths(now, 3)), toDate: fmt(now) };

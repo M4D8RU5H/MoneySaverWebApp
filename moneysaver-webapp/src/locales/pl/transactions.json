@@ -37,7 +37,7 @@
     },
     "submit": "Zapisz transakcję",
     "submitting": "Zapisywanie...",
-    "success_message": "Transakcja została zapisana poprawnie",
+    "success_message": "Transakcja została dodana",
     "validation": {
       "wallet_required": "Wybierz portfel",
       "category_required": "Wybierz kategorię",

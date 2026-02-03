@@ -1,0 +1,14 @@
+{
+  "date_ranges": {
+    "placeholder": "Wybierz zakres",
+    "today": "Dzisiaj",
+    "thisWeek": "W tym tygodniu",
+    "thisMonth": "W tym miesiącu",
+    "thisYear": "W tym roku",
+    "last7days": "Ostatnie 7 dni",
+    "last30days": "Ostatnie 30 dni",
+    "last3months": "Ostatnie 3 miesiące",
+    "last6months": "Ostatnie 6 miesięcy",
+    "last12months": "Ostatnie 12 miesięcy"
+  }
+}

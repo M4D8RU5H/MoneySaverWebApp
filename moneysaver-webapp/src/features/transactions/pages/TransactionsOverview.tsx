@@ -16,7 +16,7 @@ export const TransactionsOverview = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const { data, isLoading } = useRecentTransactions({
-    range: DateRangePreset.LastMonth,
+    range: DateRangePreset.Last30Days,
   });
 
   const handleEdit = ({ transactionId, walletId }: { transactionId: string; walletId: string }) => {

@@ -1,3 +1,4 @@
+// src/lib/i18n.ts (lub Twoja ścieżka do konfiguracji)
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -7,6 +8,7 @@ import plDashboard from '@/locales/pl/dashboard.json';
 import plTransactions from '@/locales/pl/transactions.json';
 import plWallets from '@/locales/pl/wallets.json'; 
 import plCategories from '@/locales/pl/categories.json';
+import plCommon from '@/locales/pl/common.json'; // Importuj wspólne tłumaczenia
 
 i18n
   .use(LanguageDetector)
@@ -18,12 +20,13 @@ i18n
         dashboard: plDashboard,
         transactions: plTransactions,
         wallets: plWallets,
-        categories: plCategories
+        categories: plCategories,
+        common: plCommon // Rejestruj namespace
       }
     },
     lng: 'pl', 
     fallbackLng: 'pl',
-    ns: ['auth', 'dashboard', 'transactions', 'wallets', 'categories'], 
+    ns: ['auth', 'dashboard', 'transactions', 'wallets', 'categories', 'common'], 
     defaultNS: 'auth', 
     interpolation: { escapeValue: false },
     detection: {
