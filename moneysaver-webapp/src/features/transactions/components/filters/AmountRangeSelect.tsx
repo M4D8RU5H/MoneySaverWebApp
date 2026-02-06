@@ -1,4 +1,3 @@
-// features/transactions/components/filters/AmountFilter.tsx
 "use client";
 
 import { Input } from "@/components/ui/input";

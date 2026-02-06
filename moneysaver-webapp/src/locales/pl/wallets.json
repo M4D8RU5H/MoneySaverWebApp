@@ -23,15 +23,78 @@
         "edit": "Edytuj portfel",
         "delete": "Usuń portfel"
       }
+    }
+  },
+  "form": {
+    "title": {
+      "add": "Nowy portfel",
+      "edit": "Edytuj portfel"
     },
-    "errors": {
-      "wallet": {
-        "not_found": "Nie znaleziono portfela.",
-        "insufficient_funds": "Niewystarczające środki na wybranym portfelu.",
-        "duplicate_name": "Portfel o tej nazwie już istnieje.",
-        "limit_reached": "Osiągnąłeś maksymalną liczbę portfeli."
+    "name": {
+      "label": "Nazwa portfela",
+      "placeholder": "np. Portfel osobisty"
+    },
+    "balance": {
+      "label": "Saldo początkowe"
+    },
+    "currency": {
+      "label": "Waluta"
+    },
+    "icon": {
+      "label": "Ikona"
+    },
+    "color": {
+      "label": "Kolor"
+    },
+    "description": {
+      "label": "Opis",
+      "placeholder": "Opcjonalny opis portfela"
+    },
+    "submit": "Utwórz portfel",
+    "creating": "Tworzenie...",
+    "validation": {
+      "name_required": "Nazwa portfela jest wymagana",
+      "name_too_long": "Nazwa nie może przekraczać 50 znaków",
+      "description_too_long": "Opis nie może przekraczać 250 znaków",
+      "invalid_currency_format": "Nieprawidłowy format waluty",
+      "max_two_decimals": "Saldo może mieć maksymalnie dwa miejsca po przecinku",
+      "invalid_number": "Wprowadź poprawną liczbę",
+      "icon_required": "Wybór ikony jest wymagany",
+      "invalid_color_format": "Nieprawidłowy format koloru"
+    }
+  },
+  "errors": {
+    "wallet": {
+      "id": {
+        "invalid_format": "Identyfikator portfela ma nieprawidłowy format.",
+        "not_found": "Nie znaleziono portfela."
       },
-      "currency": {
+      "name": {
+        "empty": "Nazwa portfela nie może być pusta.",
+        "too_long": "Nazwa portfela jest za długa.",
+        "duplicate": "Portfel o tej nazwie już istnieje."
+      },
+      "description": {
+        "too_long": "Opis przekracza maksymalną dozwoloną długość."
+      },
+      "balance": {
+        "invalid_precision": "Saldo nie może mieć więcej niż dwa miejsca po przecinku."
+      },
+      "color_hex": {
+        "empty": "Kolor portfela nie może być pusty.",
+        "invalid_format": "Kolor musi być poprawnym kodem Hex (np. #FFFFFF).",
+        "unsupported": "Wybrany kolor nie znajduje się w palecie obsługiwanych kolorów."
+      },
+      "icon_key": {
+        "empty": "Ikona portfela nie może być pusta.",
+        "unsupported": "Wybrana ikona nie jest obsługiwana przez system."
+      },
+      "access": {
+        "denied": "Nie masz uprawnień do dostępu do tego portfela."
+      }
+    },
+    "currency": {
+      "code": {
         "unsupported": "Wybrana waluta nie jest obsługiwana."
       }
     }

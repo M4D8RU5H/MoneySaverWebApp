@@ -4,7 +4,7 @@ import { type UseQueryResult } from "@tanstack/react-query";
 
 export type UseSupportedCurrenciesResult = UseQueryResult<CurrencyListResponse, Error>;
 
-export const useSupportedCurrencies = (
+export const useCurrencies = (
   options?: Parameters<typeof useGetSupportedCurrencies>[0]
 ): UseSupportedCurrenciesResult => {
   return useGetSupportedCurrencies({

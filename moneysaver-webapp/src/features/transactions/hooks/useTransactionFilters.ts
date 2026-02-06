@@ -9,7 +9,6 @@ import {
 } from "nuqs";
 import { useMemo } from "react";
 
-// 1. Define base parsers separately to reuse them
 const filterParsers = {
   walletIds: parseAsArrayOf(parseAsString).withDefault([]),
   budgetIds: parseAsArrayOf(parseAsString).withDefault([]),
@@ -19,23 +18,20 @@ const filterParsers = {
   maxAmount: parseAsFloat,
   fromDate: parseAsString,
   toDate: parseAsString,
+  range: parseAsString, 
   dateMode: parseAsString.withDefault('range'),
   pageNumber: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(20),
 };
 
-// Helper type for standard filter keys
 type FilterKeys = keyof typeof filterParsers;
 type FilterValues = {
   [K in FilterKeys]: ReturnType<typeof filterParsers[K]['parseServerSide']>
 };
 
 export const useTransactionFilters = (keyPrefix: string = '') => {
-  // 2. Generate dynamic schema based on prefix
-  // e.g. if prefix is "modal", keys become "modal_walletIds", etc.
   const { schema, keys } = useMemo(() => {
     const p = keyPrefix ? `${keyPrefix}_` : '';
-    
     const generatedKeys = Object.keys(filterParsers).reduce((acc, key) => {
       acc[key as FilterKeys] = `${p}${key}`;
       return acc;
@@ -49,45 +45,27 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
     return { schema: generatedSchema, keys: generatedKeys };
   }, [keyPrefix]);
 
-  // 3. Initialize nuqs with the namespaced schema
   const [queryState, setQueryState] = useQueryStates(schema, {
     shallow: true,
     history: 'replace',
   });
 
-  // 4. Map namespaced query state back to standard keys for easier consumption in UI
   const filters: FilterValues = useMemo(() => {
     return Object.keys(filterParsers).reduce((acc, key) => {
-      // @ts-ignore - dynamic access
+      // @ts-ignore
       acc[key] = queryState[keys[key as FilterKeys]];
       return acc;
     }, {} as FilterValues);
   }, [queryState, keys]);
 
-  const setFilter = <K extends FilterKeys>(
-    key: K, 
-    value: FilterValues[K] | null,
-    options?: Options
-  ) => {
-    // Determine the actual key in URL (with prefix)
-    const urlKey = keys[key];
-    const pageUrlKey = keys['pageNumber'];
+  const setFilters = (values: Partial<FilterValues>, options?: Options) => {
+    const namespacedValues = Object.entries(values).reduce((acc, [key, val]) => {
+      acc[keys[key as FilterKeys]] = val;
+      return acc;
+    }, {} as Record<string, any>);
 
-    setQueryState((prev) => ({
-      ...prev,
-      [urlKey]: value,
-      [pageUrlKey]: 1 // Reset pagination for this specific scope
-    }), options);
+    setQueryState((prev) => ({ ...prev, ...namespacedValues, [keys['pageNumber']]: 1 }), options);
   };
 
-  const resetFilters = () => {
-    // Passing null to setQueryState clears only the keys defined in the current schema
-    setQueryState(null); 
-  };
-
-  return { 
-    filters, 
-    setFilter, 
-    resetFilters 
-  };
+  return { filters, setFilters, resetFilters: () => setQueryState(null) };
 };

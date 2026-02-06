@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import { CalendarDays, CalendarRange, Zap, XCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useTransactionFilters } from "../hooks/useTransactionFilters";
 import { WalletMultiSelect } from "./filters/WalletMultiSelect";
 import { BudgetMultiSelect } from "./filters/BudgetMultiSelect";
 import { CategoryMultiSelect } from "./filters/CategoryMultiSelect"; 
 import { TransactionTypeSelect } from "./filters/TransactionTypeSelect";
-import { AmountFilter } from "./filters/AmountFilter";
+import { AmountFilter } from "./filters/AmountRangeSelect";
 import { DateRangePicker } from "@/components/common/DateRangePicker";
 import { MonthStepper } from "@/components/common/MonthStepper";
 import { DatePresetSelect } from "@/components/common/DatePresetSelect";
@@ -38,11 +39,10 @@ export const TransactionFilterBar = ({
   keyPrefix, 
   typeMode = 'optional' 
 }: Props) => {
-  const { filters, setFilter, resetFilters } = useTransactionFilters(keyPrefix);
+  const { t } = useTranslation("common");
+  const { filters, setFilters, resetFilters } = useTransactionFilters(keyPrefix);
 
-  /* Check if specific scope is whitelisted */
   const isAllowed = (scope: FilterScope) => include.includes(scope);
-  
   const allowedDateModes = (['month', 'presets', 'range'] as const)
     .filter(m => isAllowed(`date:${m}`));
   
@@ -51,36 +51,45 @@ export const TransactionFilterBar = ({
   /* Sync date mode if current is not in the whitelist */
   React.useEffect(() => {
     if (allowedDateModes.length > 0 && !allowedDateModes.includes(filters.dateMode as DateMode)) {
-      setFilter('dateMode', allowedDateModes[0]);
+      setFilters({ dateMode: allowedDateModes[0] });
     }
-  }, [include, filters.dateMode, allowedDateModes, setFilter]);
+  }, [include, filters.dateMode, allowedDateModes]);
 
   /* Enforce transaction type for strict mode views */
   React.useEffect(() => {
     if (typeMode === 'strict' && !filters.transactionType) {
-      setFilter('transactionType', 'EXPENSE');
+      setFilters({ transactionType: 'EXPENSE' });
     }
-  }, [typeMode, filters.transactionType, setFilter]);
+  }, [typeMode, filters.transactionType]);
 
   const renderActivePicker = () => {
     switch (filters.dateMode) {
       case 'month': 
-        return <MonthStepper dateFrom={filters.fromDate} onUpdate={(r) => { 
-          setFilter('fromDate', r.from); setFilter('toDate', r.to); 
-        }} />;
+        return (
+          <MonthStepper 
+            dateFrom={filters.fromDate} 
+            onUpdate={(r) => setFilters({ fromDate: r.from, toDate: r.to, range: null })} 
+          />
+        );
       case 'presets': 
-        return <DatePresetSelect onUpdate={(r) => { 
-          setFilter('fromDate', r.from); setFilter('toDate', r.to); 
-        }} />;
+        return (
+          <DatePresetSelect 
+            value={filters.range} 
+            onUpdate={(r, presetKey) => {  
+              setFilters({ fromDate: r.from, toDate: r.to, range: presetKey }); 
+            }} 
+          />
+        );
       case 'range': 
         return (
           <DateRangePicker 
             from={filters.fromDate ?? undefined} 
             to={filters.toDate ?? undefined} 
-            onUpdate={(r) => {
-              setFilter('fromDate', r?.from?.toISOString().split('T')[0] ?? null);
-              setFilter('toDate', r?.to?.toISOString().split('T')[0] ?? null);
-            }} 
+            onUpdate={(r) => setFilters({ 
+              fromDate: r?.from?.toISOString().split('T')[0] ?? null, 
+              toDate: r?.to?.toISOString().split('T')[0] ?? null,
+              range: null 
+            })} 
           />
         );
       default: 
@@ -94,7 +103,10 @@ export const TransactionFilterBar = ({
         <div className="flex items-center bg-background border rounded-md p-0.5 shadow-sm">
           {showModeSelector && (
             <>
-              <Select value={filters.dateMode} onValueChange={(v) => setFilter('dateMode', v)}>
+              <Select 
+                value={filters.dateMode ?? ""} 
+                onValueChange={(v) => setFilters({ dateMode: v as DateMode })}
+              >
                 <SelectTrigger className="w-9.5 h-8 border-none bg-transparent focus:ring-0 shadow-none px-2">
                   {filters.dateMode === 'month' && <CalendarDays className="h-4 w-4 text-muted-foreground" />}
                   {filters.dateMode === 'presets' && <Zap className="h-4 w-4 text-muted-foreground" />}
@@ -127,29 +139,29 @@ export const TransactionFilterBar = ({
           <AmountFilter 
             minAmount={filters.minAmount} 
             maxAmount={filters.maxAmount} 
-            onChange={(min, max) => { setFilter('minAmount', min); setFilter('maxAmount', max); }} 
+            onChange={(min, max) => setFilters({ minAmount: min, maxAmount: max })} 
           />
         )}
         {isAllowed('type') && (
           <TransactionTypeSelect 
             value={filters.transactionType} 
-            onChange={(v) => setFilter('transactionType', v)} 
+            onChange={(v) => setFilters({ transactionType: v })} 
             allowAll={typeMode === 'optional'} 
           />
         )}
-        {isAllowed('wallet') && <WalletMultiSelect value={filters.walletIds} onChange={(v) => setFilter('walletIds', v)} />}
-        {isAllowed('budget') && <BudgetMultiSelect value={filters.budgetIds} onChange={(v) => setFilter('budgetIds', v)} />}
-        {isAllowed('category') && <CategoryMultiSelect value={filters.categoryIds} onChange={(v) => setFilter('categoryIds', v)} />}
+        {isAllowed('wallet') && <WalletMultiSelect value={filters.walletIds} onChange={(v) => setFilters({ walletIds: v })} />}
+        {isAllowed('budget') && <BudgetMultiSelect value={filters.budgetIds} onChange={(v) => setFilters({ budgetIds: v })} />}
+        {isAllowed('category') && <CategoryMultiSelect value={filters.categoryIds} onChange={(v) => setFilters({ categoryIds: v })} />}
       </div>
 
       <Button 
         variant="ghost" 
         size="sm" 
-        onClick={resetFilters} 
+        onClick={() => resetFilters()} 
         className="h-8 px-2 text-muted-foreground hover:text-destructive gap-1.5 transition-colors"
       >
         <XCircle className="h-3.5 w-3.5" />
-        <span className="text-xs font-medium hidden sm:inline">Resetuj</span>
+        <span className="text-xs font-medium hidden sm:inline">{t("actions.reset")}</span>
       </Button>
     </div>
   );

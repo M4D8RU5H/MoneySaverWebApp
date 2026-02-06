@@ -1,4 +1,3 @@
-// src/features/transactions/hooks/useInvalidateFinancialData.ts
 import { useQueryClient } from "@tanstack/react-query";
 import { 
   getGetWalletsQueryKey, 

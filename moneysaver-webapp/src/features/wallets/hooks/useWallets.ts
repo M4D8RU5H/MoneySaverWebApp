@@ -8,4 +8,4 @@ export const useWallets = (
   options?: Parameters<typeof useGetWallets>[0]
 ): UseWalletsResult => {
   return useGetWallets(options) as UseWalletsResult;
-}; 
+};
