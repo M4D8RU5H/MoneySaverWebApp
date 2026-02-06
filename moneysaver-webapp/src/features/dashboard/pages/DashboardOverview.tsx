@@ -1,101 +1,204 @@
 // src/features/dashboard/components/DashboardOverview.tsx
-import { Wallet, ArrowUpRight, ArrowDownRight, CreditCard, Plus } from "lucide-react";
+"use client"
+
+import { useState } from "react";
+import { Wallet, ArrowUpRight, ArrowDownRight, CreditCard, Plus, Calendar, MoreVertical, Settings2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { StatsCard } from "@/components/ui/statscard";
-import { useDashboardStats } from "../hooks/useDashboardStats";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+import { AddTransactionForm } from "@/features/transactions/components/AddTransactionForm";
+import { TransactionList } from "@/features/transactions/components/TransactionList";
+import { TransactionFilterBar } from "@/features/transactions/components/TransactionFilterBar";
+import { useTransactionFilters } from "@/features/transactions/hooks/useTransactionFilters";
+import { DateRangePreset } from "@/utils";
+import { useDashboardOverview } from "../hooks/useDashboardOverview";
+import { CategoryStructureChart } from "@/features/reports/components/CategoryStructureChart";
 import { cn } from "@/lib/utils";
 
 export const DashboardOverview = () => {
-  const { balance, cashFlow, budget, isLoading } = useDashboardStats();
+  const { t } = useTranslation(["dashboard", "transactions", "common"]);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  
+  const { 
+    balance, cashFlow, budget, transactions, 
+    range, setRange, isLoading, isTransactionsLoading,
+    fromDate: globalFrom, toDate: globalTo
+  } = useDashboardOverview();
+
+  const { filters } = useTransactionFilters("report");
+  const chartType = filters.transactionType === "INCOME" ? "Income" : "Expense";
 
   return (
-    <div className="space-y-6 lg:space-y-8">
+    <div className="flex flex-col h-auto lg:h-[calc(100vh-120px)] space-y-6 lg:space-y-8 overflow-visible lg:overflow-hidden p-1">
+      
       {/* Header Section */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="shrink-0 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between px-1">
         <div>
           <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
-            Dashboard
+            {t("dashboard:header.title")}
           </h1>
           <p className="text-sm lg:text-base text-muted-foreground">
-            Witaj z powrotem! Oto podsumowanie Twoich finansów.
+            {t("dashboard:header.welcome")}
           </p>
         </div>
-        <Button className="w-full sm:w-auto gap-2 shadow-lg shadow-primary/20 h-11 px-5">
-          <Plus className="size-5" /> Dodaj transakcję
-        </Button>
+
+        <div className="flex items-center gap-3">
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
+                <Plus className="size-5 stroke-3" />
+                {t("dashboard:header.actions.add")}
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold">
+                  {t("transactions:form.title.add")}
+                </DialogTitle>
+              </DialogHeader>
+              <AddTransactionForm onSuccess={() => setIsDialogOpen(false)} />
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="shrink-0 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 px-1">
         <StatsCard 
-          title="Suma środków" 
+          title={t("dashboard:stats.total_balance.title")} 
           amount={balance?.formattedValue ?? "0.00"} 
           changePercentage={balance?.changePercentage}
-          changeDescription="ostatnie 30 dni" 
+          changeDescription={t("dashboard:stats.total_balance.description")} 
           trend={balance?.trend}
           icon={Wallet}
           isLoading={isLoading}
         />
-
         <StatsCard 
-          title="Przychody (ten miesiąc)" 
+          title={t("dashboard:stats.income.title")} 
           amount={cashFlow?.income.formattedValue ?? "0.00"} 
           changePercentage={cashFlow?.income.changePercentage} 
-          changeDescription="vs poprzed. mies."
+          changeDescription={t("dashboard:stats.income.description")}
           trend={cashFlow?.income.trend}
           icon={ArrowUpRight} 
           isLoading={isLoading}
         />
-
         <StatsCard 
-          title="Wydatki (ten miesiąc)" 
+          title={t("dashboard:stats.expense.title")} 
           amount={cashFlow?.expense.formattedValue ?? "0.00"} 
           changePercentage={cashFlow?.expense.changePercentage} 
-          changeDescription="vs poprzed. mies."
-          trend={
-            cashFlow?.expense.trend === 'up' ? 'down' : 
-            cashFlow?.expense.trend === 'down' ? 'up' : 
-            'neutral'
-          } 
+          changeDescription={t("dashboard:stats.expense.description")}
+          trend={cashFlow?.expense.trend === 'up' ? 'down' : cashFlow?.expense.trend === 'down' ? 'up' : 'neutral'} 
           icon={ArrowDownRight} 
           isLoading={isLoading}
         />
-
         <StatsCard 
-          title="Budżety (łącznie)" 
+          title={t("dashboard:stats.budgets.title")} 
           amount={budget?.formattedValue ?? "0 / 0"} 
           changePercentage={budget?.changePercentage} 
-          changeDescription="wykorzystany limit"
+          changeDescription={t("dashboard:stats.budgets.description")}
           trend={budget?.trend}
           icon={CreditCard} 
           isLoading={isLoading}
         />
       </div>
 
-      {/* Charts & Activity Grid */}
-      <div className="grid gap-6 lg:grid-cols-7">
-        <Card className="col-span-1 lg:col-span-4 border-none shadow-sm bg-card/50">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold">Struktura wydatków</CardTitle>
+      {/* Main Content Area */}
+      <div className="flex-1 min-h-0 grid gap-6 lg:grid-cols-7 px-1 pb-4">
+        
+        {/* Structure Chart Container */}
+        <Card className="col-span-1 lg:col-span-4 border-none shadow-sm bg-card/50 flex flex-col min-h-0 overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between py-3 shrink-0">
+            <div className="flex items-center gap-2">
+              <CardTitle className="text-sm font-semibold">{t("dashboard:charts.structure.title")}</CardTitle>
+            </div>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="size-8">
+                  <MoreVertical className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="p-3 w-auto min-w-50 flex flex-col gap-3">
+                <div className="flex items-center gap-2 pb-2 border-b mb-1">
+                  <Settings2 className="size-3.5 text-muted-foreground" />
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Opcje wykresu
+                  </span>
+                </div>
+                <div onKeyDown={(e) => e.stopPropagation()}>
+                  <TransactionFilterBar 
+                    keyPrefix="report"
+                    typeMode="strict"
+                    className="flex-col items-start gap-4"
+                    include={['date', 'date:presets', 'type']} 
+                  />
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </CardHeader>
-          <CardContent className="h-75 lg:h-100 flex items-center justify-center border-2 border-dashed border-muted rounded-xl m-4 mt-0">
-            <p className="text-muted-foreground text-sm italic text-center px-4">Miejsce na wykres (Recharts)</p>
+          <CardContent className="flex-1 min-h-0">
+            <CategoryStructureChart 
+              type={chartType}
+              params={{ 
+                fromDate: filters.fromDate || globalFrom, 
+                toDate: filters.toDate || globalTo 
+              }}
+              title="" // Czyścimy tytuł wewnątrz komponentu, bo mamy go w CardHeader
+            /> 
           </CardContent>
         </Card>
 
-        <Card className="col-span-1 lg:col-span-3 border-none shadow-sm bg-card/50">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-base font-semibold">Ostatnie transakcje</CardTitle>
-            <Button variant="ghost" size="sm" className="text-xs text-primary font-bold">Zobacz wszystkie</Button>
+        {/* Recent Transactions */}
+        <Card className="col-span-1 lg:col-span-3 border-none shadow-sm bg-card/50 flex flex-col min-h-0 overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between py-3 shrink-0">
+            <div className="space-y-0.5">
+              <CardTitle className="text-sm font-semibold">{t("dashboard:recent_transactions.title")}</CardTitle>
+              <p className="text-[10px] text-muted-foreground lowercase first-letter:uppercase">
+                {t(`common:date_ranges.${range}`)}
+              </p>
+            </div>
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="size-8">
+                  <MoreVertical className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56 bg-popover border p-1 rounded-md shadow-md z-50">
+                {Object.values(DateRangePreset).map((v) => (
+                  <DropdownMenuItem 
+                    key={v} 
+                    onClick={() => setRange(v)}
+                    className={cn("flex items-center gap-2 p-2 cursor-pointer hover:bg-accent outline-none rounded-sm", range === v && "bg-accent")}
+                  >
+                    <Calendar className="size-4 opacity-50" />
+                    <span className="text-sm">{t(`common:date_ranges.${v}`)}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-5">
-              <TransactionItem title="Subskrypcja Netflix" category="Rozrywka" amount="-55.00" date="Dziś" />
-              <TransactionItem title="Przelew: Wynagrodzenie" category="Praca" amount="+7,500.00" date="Wczoraj" isPositive />
-              <TransactionItem title="Biedronka" category="Zakupy" amount="-120.40" date="21 Sty" />
-              <TransactionItem title="Stacja Paliw Orlen" category="Transport" amount="-250.00" date="20 Sty" />
-              <TransactionItem title="Starbucks" category="Gastronomia" amount="-18.50" date="19 Sty" />
+
+          <CardContent className="flex-none lg:flex-1 overflow-y-visible lg:overflow-y-auto min-h-0 px-4 pb-4 scrollbar-thin scrollbar-thumb-muted-foreground/10">
+            <div className="flex flex-col">
+              <TransactionList 
+                transactions={transactions} 
+                isLoading={isTransactionsLoading} 
+              />
+              {!isTransactionsLoading && transactions.length > 0 && (
+                <Button 
+                  variant="ghost" 
+                  className="w-full justify-start px-2 mt-6 text-sm font-bold text-primary hover:bg-primary/5 h-10 shrink-0"
+                  asChild
+                >
+                  <a href="/transactions">{t("dashboard:recent_transactions.view_all")}</a>
+                </Button>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -103,30 +206,3 @@ export const DashboardOverview = () => {
     </div>
   );
 };
-
-const TransactionItem = ({ title, category, amount, date, isPositive }: any) => (
-  <div className="flex items-center justify-between group">
-    <div className="flex items-center gap-3 overflow-hidden">
-      <div className={cn(
-        "size-10 rounded-xl flex items-center justify-center shrink-0 transition-colors",
-        isPositive ? 'bg-emerald-500/10' : 'bg-secondary'
-      )}>
-        <IconComponent isPositive={isPositive} />
-      </div>
-      <div className="truncate">
-        <p className="text-sm font-semibold truncate leading-none mb-1.5 group-hover:text-primary transition-colors">{title}</p>
-        <p className="text-xs text-muted-foreground font-medium">{category}</p>
-      </div>
-    </div>
-    <div className="text-right shrink-0 ml-3">
-      <p className={cn("text-sm font-black", isPositive ? 'text-emerald-500' : 'text-foreground')}>
-        {isPositive ? '+' : ''}{amount}
-      </p>
-      <p className="text-[10px] text-muted-foreground mt-1 uppercase font-black">{date}</p>
-    </div>
-  </div>
-);
-
-const IconComponent = ({ isPositive }: { isPositive: boolean }) => (
-  <div className={cn("size-2 rounded-full", isPositive ? "bg-emerald-500" : "bg-primary/40")} />
-);

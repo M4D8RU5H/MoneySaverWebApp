@@ -1,7 +1,7 @@
 // src/features/transactions/hooks/useRecentTransactions.ts
 import { useMemo } from "react";
 import { useTransactions, type UseTransactionsResult } from "./useTransactions";
-import { resolveDateRange, type DateRangePresetType } from "../constants/date-ranges";
+import { resolveDateRange, type DateRangePresetType } from "@/utils";
 import { type GetTransactionsParams } from "@/api/generated/models";
 
 interface UseRecentTransactionsOptions extends Omit<GetTransactionsParams, 'fromDate' | 'toDate'> {

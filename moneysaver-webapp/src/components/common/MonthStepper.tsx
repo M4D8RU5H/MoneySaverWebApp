@@ -1,0 +1,61 @@
+// src/components/common/MonthStepper.tsx
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { 
+  addMonths, 
+  subMonths, 
+  startOfMonth, 
+  endOfMonth, 
+  parseISO, 
+  format,
+  startOfToday 
+} from "date-fns";
+import { toLocalISODate } from "@/utils"; 
+
+interface Props {
+  dateFrom?: string | null;
+  onUpdate: (range: { from: string; to: string }) => void;
+}
+
+export const MonthStepper = ({ dateFrom, onUpdate }: Props) => {
+  const referenceDate = dateFrom ? parseISO(dateFrom) : startOfToday();
+
+  const handleStep = (direction: 'prev' | 'next') => {
+    const newDate = direction === 'prev' 
+      ? subMonths(referenceDate, 1) 
+      : addMonths(referenceDate, 1);
+
+    onUpdate({
+      from: toLocalISODate(startOfMonth(newDate)),
+      to: toLocalISODate(endOfMonth(newDate)),
+    });
+  };
+
+  return (
+    <div className="flex items-center px-1">
+      <Button 
+        variant="ghost" 
+        size="icon" 
+        className="h-7 w-7" 
+        onClick={() => handleStep('prev')}
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </Button>
+      
+      <span className="text-[11px] font-semibold min-w-25 text-center uppercase tracking-tighter text-muted-foreground">
+        {format(referenceDate, "MMMM yyyy")}
+      </span>
+
+      <Button 
+        variant="ghost" 
+        size="icon" 
+        className="h-7 w-7" 
+        onClick={() => handleStep('next')}
+      >
+        <ChevronRight className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+};

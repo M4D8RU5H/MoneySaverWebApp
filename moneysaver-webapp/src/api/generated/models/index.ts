@@ -30,6 +30,7 @@ export * from './getCashFlowParams';
 export * from './getCashFlowTrendsParams';
 export * from './getCategoriesParams';
 export * from './getCategoryReportParams';
+export * from './getCategoryTransactionsParams';
 export * from './getTransactionsParams';
 export * from './getWalletTransactionsParams';
 export * from './loginUserRequest';

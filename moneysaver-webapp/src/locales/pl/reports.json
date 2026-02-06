@@ -1,0 +1,14 @@
+{
+  "charts": {
+    "structure": {
+      "total_label": "Razem",
+      "expenses_title": "Struktura wydatków",
+      "income_title": "Struktura przychodów",
+      "no_data_description": "Brak danych do wyświetlenia dla wybranego okresu"
+    }
+  },
+  "legend": {
+    "others": "Pozostałe",
+    "percentage_suffix": "% udziału"
+  }
+}
