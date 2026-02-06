@@ -1,15 +1,20 @@
-"use client"
+"use client";
 
 import { Plus, Wallet, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+
 import { useWallets } from "../hooks/useWallets";
 import { WalletList } from "../components/WalletList";
+import { CreateWalletForm } from "../components/CreateWalletForm";
 import { StatsCard } from "@/components/ui/statscard";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { formatCurrency } from "@/utils";
 
 export const WalletsOverview = () => {
   const { t } = useTranslation("wallets");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { data, isLoading } = useWallets();
 
   const totalBalance = data?.totalBalanceInCommonCurrency ?? 0;
@@ -28,10 +33,23 @@ export const WalletsOverview = () => {
             {t("overview.description")}
           </p>
         </div>
-        <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
-          <Plus className="size-5 stroke-3" />
-          {t("overview.actions.add")}
-        </Button>
+
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
+            <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
+              <Plus className="size-5 stroke-3" />
+              {t("overview.actions.add")}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[500px] p-6 gap-6 overflow-y-auto max-h-[90vh]">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold">
+                {t("form.title.add")}
+              </DialogTitle>
+            </DialogHeader>
+            <CreateWalletForm onSuccess={() => setIsDialogOpen(false)} />
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Stats Grid */}
