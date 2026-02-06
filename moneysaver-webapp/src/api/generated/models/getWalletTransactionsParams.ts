@@ -9,9 +9,12 @@ import type { TransactionType } from './transactionType';
 export type GetWalletTransactionsParams = {
 /**
  * Optional filter to restrict transactions to a specific type.
-See MoneySaver.Contracts.Common.TransactionType for possible values.
  */
 transactionType?: TransactionType;
+/**
+ * Optional filter to restrict results to specific budgets.
+ */
+budgetIds?: string[];
 /**
  * Filter by one or more transaction category identifiers.
  */

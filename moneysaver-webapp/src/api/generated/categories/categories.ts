@@ -27,6 +27,8 @@ import type {
   CreateTransactionCategoryRequest,
   ErrorResponse,
   GetCategoriesParams,
+  GetCategoryTransactionsParams,
+  PagedTransactionsResponse,
   ProblemDetails,
   TransactionCategoryListResponse,
   TransactionCategoryResponse,
@@ -417,4 +419,101 @@ export const useDeleteCategory = <TError = ErrorType<ErrorResponse | ProblemDeta
       > => {
       return useMutation(getDeleteCategoryMutationOptions(options), queryClient);
     }
+    /**
+ * @summary Retrieves transactions scoped to a specific category.
+ */
+export const getCategoryTransactions = (
+    categoryId: string,
+    params?: GetCategoryTransactionsParams,
+ options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return axiosInstance<PagedTransactionsResponse>(
+      {url: `/api/users/me/categories/${categoryId}/transactions`, method: 'GET',
+        params, signal
+    },
+      options);
+    }
+  
+
+
+
+export const getGetCategoryTransactionsQueryKey = (categoryId: string,
+    params?: GetCategoryTransactionsParams,) => {
+    return [
+    `/api/users/me/categories/${categoryId}/transactions`, ...(params ? [params] : [])
+    ] as const;
+    }
+
     
+export const getGetCategoryTransactionsQueryOptions = <TData = Awaited<ReturnType<typeof getCategoryTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(categoryId: string,
+    params?: GetCategoryTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCategoryTransactionsQueryKey(categoryId,params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCategoryTransactions>>> = ({ signal }) => getCategoryTransactions(categoryId,params, requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(categoryId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCategoryTransactions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCategoryTransactionsQueryResult = NonNullable<Awaited<ReturnType<typeof getCategoryTransactions>>>
+export type GetCategoryTransactionsQueryError = ErrorType<ProblemDetails | ErrorResponse>
+
+
+export function useGetCategoryTransactions<TData = Awaited<ReturnType<typeof getCategoryTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ categoryId: string,
+    params: undefined |  GetCategoryTransactionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryTransactions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCategoryTransactions>>,
+          TError,
+          Awaited<ReturnType<typeof getCategoryTransactions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCategoryTransactions<TData = Awaited<ReturnType<typeof getCategoryTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ categoryId: string,
+    params?: GetCategoryTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryTransactions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCategoryTransactions>>,
+          TError,
+          Awaited<ReturnType<typeof getCategoryTransactions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCategoryTransactions<TData = Awaited<ReturnType<typeof getCategoryTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ categoryId: string,
+    params?: GetCategoryTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Retrieves transactions scoped to a specific category.
+ */
+
+export function useGetCategoryTransactions<TData = Awaited<ReturnType<typeof getCategoryTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ categoryId: string,
+    params?: GetCategoryTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCategoryTransactionsQueryOptions(categoryId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+

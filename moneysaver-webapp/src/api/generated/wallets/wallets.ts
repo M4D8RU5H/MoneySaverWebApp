@@ -27,6 +27,8 @@ import type {
   AddTransactionToWalletRequest,
   CreateWalletRequest,
   ErrorResponse,
+  GetWalletTransactionsParams,
+  PagedTransactionsResponse,
   ProblemDetails,
   TransactionListItemResponse,
   UpdateTransactionRequest,
@@ -45,70 +47,103 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 /**
- * @summary Creates a new transaction within a specific wallet.
+ * @summary Retrieves a specific transaction.
  */
-export const addTransaction = (
+export const getTransaction = (
     walletId: string,
-    addTransactionToWalletRequest: AddTransactionToWalletRequest,
+    transactionId: string,
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
       
       
       return axiosInstance<TransactionListItemResponse>(
-      {url: `/api/users/me/wallets/${walletId}/transactions`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: addTransactionToWalletRequest, signal
+      {url: `/api/users/me/wallets/${walletId}/transactions/${transactionId}`, method: 'GET', signal
     },
       options);
     }
   
 
 
-export const getAddTransactionMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addTransaction>>, TError,{walletId: string;data: AddTransactionToWalletRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof addTransaction>>, TError,{walletId: string;data: AddTransactionToWalletRequest}, TContext> => {
 
-const mutationKey = ['addTransaction'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
+export const getGetTransactionQueryKey = (walletId: string,
+    transactionId: string,) => {
+    return [
+    `/api/users/me/wallets/${walletId}/transactions/${transactionId}`
+    ] as const;
+    }
+
+    
+export const getGetTransactionQueryOptions = <TData = Awaited<ReturnType<typeof getTransaction>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(walletId: string,
+    transactionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTransaction>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTransactionQueryKey(walletId,transactionId);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTransaction>>> = ({ signal }) => getTransaction(walletId,transactionId, requestOptions, signal);
 
       
 
+      
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addTransaction>>, {walletId: string;data: AddTransactionToWalletRequest}> = (props) => {
-          const {walletId,data} = props ?? {};
+   return  { queryKey, queryFn, enabled: !!(walletId && transactionId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTransaction>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
 
-          return  addTransaction(walletId,data,requestOptions)
-        }
-
-
-
-        
+export type GetTransactionQueryResult = NonNullable<Awaited<ReturnType<typeof getTransaction>>>
+export type GetTransactionQueryError = ErrorType<ProblemDetails | ErrorResponse>
 
 
-  return  { mutationFn, ...mutationOptions }}
-
-    export type AddTransactionMutationResult = NonNullable<Awaited<ReturnType<typeof addTransaction>>>
-    export type AddTransactionMutationBody = AddTransactionToWalletRequest
-    export type AddTransactionMutationError = ErrorType<ErrorResponse | ProblemDetails>
-
-    /**
- * @summary Creates a new transaction within a specific wallet.
+export function useGetTransaction<TData = Awaited<ReturnType<typeof getTransaction>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ walletId: string,
+    transactionId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTransaction>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTransaction>>,
+          TError,
+          Awaited<ReturnType<typeof getTransaction>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetTransaction<TData = Awaited<ReturnType<typeof getTransaction>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ walletId: string,
+    transactionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTransaction>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTransaction>>,
+          TError,
+          Awaited<ReturnType<typeof getTransaction>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetTransaction<TData = Awaited<ReturnType<typeof getTransaction>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ walletId: string,
+    transactionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTransaction>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Retrieves a specific transaction.
  */
-export const useAddTransaction = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addTransaction>>, TError,{walletId: string;data: AddTransactionToWalletRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof addTransaction>>,
-        TError,
-        {walletId: string;data: AddTransactionToWalletRequest},
-        TContext
-      > => {
-      return useMutation(getAddTransactionMutationOptions(options), queryClient);
-    }
-    /**
+
+export function useGetTransaction<TData = Awaited<ReturnType<typeof getTransaction>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ walletId: string,
+    transactionId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTransaction>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetTransactionQueryOptions(walletId,transactionId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+/**
  * @summary Updates transaction details.
  */
 export const updateTransaction = (
@@ -234,6 +269,168 @@ export const useRemoveTransaction = <TError = ErrorType<ProblemDetails | ErrorRe
         TContext
       > => {
       return useMutation(getRemoveTransactionMutationOptions(options), queryClient);
+    }
+    /**
+ * @summary Retrieves transactions scoped to a specific wallet.
+ */
+export const getWalletTransactions = (
+    walletId: string,
+    params?: GetWalletTransactionsParams,
+ options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return axiosInstance<PagedTransactionsResponse>(
+      {url: `/api/users/me/wallets/${walletId}/transactions`, method: 'GET',
+        params, signal
+    },
+      options);
+    }
+  
+
+
+
+export const getGetWalletTransactionsQueryKey = (walletId: string,
+    params?: GetWalletTransactionsParams,) => {
+    return [
+    `/api/users/me/wallets/${walletId}/transactions`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+    
+export const getGetWalletTransactionsQueryOptions = <TData = Awaited<ReturnType<typeof getWalletTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(walletId: string,
+    params?: GetWalletTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWalletTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWalletTransactionsQueryKey(walletId,params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWalletTransactions>>> = ({ signal }) => getWalletTransactions(walletId,params, requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(walletId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWalletTransactions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetWalletTransactionsQueryResult = NonNullable<Awaited<ReturnType<typeof getWalletTransactions>>>
+export type GetWalletTransactionsQueryError = ErrorType<ProblemDetails | ErrorResponse>
+
+
+export function useGetWalletTransactions<TData = Awaited<ReturnType<typeof getWalletTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ walletId: string,
+    params: undefined |  GetWalletTransactionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWalletTransactions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWalletTransactions>>,
+          TError,
+          Awaited<ReturnType<typeof getWalletTransactions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetWalletTransactions<TData = Awaited<ReturnType<typeof getWalletTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ walletId: string,
+    params?: GetWalletTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWalletTransactions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWalletTransactions>>,
+          TError,
+          Awaited<ReturnType<typeof getWalletTransactions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetWalletTransactions<TData = Awaited<ReturnType<typeof getWalletTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ walletId: string,
+    params?: GetWalletTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWalletTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Retrieves transactions scoped to a specific wallet.
+ */
+
+export function useGetWalletTransactions<TData = Awaited<ReturnType<typeof getWalletTransactions>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
+ walletId: string,
+    params?: GetWalletTransactionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWalletTransactions>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetWalletTransactionsQueryOptions(walletId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+/**
+ * @summary Creates a new transaction within a specific wallet.
+ */
+export const addTransaction = (
+    walletId: string,
+    addTransactionToWalletRequest: AddTransactionToWalletRequest,
+ options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return axiosInstance<TransactionListItemResponse>(
+      {url: `/api/users/me/wallets/${walletId}/transactions`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: addTransactionToWalletRequest, signal
+    },
+      options);
+    }
+  
+
+
+export const getAddTransactionMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addTransaction>>, TError,{walletId: string;data: AddTransactionToWalletRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof addTransaction>>, TError,{walletId: string;data: AddTransactionToWalletRequest}, TContext> => {
+
+const mutationKey = ['addTransaction'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addTransaction>>, {walletId: string;data: AddTransactionToWalletRequest}> = (props) => {
+          const {walletId,data} = props ?? {};
+
+          return  addTransaction(walletId,data,requestOptions)
+        }
+
+
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddTransactionMutationResult = NonNullable<Awaited<ReturnType<typeof addTransaction>>>
+    export type AddTransactionMutationBody = AddTransactionToWalletRequest
+    export type AddTransactionMutationError = ErrorType<ErrorResponse | ProblemDetails>
+
+    /**
+ * @summary Creates a new transaction within a specific wallet.
+ */
+export const useAddTransaction = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addTransaction>>, TError,{walletId: string;data: AddTransactionToWalletRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addTransaction>>,
+        TError,
+        {walletId: string;data: AddTransactionToWalletRequest},
+        TContext
+      > => {
+      return useMutation(getAddTransactionMutationOptions(options), queryClient);
     }
     /**
  * @summary Creates a new wallet for the current user.
