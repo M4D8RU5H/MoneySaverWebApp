@@ -1,7 +1,8 @@
+// src/features/dashboard/components/DashboardOverview.tsx
 "use client"
 
 import { useState } from "react";
-import { Wallet, ArrowUpRight, ArrowDownRight, CreditCard, Plus, Calendar, MoreVertical } from "lucide-react";
+import { Wallet, ArrowUpRight, ArrowDownRight, CreditCard, Plus, Calendar, MoreVertical, Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
@@ -12,8 +13,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 
 import { AddTransactionForm } from "@/features/transactions/components/AddTransactionForm";
 import { TransactionList } from "@/features/transactions/components/TransactionList";
-import { DateRangePreset } from "@/features/transactions/constants/date-ranges";
+import { TransactionFilterBar } from "@/features/transactions/components/TransactionFilterBar";
+import { useTransactionFilters } from "@/features/transactions/hooks/useTransactionFilters";
+import { DateRangePreset } from "@/utils";
 import { useDashboardOverview } from "../hooks/useDashboardOverview";
+import { CategoryStructureChart } from "@/features/reports/components/CategoryStructureChart";
 import { cn } from "@/lib/utils";
 
 export const DashboardOverview = () => {
@@ -22,8 +26,12 @@ export const DashboardOverview = () => {
   
   const { 
     balance, cashFlow, budget, transactions, 
-    range, setRange, isLoading, isTransactionsLoading 
+    range, setRange, isLoading, isTransactionsLoading,
+    fromDate: globalFrom, toDate: globalTo
   } = useDashboardOverview();
+
+  const { filters } = useTransactionFilters("report");
+  const chartType = filters.transactionType === "INCOME" ? "Income" : "Expense";
 
   return (
     <div className="flex flex-col h-auto lg:h-[calc(100vh-120px)] space-y-6 lg:space-y-8 overflow-visible lg:overflow-hidden p-1">
@@ -42,10 +50,10 @@ export const DashboardOverview = () => {
         <div className="flex items-center gap-3">
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-            <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20  h-11 px-5">
-              <Plus className="size-5 stroke-3" />
-              {t("dashboard:header.actions.add")}
-            </Button>
+              <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
+                <Plus className="size-5 stroke-3" />
+                {t("dashboard:header.actions.add")}
+              </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
               <DialogHeader>
@@ -102,17 +110,46 @@ export const DashboardOverview = () => {
       {/* Main Content Area */}
       <div className="flex-1 min-h-0 grid gap-6 lg:grid-cols-7 px-1 pb-4">
         
-        {/* Structure Chart */}
-        <Card className="col-span-1 lg:col-span-4 border-none shadow-sm bg-card/50 flex flex-col overflow-hidden">
-          <CardHeader className="shrink-0">
-            <CardTitle className="text-base font-semibold">
-              {t("dashboard:charts.structure.title")}
-            </CardTitle>
+        {/* Structure Chart Container */}
+        <Card className="col-span-1 lg:col-span-4 border-none shadow-sm bg-card/50 flex flex-col min-h-0 overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between py-3 shrink-0">
+            <div className="flex items-center gap-2">
+              <CardTitle className="text-sm font-semibold">{t("dashboard:charts.structure.title")}</CardTitle>
+            </div>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="size-8">
+                  <MoreVertical className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="p-3 w-auto min-w-50 flex flex-col gap-3">
+                <div className="flex items-center gap-2 pb-2 border-b mb-1">
+                  <Settings2 className="size-3.5 text-muted-foreground" />
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Opcje wykresu
+                  </span>
+                </div>
+                <div onKeyDown={(e) => e.stopPropagation()}>
+                  <TransactionFilterBar 
+                    keyPrefix="report"
+                    typeMode="strict"
+                    className="flex-col items-start gap-4"
+                    include={['date', 'date:presets', 'type']} 
+                  />
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </CardHeader>
-          <CardContent className="flex-1 min-h-[300px] lg:min-h-0 border-2 border-dashed border-muted rounded-xl m-4 mt-0 flex items-center justify-center">
-            <p className="text-muted-foreground text-sm italic text-center px-4">
-              {t("dashboard:charts.structure.placeholder")}
-            </p>
+          <CardContent className="flex-1 min-h-0">
+            <CategoryStructureChart 
+              type={chartType}
+              params={{ 
+                fromDate: filters.fromDate || globalFrom, 
+                toDate: filters.toDate || globalTo 
+              }}
+              title="" // Czyścimy tytuł wewnątrz komponentu, bo mamy go w CardHeader
+            /> 
           </CardContent>
         </Card>
 
