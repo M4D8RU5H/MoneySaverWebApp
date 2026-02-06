@@ -4,7 +4,7 @@ import { useTotalBalanceStats } from "@/features/wallets/hooks/useTotalBalanceSt
 import { useCurrentMonthCashFlowStats } from "@/features/reports/hooks/useCurrentMonthCashFlowStats";
 import { useActiveBudgetStats } from "@/features/budgets/hooks/useActiveBudgetStats";
 import { useRecentTransactions } from "@/features/transactions/hooks/useRecentTransactions";
-import { DateRangePreset, resolveDateRange, type DateRangePresetType } from "@/features/transactions/constants/date-ranges";
+import { DateRangePreset, resolveDateRange, type DateRangePresetType } from "@/utils";
 
 export const useDashboardOverview = () => {
   const [range, setRange] = useState<DateRangePresetType>(DateRangePreset.ThisMonth);
@@ -28,5 +28,6 @@ export const useDashboardOverview = () => {
     setRange,
     isLoading: isBalanceLoading || isCashFlowLoading || isBudgetsLoading,
     isTransactionsLoading,
+    ...dateParams
   };
 };

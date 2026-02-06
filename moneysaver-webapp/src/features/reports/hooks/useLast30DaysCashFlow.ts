@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
-import { useGetCashFlowReport } from './useGetCashFlowReport';
+import { useGetCashFlowReport } from './useCashFlowReport';
 import { getLastDaysRange, formatCurrency } from '@/utils';
 
 export const useLast30DaysCashFlow = () => {
-  // Obliczamy parametry raz przy montowaniu
   const queryParams = useMemo(() => getLastDaysRange(30), []);
 
   const { data, isLoading, error } = useGetCashFlowReport(queryParams);
