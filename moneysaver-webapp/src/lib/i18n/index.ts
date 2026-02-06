@@ -8,7 +8,8 @@ import plDashboard from '@/locales/pl/dashboard.json';
 import plTransactions from '@/locales/pl/transactions.json';
 import plWallets from '@/locales/pl/wallets.json'; 
 import plCategories from '@/locales/pl/categories.json';
-import plCommon from '@/locales/pl/common.json'; // Importuj wspólne tłumaczenia
+import plReports from '@/locales/pl/reports.json';
+import plCommon from '@/locales/pl/common.json'; 
 
 i18n
   .use(LanguageDetector)
@@ -21,12 +22,13 @@ i18n
         transactions: plTransactions,
         wallets: plWallets,
         categories: plCategories,
-        common: plCommon // Rejestruj namespace
+        reports: plReports,
+        common: plCommon 
       }
     },
     lng: 'pl', 
     fallbackLng: 'pl',
-    ns: ['auth', 'dashboard', 'transactions', 'wallets', 'categories', 'common'], 
+    ns: ['auth', 'dashboard', 'transactions', 'wallets', 'categories', 'reports', 'common'], 
     defaultNS: 'auth', 
     interpolation: { escapeValue: false },
     detection: {
