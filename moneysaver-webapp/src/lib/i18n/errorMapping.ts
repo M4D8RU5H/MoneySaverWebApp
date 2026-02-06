@@ -7,6 +7,8 @@ export const DOMAIN_TO_NAMESPACE: Record<string, string> = {
   'user.profile': 'profile',
   'user.settings': 'settings',
   'transaction': 'transactions',
+  'wallet': 'wallets',
+  'budget': 'budgets',
   'account': 'finance',
   // Default fallback for any other codes
   'user': 'auth', 
