@@ -10,7 +10,6 @@ import {
   Settings2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -32,7 +31,6 @@ import { TransactionList } from "@/features/transactions/components/TransactionL
 import { TransactionFilterBar } from "@/features/transactions/components/TransactionFilterBar";
 import { useDashboardOverview } from "../hooks/useDashboardOverview";
 import { CategoryStructureChart } from "@/features/reports/components/CategoryStructureChart";
-import { TransactionType } from "@/api/generated/models";
 
 export const DashboardOverview = () => {
   const { t } = useTranslation(["dashboard", "transactions", "common", "reports"]);
@@ -49,13 +47,11 @@ export const DashboardOverview = () => {
     chartTitle,
     reportDateLabel,
     recentDateLabel,
-    globalFrom,
-    globalTo,
+    chartParams,
   } = useDashboardOverview();
 
   return (
     <div className="flex h-auto flex-col space-y-6 overflow-visible p-1 lg:h-[calc(100vh-120px)] lg:space-y-8 lg:overflow-hidden">
-      {/* Header Section */}
       <div className="flex shrink-0 flex-col gap-4 px-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">
@@ -86,7 +82,6 @@ export const DashboardOverview = () => {
         </div>
       </div>
 
-      {/* Stats Grid */}
       <div className="grid shrink-0 gap-4 grid-cols-1 px-1 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           title={t("dashboard:stats.total_balance.title")}
@@ -127,13 +122,10 @@ export const DashboardOverview = () => {
       </div>
 
       <div className="grid flex-1 gap-6 px-1 pb-4 min-h-0 lg:grid-cols-7">
-        {/* Structure Chart */}
         <Card className="col-span-1 flex flex-col overflow-hidden border-none bg-card/50 shadow-sm min-h-0 lg:col-span-4">
           <CardHeader className="flex shrink-0 flex-row items-center justify-between py-3">
             <div className="space-y-0.5">
-              <CardTitle className="text-sm font-semibold">
-                {chartTitle}
-              </CardTitle>
+              <CardTitle className="text-sm font-semibold">{chartTitle}</CardTitle>
               <p className="text-[10px] lowercase text-muted-foreground first-letter:uppercase">
                 {reportDateLabel}
               </p>
@@ -164,14 +156,14 @@ export const DashboardOverview = () => {
           </CardHeader>
           <CardContent className="flex-1 min-h-0">
             <CategoryStructureChart
-              type={chartType as TransactionType}
-              params={{ fromDate: globalFrom || "", toDate: globalTo || "" }}
+              key={`chart-${chartType}-${chartParams.fromDate}-${chartParams.toDate}`}
+              type={chartType}
+              params={chartParams}
               title=""
             />
           </CardContent>
         </Card>
 
-        {/* Recent Transactions List */}
         <Card className="col-span-1 flex flex-col overflow-hidden border-none bg-card/50 shadow-sm min-h-0 lg:col-span-3">
           <CardHeader className="flex shrink-0 flex-row items-center justify-between py-3">
             <div className="space-y-0.5">
@@ -192,7 +184,7 @@ export const DashboardOverview = () => {
                 <div className="mb-1 flex items-center gap-2 border-b pb-2">
                   <Settings2 className="size-3.5 text-muted-foreground" />
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                    {t("dashboard:recent_transactions.filters_label", "Filtry listy")}
+                    {t("dashboard:recent_transactions.filters_label")}
                   </span>
                 </div>
                 <div onKeyDown={(e) => e.stopPropagation()}>
@@ -206,21 +198,16 @@ export const DashboardOverview = () => {
               </DropdownMenuContent>
             </DropdownMenu>
           </CardHeader>
-          <CardContent className="flex-none overflow-y-visible px-4 pb-4 min-h-0 scrollbar-thin scrollbar-thumb-muted-foreground/10 lg:flex-1 lg:overflow-y-auto">
+          <CardContent className="flex-none overflow-y-visible px-4 pb-4 min-h-0 scrollbar-thin lg:flex-1 lg:overflow-y-auto">
             <div className="flex flex-col">
-              <TransactionList
-                transactions={transactions}
-                isLoading={isTransactionsLoading}
-              />
+              <TransactionList transactions={transactions} isLoading={isTransactionsLoading} />
               {!isTransactionsLoading && transactions.length > 0 && (
                 <Button
                   variant="ghost"
                   className="mt-6 h-10 w-full shrink-0 justify-start px-2 text-sm font-bold text-primary hover:bg-primary/5"
                   asChild
                 >
-                  <a href="/transactions">
-                    {t("dashboard:recent_transactions.view_all")}
-                  </a>
+                  <a href="/transactions">{t("dashboard:recent_transactions.view_all")}</a>
                 </Button>
               )}
             </div>

@@ -1,6 +1,6 @@
-// src/features/transactions/components/filters/BudgetMultiSelect.tsx
 "use client";
 
+import { useMemo } from "react";
 import { useBudgets } from "@/features/budgets/hooks/useBudgets";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -9,23 +9,23 @@ import { useTranslation } from "react-i18next";
 interface Props {
   value: string[];
   onChange: (value: string[]) => void;
+  disabled?: boolean; // Nowy opcjonalny prop
 }
 
-export const BudgetMultiSelect = ({ value, onChange }: Props) => {
+export const BudgetMultiSelect = ({ value, onChange, disabled }: Props) => {
   const { t } = useTranslation("common");
-  
-  /* Fetch budget data from generated API hooks */
   const { data, isLoading } = useBudgets();
+
+  const options = useMemo(() => 
+    data?.budgets?.map((budget) => ({
+      label: budget.name ?? t("labels.unknown"),
+      value: budget.budgetId ?? "",
+    })) ?? [],
+  [data, t]);
 
   if (isLoading) {
     return <Skeleton className="h-10 w-45" />;
   }
-
-  /* Transform API items into select options */
-  const options = data?.budgets?.map((budget) => ({
-    label: budget.name ?? "",
-    value: budget.budgetId ?? "",
-  })) ?? [];
 
   return (
     <MultiSelect
@@ -34,7 +34,9 @@ export const BudgetMultiSelect = ({ value, onChange }: Props) => {
       value={value}
       onValueChange={onChange}
       maxCount={1}
+      allSelectedLabel={t("transaction_types.all")}
       className="min-w-45"
+      disabled={disabled} // Przekazanie do bazowego komponentu
     />
   );
 };

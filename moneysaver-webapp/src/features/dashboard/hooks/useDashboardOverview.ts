@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useTotalBalanceStats } from "@/features/wallets/hooks/useTotalBalanceStats";
@@ -13,63 +15,68 @@ export const useDashboardOverview = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const { filters: reportFilters, setFilters: setReportFilters } = useTransactionFilters("report");
-  
   const { filters: recentFilters, setFilters: setRecentFilters } = useTransactionFilters("recent");
 
+  const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
+
   useEffect(() => {
-    if (!reportFilters.range && !reportFilters.fromDate) {
-      const { fromDate, toDate } = resolveDateRange(DateRangePreset.Last30Days);
-      setReportFilters({ 
-        range: DateRangePreset.Last30Days, 
-        fromDate, 
-        toDate, 
-        transactionType: "EXPENSE",
-        dateMode: "presets"
+    // Inicjalizacja filtrów dla wykresu (Chart)
+    if (!reportFilters.dateMode) {
+      setReportFilters({
+        dateMode: "presets",
+        range: DateRangePreset.Last30Days,
+        fromDate: defaultDates.fromDate,
+        toDate: defaultDates.toDate,
+        transactionType: TransactionType.Expense, // Domyślnie Wydatki
       });
     }
 
-    if (!recentFilters.range && !recentFilters.fromDate) {
-      const { fromDate, toDate } = resolveDateRange(DateRangePreset.Last30Days);
-      setRecentFilters({ 
-        range: DateRangePreset.Last30Days, 
-        fromDate, 
-        toDate, 
-        transactionType: null,
-        dateMode: "presets"
+    // Inicjalizacja filtrów dla ostatnich transakcji
+    if (!recentFilters.dateMode) {
+      setRecentFilters({
+        dateMode: "presets",
+        range: DateRangePreset.Last30Days,
+        fromDate: defaultDates.fromDate,
+        toDate: defaultDates.toDate,
+        transactionType: undefined, // undefined/null oznacza "Wszystkie" (brak filtra)
       });
     }
-  }, []); 
+  }, [defaultDates, reportFilters.dateMode, recentFilters.dateMode, setReportFilters, setRecentFilters]);
 
-  const getDateLabel = (f: any) => {
+  const getDateLabel = (f: typeof reportFilters) => {
+    if (f.dateMode === "month" && f.fromDate) {
+      return new Date(f.fromDate).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    }
+
     if (f.range) {
-      const key = f.range.charAt(0).toLowerCase() + f.range.slice(1);
-      return t(`common:date_ranges.${key}`);
+      // Normalizacja do małych liter, aby pasowało do kluczy w JSON (np. last30days)
+      const translationKey = f.range.toLowerCase();
+      const translation = t(`common:date_ranges.${translationKey}`);
+      return translation.includes("date_ranges.") ? f.range : translation;
     }
-    if (f.fromDate && f.toDate) return `${f.fromDate} - ${f.toDate}`;
-    return t("common:date_ranges.last30Days");
+
+    return f.fromDate && f.toDate
+      ? `${f.fromDate} - ${f.toDate}`
+      : t("common:date_ranges.last30days");
   };
 
   const reportDateLabel = useMemo(() => getDateLabel(reportFilters), [reportFilters, t]);
   const recentDateLabel = useMemo(() => getDateLabel(recentFilters), [recentFilters, t]);
 
   const chartTitle = useMemo(() => {
-    return reportFilters.transactionType === "INCOME" 
-      ? t("dashboard:charts.structure.income_title") 
+    return reportFilters.transactionType === TransactionType.Income
+      ? t("dashboard:charts.structure.income_title")
       : t("dashboard:charts.structure.expense_title");
   }, [reportFilters.transactionType, t]);
-
-  const chartType = reportFilters.transactionType === "INCOME" ? "Income" : "Expense";
 
   const { stats: balance, isLoading: isBalanceLoading } = useTotalBalanceStats();
   const { stats: cashFlow, isLoading: isCashFlowLoading } = useCurrentMonthCashFlowStats();
   const { stats: budget, isLoading: isBudgetsLoading } = useActiveBudgetStats();
 
-  const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
-
   const { data: transactionsData, isLoading: isTransactionsLoading } = useTransactions({
     fromDate: recentFilters.fromDate || defaultDates.fromDate,
     toDate: recentFilters.toDate || defaultDates.toDate,
-    transactionType: recentFilters.transactionType as TransactionType | undefined,
+    transactionType: recentFilters.transactionType,
     pageSize: 50,
     pageNumber: 1,
   });
@@ -83,13 +90,13 @@ export const useDashboardOverview = () => {
     setIsDialogOpen,
     isLoading: isBalanceLoading || isCashFlowLoading || isBudgetsLoading,
     isTransactionsLoading,
-    reportFilters,
-    recentFilters,
-    chartType,
+    chartType: reportFilters.transactionType ?? TransactionType.Expense,
     chartTitle,
     reportDateLabel,
     recentDateLabel,
-    globalFrom: reportFilters.fromDate || defaultDates.fromDate,
-    globalTo: reportFilters.toDate || defaultDates.toDate,
+    chartParams: {
+      fromDate: reportFilters.fromDate || defaultDates.fromDate,
+      toDate: reportFilters.toDate || defaultDates.toDate,
+    },
   };
 };

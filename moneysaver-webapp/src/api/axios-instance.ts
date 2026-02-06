@@ -1,8 +1,28 @@
 import axios, { type AxiosRequestConfig, AxiosError } from 'axios';
-import { toast } from 'sonner'; 
+import { toast } from 'sonner';
 
-export const AXIOS_INSTANCE = axios.create({ 
-  baseURL: 'https://localhost:7101' 
+export const AXIOS_INSTANCE = axios.create({
+  baseURL: 'https://localhost:7101',
+  
+  paramsSerializer: {
+    serialize: (params) => {
+      const searchParams = new URLSearchParams();
+      
+      Object.entries(params).forEach(([key, value]) => {
+        if (Array.isArray(value)) {
+          value.forEach((v) => {
+            if (v !== null && v !== undefined) {
+              searchParams.append(key, v.toString());
+            }
+          });
+        } else if (value !== null && value !== undefined) {
+          searchParams.append(key, value.toString());
+        }
+      });
+      
+      return searchParams.toString();
+    }
+  }
 });
 
 AXIOS_INSTANCE.interceptors.response.use(
@@ -13,11 +33,10 @@ AXIOS_INSTANCE.interceptors.response.use(
 
     if (status === 401 && !isLoginRequest) {
       localStorage.removeItem('token');
-      window.location.href = '/login'; 
+      window.location.href = '/login';
       return Promise.reject(error);
     }
 
-    // Global error handlig for 500 and 403 error codes
     if (!isLoginRequest) {
       if (status >= 500) {
         toast.error('Błąd serwera. Spróbuj ponownie później.');
@@ -40,7 +59,7 @@ export const axiosInstance = <T>(
     ...config,
     ...options,
     headers: {
-      ...config.headers,  
+      ...config.headers,
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options?.headers,
     },

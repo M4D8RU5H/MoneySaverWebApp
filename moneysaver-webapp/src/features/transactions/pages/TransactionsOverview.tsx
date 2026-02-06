@@ -1,64 +1,81 @@
+"use client";
+
 import { Plus, History } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-// Zmiana Sheet na Dialog dla wyśrodkowanego modala
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 import { TransactionList } from "../components/TransactionList";
 import { AddTransactionForm } from "../components/AddTransactionForm";
-import { useRecentTransactions } from "../hooks/useRecentTransactions";
-import { DateRangePreset } from "../constants/date-ranges";
+import { TransactionFilterBar } from "../components/TransactionFilterBar";
+import { useTransactionsOverview } from "../hooks/useTransactionsOverview";
 
 export const TransactionsOverview = () => {
-  const { t } = useTranslation("transactions");
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-
-  const { data, isLoading } = useRecentTransactions({
-    range: DateRangePreset.Last30Days,
-  });
-
-  const handleEdit = ({ transactionId, walletId }: { transactionId: string; walletId: string }) => {
-    console.log(`Editing: ${transactionId} in wallet: ${walletId}`);
-  };
+  const { t } = useTranslation(["transactions", "common"]);
+  const {
+    transactions,
+    isLoading,
+    isDialogOpen,
+    setIsDialogOpen,
+    handleEdit,
+    handleAddSuccess,
+  } = useTransactionsOverview();
 
   return (
     <div className="space-y-8">
+      {/* Header Section */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
-            {t("overview.title")}
+          <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">
+            {t("transactions:overview.title")}
           </h1>
-          <p className="text-sm lg:text-base text-muted-foreground flex items-center gap-2">
+          <p className="flex items-center gap-2 text-sm text-muted-foreground lg:text-base">
             <History className="size-4" />
-            {t("overview.subtitle")}
+            {t("transactions:overview.subtitle")}
           </p>
         </div>
 
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20  h-11 px-5">
+            <Button className="h-11 gap-2 self-start px-5 shadow-lg shadow-primary/20 sm:self-center">
               <Plus className="size-5 stroke-3" />
-              {t("overview.actions.add")}
+              {t("transactions:overview.actions.add")}
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
+          <DialogContent className="max-h-[90vh] gap-6 overflow-y-auto p-6 sm:max-w-125">
             <DialogHeader>
               <DialogTitle className="text-2xl font-bold">
-                {t("form.title.add")}
+                {t("transactions:form.title.add")}
               </DialogTitle>
             </DialogHeader>
-            <AddTransactionForm onSuccess={() => setIsDialogOpen(false)} />
+            <AddTransactionForm onSuccess={handleAddSuccess} />
           </DialogContent>
         </Dialog>
-      </div> 
-      
-      <TransactionList 
-        transactions={data?.transactions ?? []} 
-        isLoading={isLoading} 
-        onEdit={handleEdit}
-      />
+      </div>
+
+      {/* Filter Bar Section */}
+      <div className="rounded-xl border bg-card/50 p-4 shadow-sm">
+        <TransactionFilterBar 
+          keyPrefix="overview" 
+          typeMode="optional"
+        />
+      </div>
+
+      {/* Transactions List Section */}
+      <div className="min-h-100">
+        <TransactionList
+          transactions={transactions}
+          isLoading={isLoading}
+          onEdit={handleEdit}
+        />
+      </div>
     </div>
   );
 };

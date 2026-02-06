@@ -1,5 +1,6 @@
-"use client"
+"use client";
 
+import { useEffect, useMemo } from "react";
 import { useWallets } from "@/features/wallets/hooks/useWallets";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,15 +15,25 @@ export const WalletMultiSelect = ({ value, onChange }: Props) => {
   const { t } = useTranslation("common");
   const { data, isLoading } = useWallets();
 
+  const options = useMemo(() => 
+    data?.wallets?.map(wallet => ({
+      label: wallet.name ?? t("labels.unknown"),
+      value: wallet.walletId ?? ""
+    })) ?? [], 
+  [data, t]);
+
+  /**
+   * Automatically select all available wallets if no selection is present.
+   */
+  useEffect(() => {
+    if (!isLoading && options.length > 0 && (!value || value.length === 0)) {
+      onChange(options.map(o => o.value));
+    }
+  }, [isLoading, options, value.length, onChange]);
+
   if (isLoading) {
     return <Skeleton className="h-10 w-50" />;
   }
-
-  /* Ensure label and value are always strings using nullish coalescing */
-  const options = data?.wallets?.map(wallet => ({
-    label: wallet.name ?? "Unknown",
-    value: wallet.walletId ?? ""
-  })) ?? [];
 
   return (
     <MultiSelect
@@ -30,7 +41,9 @@ export const WalletMultiSelect = ({ value, onChange }: Props) => {
       options={options}
       value={value}
       onValueChange={onChange}
-      maxCount={2}
+      maxCount={1}
+      allSelectedLabel={t("transaction_types.all")}
+      className="min-w-50"
     />
   );
 };
