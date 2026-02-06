@@ -19,9 +19,17 @@ interface CurrencySelectProps {
   placeholder?: string;
   error?: boolean;
   disabled?: boolean;
+  className?: string; 
 }
 
-export const CurrencySelect = ({ value, onChange, placeholder, error, disabled }: CurrencySelectProps) => {
+export const CurrencySelect = ({ 
+  value, 
+  onChange, 
+  placeholder, 
+  error, 
+  disabled,
+  className 
+}: CurrencySelectProps) => {
   const { data, isLoading } = useCurrencies();
   const currencies = data?.currencies ?? [];
 
@@ -37,12 +45,19 @@ export const CurrencySelect = ({ value, onChange, placeholder, error, disabled }
   }, [isLoading, currencies, value, onChange]);
 
   if (isLoading) {
-    return <Skeleton className="h-16 w-full rounded-md" />;
+    // Match the skeleton height to the trigger via className if provided
+    return <Skeleton className={cn("h-16 w-full rounded-md", className)} />;
   }
 
   return (
     <Select value={value} onValueChange={onChange} disabled={disabled}>
-      <SelectTrigger className={cn("h-16", error && "border-destructive ring-destructive")}>
+      <SelectTrigger 
+        className={cn(
+          "h-16", // Default height
+          error && "border-destructive ring-destructive",
+          className // Allow overrides from props
+        )}
+      >
         <SelectValue placeholder={placeholder || "Select currency"} />
       </SelectTrigger>
       
