@@ -26,14 +26,22 @@
   },
   "charts": {
     "structure": {
-      "title": "Struktura wydatków",
-      "placeholder": "Miejsce na wykres (Recharts)"
+      "expense_title": "Struktura wydatków",
+      "income_title": "Struktura przychodów",
+      "options_label": "Opcje wykresu",
+      "total_label": "Razem",
+      "no_data_description": "Brak danych do wyświetlenia dla wybranego okresu"
     }
   },
   "recent_transactions": {
     "title": "Ostatnie transakcje",
+    "filters_label": "Filtry listy",
     "view_all": "Zobacz wszystkie",
     "today": "Dziś",
     "yesterday": "Wczoraj"
+  },
+  "legend": {
+    "others": "Pozostałe",
+    "percentage_suffix": "% udziału"
   }
 }
