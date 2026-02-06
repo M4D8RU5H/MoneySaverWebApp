@@ -3,16 +3,16 @@
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { useCreateWallet } from "@/api/generated/wallets/wallets";
+import { useCreateWallet as useCreateWalletOrval } from "@/api/generated/wallets/wallets";
 import { getGetWalletsQueryKey } from "@/api/generated/wallets/wallets";
 import { useInvalidateFinancialData } from "@/features/transactions/hooks/useInvalidateFinancialData";
 
-export const useAddWallet = () => {
+export const useCreateWallet = () => {
   const { t } = useTranslation("wallets");
   const queryClient = useQueryClient();
   const invalidateFinancialData = useInvalidateFinancialData();
 
-  return useCreateWallet({
+  return useCreateWalletOrval({
     mutation: {
       onSuccess: async () => {
         await queryClient.invalidateQueries({ 
