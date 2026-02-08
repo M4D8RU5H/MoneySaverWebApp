@@ -22,11 +22,6 @@ export const CategoryList = ({ type }: CategoryListProps) => {
       {data?.categories?.map((category) => (
         <CategoryItem key={category.categoryId} category={category} type={type} />
       ))}
-
-      <button className="flex items-center justify-center gap-2 p-4 h-23 rounded-xl border-2 border-dashed border-border text-muted-foreground/50 hover:border-primary/50 hover:text-primary transition-all group">
-        <Plus className="size-7" />
-        <span className="text-[15px] font-bold tracking-tight">{t("list.add_new")}</span>
-      </button>
     </div>
   );
 };
