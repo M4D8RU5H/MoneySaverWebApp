@@ -40,7 +40,7 @@
     "save": "Zapisz zmiany",
     "creating": "Tworzenie...",
     "saving": "Zapisywanie...",
-    "success_message": "Kategoria została utworzona pomyślnie.",
+    "success_message": "Kategoria została utworzona.",
     "update_success_message": "Kategoria została zaktualizowana pomyślnie.",
     "delete_success_message": "Kategoria została usunięta.",
     "validation": {

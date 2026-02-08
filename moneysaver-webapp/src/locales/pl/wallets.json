@@ -52,6 +52,7 @@
     },
     "submit": "Utwórz portfel",
     "creating": "Tworzenie...",
+    "success_message": "Portfel został utworzony.",
     "validation": {
       "name_required": "Nazwa portfela jest wymagana",
       "name_too_long": "Nazwa nie może przekraczać 50 znaków",
