@@ -2,9 +2,9 @@
   "date_ranges": {
     "placeholder": "Wybierz zakres",
     "today": "Dzisiaj",
-    "thisWeek": "W tym tygodniu",
-    "thisMonth": "W tym miesiącu",
-    "thisYear": "W tym roku",
+    "thisweek": "W tym tygodniu",
+    "thismonth": "W tym miesiącu",
+    "thisyear": "W tym roku",
     "last7days": "Ostatnie 7 dni",
     "last30days": "Ostatnie 30 dni",
     "last3months": "Ostatnie 3 miesiące",
@@ -35,6 +35,9 @@
     },
     "actions": {
       "reset": "Resetuj filtry"
+    },
+      "validation": {
+      "range_error": "Kwota minimalna musi być mniejsza od kwoty maksymalnej."
     }
   },
   "transaction_types": {
