@@ -1,32 +1,27 @@
 # GIT & COMMIT STRATEGY - CRITICAL INSTRUCTIONS
 
-## 1. ATOMICITY (One File = One Commit)
-- **Rule:** Never squash multiple files into a single commit unless they are strictly inseparable (e.g., a file renaming pair).
-- **Execution:** For every set of changes, analyze the files and execute `git add <file>` followed by `git commit` sequentially for each file.
+## 1. SAFETY & SCOPE (Strict Constraints)
+- **Current Branch Only:** NEVER switch branches automatically. Commit ONLY to the currently active branch.
+- **Staged Changes Only:** You are authorized to commit only changes that are currently staged or explicitly selected for staging. Do not indiscriminately add all untracked files (`git add .`) unless specifically instructed.
 
-## 2. FORMAT: Conventional Commits with Custom Scopes
+## 2. ATOMICITY (One File = One Commit)
+- **Rule:** Never squash multiple files into a single commit unless they are strictly inseparable (e.g., a file renaming pair).
+- **Execution:** Analyze the staged/modified files and execute `git add <file>` followed by `git commit` sequentially for each file to maintain granular history.
+
+## 3. FORMAT: Conventional Commits with Custom Scopes
 - **Specification:** Strictly follow Conventional Commits v1.0.0.
 - **Pattern:** `<type>[<scope>]: <description>`
 - **Scope Requirement:** ALWAYS use **square brackets** for the scope.
-  - Correct: `feat[Auth]: ...`, `style[UI]: ...`, `refactor[UserList]: ...`
+  - Correct: `feat[Auth]: ...`, `fix[API]: ...`
   - Incorrect: `feat(Auth): ...`, `feat: ...`
 - **Language:** Minimalist, professional English. Use imperative mood (e.g., "add" not "added").
 
-## 3. NARRATIVE CONTEXT (The "Storytelling" Rule)
-You must treat the commit history as a linear story. Before committing a file, check its place in the sequence:
-- **Look Backward:** If the current file implements something defined in the *previous* commit, reference it.
-  - Example: `feat[Service]: implement login logic defined in previous interface commit`
-- **Look Forward:** If the current file prepares data for the *next* file, mention it.
-  - Example: `feat[Model]: define User schema (foundation for upcoming controller)`
-- **Goal:** A developer reading the log should see a logical progression of changes.
+## 4. EXTENDED DESCRIPTIONS (For Complex Changes)
+If a change is significant, structural, or requires explanation, MUST use a multi-line format with a bulleted body:
+- **Format:**
+  ```text
+  <type>[<scope>]: <short summary>
 
-## 4. SPECIFIC DOMAIN RULES
-- **Create Methods:** Never mention passing IDs in `create` methods (assume IDs are auto-generated internally).
-- **Modification Awareness:** If you change code logic, briefly state *why* in the commit body if the header is too short.
-
-## 5. EXECUTION PROTOCOL
-When I ask to "commit changes":
-1. List the modified files.
-2. Order them logically (e.g., Interfaces -> Models -> Services -> Controllers).
-3. Generate and execute the commit command for the first file.
-4. Generate and execute the commit command for the second file (referencing the first), and so on.
+  - <detail 1>
+  - <detail 2>
+  - <detail 3>
