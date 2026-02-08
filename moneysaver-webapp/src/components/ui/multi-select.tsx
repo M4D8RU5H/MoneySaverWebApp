@@ -32,7 +32,8 @@ interface MultiSelectProps {
   maxCount?: number
   className?: string
   allSelectedLabel?: string
-  disabled?: boolean // DODANO
+  disabled?: boolean
+  defaultToAll?: boolean // <--- NOWY PROP
 }
 
 export function MultiSelect({
@@ -42,8 +43,9 @@ export function MultiSelect({
   placeholder = "Select options",
   maxCount = 2,
   className,
-  allSelectedLabel,
-  disabled = false, // DODANO
+  allSelectedLabel = "All",
+  disabled = false,
+  defaultToAll = false, // <--- Domyślnie false, żeby nie psuć innych miejsc
 }: MultiSelectProps) {
   const [open, setOpen] = React.useState(false)
 
@@ -54,7 +56,10 @@ export function MultiSelect({
     onValueChange(newValue)
   }
 
-  const isAllSelected = options.length > 0 && value.length === options.length
+  // Logika "Czy wszystko zaznaczone" teraz uwzględnia też pusty stan przy włączonym trybie defaultToAll
+  const isAllSelected = 
+    (options.length > 0 && value.length === options.length) || 
+    (defaultToAll && value.length === 0);
 
   return (
     <Popover open={open && !disabled} onOpenChange={setOpen}>
@@ -63,15 +68,16 @@ export function MultiSelect({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          disabled={disabled} // DODANO
+          disabled={disabled}
           className={cn(
             "w-full justify-between min-h-10 h-auto", 
             className,
-            disabled && "opacity-50 cursor-not-allowed bg-muted" // Wizualny stan disabled
+            disabled && "opacity-50 cursor-not-allowed bg-muted"
           )}
         >
           <div className="flex flex-wrap gap-1 text-left">
-            {value.length > 0 ? (
+            {/* Wyświetlamy badge jeśli coś jest wybrane LUB mamy tryb defaultToAll przy pustej liście */}
+            {value.length > 0 || (defaultToAll && value.length === 0) ? (
               <>
                 {isAllSelected && allSelectedLabel ? (
                   <Badge variant="secondary" className="mr-1">
@@ -118,24 +124,27 @@ export function MultiSelect({
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup>
-                {options.map((option) => (
-                  <CommandItem
-                    key={option.value}
-                    onSelect={() => toggleOption(option.value)}
-                  >
-                    <div
-                      className={cn(
-                        "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
-                        value.includes(option.value)
-                          ? "bg-primary text-primary-foreground"
-                          : "opacity-50 [&_svg]:invisible"
-                      )}
+                {options.map((option) => {
+                  const isSelected = value.includes(option.value);
+                  return (
+                    <CommandItem
+                      key={option.value}
+                      onSelect={() => toggleOption(option.value)}
                     >
-                      <Check className="h-4 w-4" />
-                    </div>
-                    <span>{option.label}</span>
-                  </CommandItem>
-                ))}
+                      <div
+                        className={cn(
+                          "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                          isSelected
+                            ? "bg-primary text-primary-foreground"
+                            : "opacity-50 [&_svg]:invisible"
+                        )}
+                      >
+                        <Check className="h-4 w-4" />
+                      </div>
+                      <span>{option.label}</span>
+                    </CommandItem>
+                  )
+                })}
               </CommandGroup>
             </CommandList>
           </Command>
