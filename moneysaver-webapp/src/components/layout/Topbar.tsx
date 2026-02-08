@@ -36,17 +36,6 @@ export const TopBar = () => {
             </SheetContent>
           </Sheet>
         </div>
-
-        {/* Search Section - ukryty na bardzo małych ekranach */}
-        <div className="hidden md:flex items-center w-full max-w-md group">
-          <div className="relative w-full">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-sidebar-foreground/40 group-focus-within:text-primary transition-colors" />
-            <Input 
-              placeholder={t("common:nav.search_placeholder", { defaultValue: "Szukaj..." })} 
-              className="h-12 pl-12 text-base bg-background/50 border-none ring-1 ring-border focus-visible:ring-2 focus-visible:ring-primary/50 transition-all rounded-xl"
-            />
-          </div>
-        </div>
       </div>
 
       <div className="flex items-center gap-2 sm:gap-4">
