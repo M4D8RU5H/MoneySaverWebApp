@@ -33,3 +33,27 @@ If the change is anything more than a typo fix, use this format:
 
 - <detail 1 (e.g., add onSuccess callback)>
 - <detail 2 (e.g., handle loading state)>
+- <detail 3 (e.g., update error handling)>
+```
+
+## 4. SCOPE GUIDELINES
+- **File-based:** Use the filename (e.g., `[Sidebar]`, `[useCreateCategoryForm]`).
+- **Feature-based:** Use the feature name (e.g., `[categories]`, `[auth]`).
+- **Component-based:** Use the component name (e.g., `[Button]`, `[Form]`).
+
+## 5. EXAMPLES
+- `feat[CategoryList]: integrate CreateCategoryForm component`
+- `fix[useCreateCategoryForm]: implement state management for category creation`
+- `style[CategoryList]: add responsive styling for mobile devices`
+- `refactor[CategoryList]: extract category item logic into separate hook`
+
+## 6. COMMIT MESSAGE VALIDATION
+- **Atomicity Check:** Ensure ONE FILE = ONE COMMIT
+- **Specificity Check:** Verify no banned words are used
+- **Format Check:** Confirm Conventional Commits format is followed
+- **Scope Check:** Ensure scope is properly defined
+
+## 7. ENFORCEMENT
+- **Pre-commit Hook:** Validate commit messages before allowing commits
+- **Code Review:** Reject commits that don't follow this protocol
+- **Team Training:** Ensure all team members understand and follow these rules
