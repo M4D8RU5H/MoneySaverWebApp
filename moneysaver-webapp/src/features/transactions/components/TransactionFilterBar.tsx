@@ -1,9 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { CalendarDays, CalendarRange, Zap, XCircle } from "lucide-react";
+import { CalendarDays, CalendarRange, Zap, XCircle, Filter, ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useTransactionFilters } from "../hooks/useTransactionFilters";
+import { cn } from "@/lib/utils";
+import { TransactionType } from "@/api/generated/models";
+
+// Komponenty
 import { WalletMultiSelect } from "./filters/WalletMultiSelect";
 import { BudgetMultiSelect } from "./filters/BudgetMultiSelect";
 import { CategoryMultiSelect } from "./filters/CategoryMultiSelect";
@@ -12,16 +16,17 @@ import { AmountFilter } from "./filters/AmountRangeSelect";
 import { DateRangePicker } from "@/components/common/DateRangePicker";
 import { MonthStepper } from "@/components/common/MonthStepper";
 import { DatePresetSelect } from "@/components/common/DatePresetSelect";
+
+// UI
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { TransactionType } from "@/api/generated/models";
-import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
+// Typy
 type TransactionTypeMode = "optional" | "strict";
 type DateMode = "month" | "presets" | "range";
-type DateModeScope = `date:${DateMode}`;
-type FilterScope = "wallet" | "budget" | "category" | "type" | "date" | "amount" | DateModeScope;
+type FilterScope = "wallet" | "budget" | "category" | "type" | "date" | "amount" | `date:${DateMode}`;
 
 const ALL_FILTERS: FilterScope[] = [
   "wallet", "budget", "category", "type", "date", "amount",
@@ -41,27 +46,30 @@ export const TransactionFilterBar = ({
   keyPrefix,
   typeMode = "optional",
 }: Props) => {
-  const { t } = useTranslation("common");
+  const { t } = useTranslation(["common", "transactions"]);
   const { filters, setFilters, resetFilters } = useTransactionFilters(keyPrefix);
+  
+  // Stan do rozwijania filtrów na mobile
+  const [isExpanded, setIsExpanded] = React.useState(false);
 
   const isAllowed = (scope: FilterScope) => include.includes(scope);
+  const isIncome = React.useMemo(() => 
+    String(filters.transactionType).toLowerCase() === String(TransactionType.Income).toLowerCase(), 
+  [filters.transactionType]);
 
-  const isIncome = React.useMemo(() => {
-    if (!filters.transactionType) return false;
-    return String(filters.transactionType).toLowerCase() === String(TransactionType.Income).toLowerCase();
-  }, [filters.transactionType]);
-
-  const allowedDateModes = (["month", "presets", "range"] as const).filter((m) =>
-    isAllowed(`date:${m}`)
-  );
-
+  const allowedDateModes = (["month", "presets", "range"] as const).filter((m) => isAllowed(`date:${m}`));
   const showModeSelector = allowedDateModes.length > 1;
 
-  const Label = ({ children }: { children: React.ReactNode }) => (
-    <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70 ml-1">
-      {children}
-    </span>
-  );
+  // Obliczanie liczby aktywnych filtrów
+  const activeFiltersCount = React.useMemo(() => {
+    let count = 0;
+    if (filters.walletIds?.length > 0) count++;
+    if (filters.categoryIds?.length > 0) count++;
+    if (filters.budgetIds?.length > 0) count++;
+    if (filters.minAmount !== undefined || filters.maxAmount !== undefined) count++;
+    if (filters.transactionType && typeMode === "optional") count++;
+    return count;
+  }, [filters, typeMode]);
 
   React.useEffect(() => {
     if (allowedDateModes.length > 0 && !allowedDateModes.includes(filters.dateMode as DateMode)) {
@@ -72,23 +80,18 @@ export const TransactionFilterBar = ({
     }
   }, [filters.dateMode, allowedDateModes, filters.transactionType, typeMode, setFilters]);
 
+  const Label = ({ children }: { children: React.ReactNode }) => (
+    <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70 ml-1">
+      {children}
+    </span>
+  );
+
   const renderActivePicker = () => {
     switch (filters.dateMode) {
       case "month":
-        return (
-          <MonthStepper
-            dateFrom={filters.fromDate}
-            onUpdate={(r) => setFilters({ fromDate: r.from, toDate: r.to, range: undefined })}
-          />
-        );
+        return <MonthStepper dateFrom={filters.fromDate} onUpdate={(r) => setFilters({ fromDate: r.from, toDate: r.to, range: undefined })} />;
       case "presets":
-        return (
-          <DatePresetSelect
-            // Gwarancja, że Select otrzyma wartość lub pusty string dla placeholder'a
-            value={filters.range ?? ""}
-            onUpdate={(r, presetKey) => setFilters({ fromDate: r.from, toDate: r.to, range: presetKey })}
-          />
-        );
+        return <DatePresetSelect value={filters.range} onUpdate={(r, p) => setFilters({ fromDate: r.from, toDate: r.to, range: p })} />;
       case "range":
         return (
           <DateRangePicker
@@ -107,106 +110,154 @@ export const TransactionFilterBar = ({
   };
 
   return (
-    <div className={cn("flex flex-wrap items-end gap-3", className)}>
-      {isAllowed("date") && allowedDateModes.length > 0 && (
-        <div className="flex flex-col">
-          <Label>{t("filters.sections.date")}</Label>
-          <div className="flex items-center bg-background border rounded-md px-1 h-9 shadow-sm">
-            {showModeSelector && (
-              <>
-                <Select
-                  value={filters.dateMode ?? ""}
-                  onValueChange={(v) => setFilters({ dateMode: v as DateMode })}
-                >
-                  <SelectTrigger className="w-8 h-7 border-none bg-transparent focus:ring-0 shadow-none px-0 flex justify-center">
-                    {filters.dateMode === "month" && <CalendarDays className="h-4 w-4 text-muted-foreground" />}
-                    {filters.dateMode === "presets" && <Zap className="h-4 w-4 text-muted-foreground" />}
-                    {filters.dateMode === "range" && <CalendarRange className="h-4 w-4 text-muted-foreground" />}
-                  </SelectTrigger>
-                  <SelectContent align="start">
-                    {allowedDateModes.map((m) => (
-                      <SelectItem key={m} value={m} className="text-xs uppercase font-medium">{m}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <Separator orientation="vertical" className="h-4 mx-1" />
-              </>
+    <div className={cn("flex flex-col gap-3 w-full", className)}>
+      
+      {/* --- MOBILE HEADER --- */}
+      <div className="flex items-center justify-between md:hidden pb-2">
+        <Button 
+          variant="outline" 
+          size="sm" 
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="w-full justify-between h-10 border-dashed"
+        >
+          <div className="flex items-center gap-2">
+            <Filter className="h-4 w-4 text-muted-foreground" />
+            <span className="text-sm font-medium">Filtrowanie</span>
+            {activeFiltersCount > 0 && (
+              <Badge variant="secondary" className="h-5 px-1.5 text-[10px] ml-1">
+                {activeFiltersCount}
+              </Badge>
             )}
-            <div className="flex items-center h-full">{renderActivePicker()}</div>
           </div>
-        </div>
-      )}
+          {isExpanded ? <ChevronUp className="h-4 w-4 opacity-50" /> : <ChevronDown className="h-4 w-4 opacity-50" />}
+        </Button>
+      </div>
 
-      {isAllowed("amount") && (
-        <div className="flex flex-col">
-          <Label>{t("filters.sections.amount")}</Label>
-          <div className="h-9">
+      {/* --- KONTENER FILTRÓW --- */}
+      <div className={cn(
+        "flex-wrap items-end gap-3",
+        isExpanded ? "flex" : "hidden md:flex"
+      )}>
+
+        {/* --- 1. DATA --- */}
+        {isAllowed("date") && allowedDateModes.length > 0 && (
+          <div className="flex flex-col w-full sm:w-auto">
+            <Label>{t("filters.sections.date")}</Label>
+            <div className={cn(
+              "flex items-center bg-background border rounded-md shadow-sm transition-all overflow-hidden",
+              filters.dateMode === "range" ? "h-auto p-1 sm:p-0 sm:h-9" : "h-9 p-0"
+            )}>
+              {showModeSelector && (
+                <>
+                  <Select
+                    value={filters.dateMode ?? ""}
+                    onValueChange={(v) => setFilters({ dateMode: v as DateMode })}
+                  >
+                    <SelectTrigger className="w-9 h-full border-none bg-transparent focus:ring-0 shadow-none px-0 flex justify-center shrink-0 hover:bg-muted/50 rounded-none">
+                      {filters.dateMode === "month" && <CalendarDays className="h-4 w-4 text-muted-foreground" />}
+                      {filters.dateMode === "presets" && <Zap className="h-4 w-4 text-muted-foreground" />}
+                      {filters.dateMode === "range" && <CalendarRange className="h-4 w-4 text-muted-foreground" />}
+                    </SelectTrigger>
+                    <SelectContent align="start">
+                      {allowedDateModes.map((m) => (
+                        <SelectItem key={m} value={m} className="text-xs uppercase font-medium">
+                          {t(`filters.date_modes.${m}`)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Separator orientation="vertical" className="h-5 mx-0.5 shrink-0" />
+                </>
+              )}
+              {/* Tutaj wymuszamy flex-1 i wyśrodkowanie na mobile, jeśli tego chcesz */}
+              <div className="flex-1 min-w-0 flex items-center justify-center sm:justify-start w-full">
+                {renderActivePicker()}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* --- 2. KWOTA --- */}
+        {isAllowed("amount") && (
+          <div className="flex flex-col w-full sm:w-auto">
+            <Label>{t("filters.sections.amount")}</Label>
             <AmountFilter
               minAmount={filters.minAmount ?? null}
               maxAmount={filters.maxAmount ?? null}
               onChange={(min, max) => setFilters({ minAmount: min ?? undefined, maxAmount: max ?? undefined })}
             />
           </div>
-        </div>
-      )}
+        )}
 
-      {isAllowed("type") && (
-        <div className="flex flex-col">
-          <Label>{t("filters.sections.type")}</Label>
-          <div className="h-9">
-            <TransactionTypeSelect
-              value={filters.transactionType ?? null}
-              onChange={(v) => setFilters({ transactionType: v ? (v as TransactionType) : undefined })}
-              allowAll={typeMode === "optional"}
-            />
+        {/* --- 3. TYP --- */}
+        {isAllowed("type") && (
+          <div className="flex flex-col w-full sm:w-auto">
+            <Label>{t("filters.sections.type")}</Label>
+            <div className="h-9 w-full sm:w-auto">
+              {/* Używamy w-full wewnątrz selecta, aby na mobile zajmował całą szerokość */}
+              <TransactionTypeSelect
+                value={filters.transactionType ?? null}
+                onChange={(v) => setFilters({ transactionType: v ? (v as TransactionType) : undefined })}
+                allowAll={typeMode === "optional"}
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {isAllowed("wallet") && (
-        <div className="flex flex-col">
-          <Label>{t("filters.sections.wallets")}</Label>
-          <div className="h-9">
-            <WalletMultiSelect value={filters.walletIds} onChange={(v) => setFilters({ walletIds: v })} />
+        {/* --- 4. PORTFELE --- */}
+        {isAllowed("wallet") && (
+          <div className="flex flex-col w-full sm:w-auto">
+            <Label>{t("filters.sections.wallets")}</Label>
+            <div className="h-9 w-full sm:w-auto">
+              <WalletMultiSelect 
+                value={filters.walletIds} 
+                onChange={(v) => setFilters({ walletIds: v })} 
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {isAllowed("budget") && (
-        <div className="flex flex-col">
-          <Label>{t("filters.sections.budgets")}</Label>
-          <div className="h-9">
-            <BudgetMultiSelect 
-              value={filters.budgetIds} 
-              onChange={(v) => setFilters({ budgetIds: v })} 
-              disabled={isIncome}
-            />
+        {/* --- 5. BUDŻETY --- */}
+        {isAllowed("budget") && (
+          <div className="flex flex-col w-full sm:w-auto">
+            <Label>{t("filters.sections.budgets")}</Label>
+            <div className="h-9 w-full sm:w-auto">
+              <BudgetMultiSelect 
+                value={filters.budgetIds} 
+                onChange={(v) => setFilters({ budgetIds: v })} 
+                disabled={isIncome} 
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {isAllowed("category") && (
-        <div className="flex flex-col">
-          <Label>{t("filters.sections.categories")}</Label>
-          <div className="h-9">
-            <CategoryMultiSelect 
-              value={filters.categoryIds} 
-              onChange={(v) => setFilters({ categoryIds: v })} 
-              transactionType={filters.transactionType as TransactionType}
-            />
+        {/* --- 6. KATEGORIE --- */}
+        {isAllowed("category") && (
+          <div className="flex flex-col w-full sm:w-auto">
+            <Label>{t("filters.sections.categories")}</Label>
+            <div className="h-9 w-full sm:w-auto">
+              <CategoryMultiSelect 
+                value={filters.categoryIds} 
+                onChange={(v) => setFilters({ categoryIds: v })} 
+                transactionType={filters.transactionType as TransactionType}
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => resetFilters()}
-        className="h-9 px-3 text-muted-foreground hover:text-destructive gap-1.5"
-      >
-        <XCircle className="h-4 w-4" />
-        <span className="text-xs font-semibold uppercase tracking-wider">{t("filters.actions.reset")}</span>
-      </Button>
+        {/* --- RESET --- */}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => resetFilters()}
+          className="h-9 px-3 text-muted-foreground hover:text-destructive gap-1.5 sm:self-end w-full sm:w-auto justify-center sm:justify-start mt-2 sm:mt-0"
+        >
+          <XCircle className="h-4 w-4" />
+          <span className="text-xs font-semibold uppercase tracking-wider">
+            {t("filters.actions.reset")}
+          </span>
+        </Button>
+      </div>
     </div>
   );
 };

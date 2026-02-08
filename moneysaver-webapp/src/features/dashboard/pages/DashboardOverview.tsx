@@ -20,11 +20,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { StatsCard } from "@/components/ui/statscard";
+// ZMIANA: Używamy Popover zamiast DropdownMenu dla lepszej obsługi formularzy (kalendarza) wewnątrz
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 import { AddTransactionForm } from "@/features/transactions/components/AddTransactionForm";
 import { TransactionList } from "@/features/transactions/components/TransactionList";
@@ -52,6 +53,8 @@ export const DashboardOverview = () => {
 
   return (
     <div className="flex h-auto flex-col space-y-6 overflow-visible p-1 lg:h-[calc(100vh-120px)] lg:space-y-8 lg:overflow-hidden">
+      
+      {/* --- HEADER --- */}
       <div className="flex shrink-0 flex-col gap-4 px-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">
@@ -82,6 +85,7 @@ export const DashboardOverview = () => {
         </div>
       </div>
 
+      {/* --- STATYSTYKI --- */}
       <div className="grid shrink-0 gap-4 grid-cols-1 px-1 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           title={t("dashboard:stats.total_balance.title")}
@@ -122,6 +126,8 @@ export const DashboardOverview = () => {
       </div>
 
       <div className="grid flex-1 gap-6 px-1 pb-4 min-h-0 lg:grid-cols-7">
+        
+        {/* --- KARTA 1: WYKRES STRUKTURY --- */}
         <Card className="col-span-1 flex flex-col overflow-hidden border-none bg-card/50 shadow-sm min-h-0 lg:col-span-4">
           <CardHeader className="flex shrink-0 flex-row items-center justify-between py-3">
             <div className="space-y-0.5">
@@ -130,29 +136,31 @@ export const DashboardOverview = () => {
                 {reportDateLabel}
               </p>
             </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+            
+            {/* 3 KROPKI - POPOVER */}
+            <Popover>
+              <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon" className="size-8">
                   <MoreVertical className="size-4" />
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="flex min-w-50 flex-col gap-3 p-3">
-                <div className="mb-1 flex items-center gap-2 border-b pb-2">
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-[280px] p-4">
+                <div className="mb-4 flex items-center gap-2 border-b pb-2">
                   <Settings2 className="size-3.5 text-muted-foreground" />
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     {t("dashboard:charts.structure.options_label")}
                   </span>
                 </div>
-                <div onKeyDown={(e) => e.stopPropagation()}>
-                  <TransactionFilterBar
-                    keyPrefix="report"
-                    typeMode="strict"
-                    className="flex-col items-start gap-4"
-                    include={["date", "date:presets", "type"]}
-                  />
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                {/* Filtry w układzie pionowym */}
+                <TransactionFilterBar
+                  keyPrefix="report"
+                  typeMode="strict"
+                  className="flex-col items-stretch gap-4" // Wymuszamy pionowy układ
+                  include={["date", "date:presets", "type"]}
+                />
+              </PopoverContent>
+            </Popover>
+
           </CardHeader>
           <CardContent className="flex-1 min-h-0">
             <CategoryStructureChart
@@ -164,6 +172,7 @@ export const DashboardOverview = () => {
           </CardContent>
         </Card>
 
+        {/* --- KARTA 2: OSTATNIE TRANSAKCJE --- */}
         <Card className="col-span-1 flex flex-col overflow-hidden border-none bg-card/50 shadow-sm min-h-0 lg:col-span-3">
           <CardHeader className="flex shrink-0 flex-row items-center justify-between py-3">
             <div className="space-y-0.5">
@@ -174,29 +183,31 @@ export const DashboardOverview = () => {
                 {recentDateLabel}
               </p>
             </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+
+            {/* 3 KROPKI - POPOVER */}
+            <Popover>
+              <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon" className="size-8">
                   <MoreVertical className="size-4" />
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="flex min-w-50 flex-col gap-3 p-3">
-                <div className="mb-1 flex items-center gap-2 border-b pb-2">
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-[280px] p-4">
+                <div className="mb-4 flex items-center gap-2 border-b pb-2">
                   <Settings2 className="size-3.5 text-muted-foreground" />
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     {t("dashboard:recent_transactions.filters_label")}
                   </span>
                 </div>
-                <div onKeyDown={(e) => e.stopPropagation()}>
-                  <TransactionFilterBar
-                    keyPrefix="recent"
-                    typeMode="optional"
-                    className="flex-col items-start gap-4"
-                    include={["date", "date:presets", "type"]}
-                  />
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                {/* Filtry w układzie pionowym */}
+                <TransactionFilterBar
+                  keyPrefix="recent"
+                  typeMode="optional"
+                  className="flex-col items-stretch gap-4"
+                  include={["date", "date:presets", "type"]} 
+                />
+              </PopoverContent>
+            </Popover>
+
           </CardHeader>
           <CardContent className="flex-none overflow-y-visible px-4 pb-4 min-h-0 scrollbar-thin lg:flex-1 lg:overflow-y-auto">
             <div className="flex flex-col">
