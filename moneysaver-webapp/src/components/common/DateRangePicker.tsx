@@ -1,73 +1,63 @@
-// src/components/common/DateRangePicker.tsx
 "use client";
 
 import * as React from "react";
-import { format, parseISO } from "date-fns";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { type DateRange } from "react-day-picker";
+import { 
+  parseISO, 
+  startOfMonth, 
+  endOfMonth, 
+  isBefore, 
+  isAfter, 
+  startOfDay, 
+  endOfDay 
+} from "date-fns";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { DatePicker } from "./DatePicker";
+import { useTranslation } from "react-i18next";
 
 interface DateRangePickerProps {
   from?: string;
   to?: string;
   onUpdate: (range: { from?: Date; to?: Date } | undefined) => void;
-  showPresets?: boolean;
   className?: string;
 }
 
-export function DateRangePicker({
-  from,
-  to,
-  onUpdate,
-  showPresets = false,
-  className,
-}: DateRangePickerProps) {
-  const date: DateRange | undefined = React.useMemo(() => ({
-    from: from ? parseISO(from) : undefined,
-    to: to ? parseISO(to) : undefined,
-  }), [from, to]);
+export function DateRangePicker({ from, to, onUpdate, className }: DateRangePickerProps) {
+  const { t } = useTranslation("common");
 
-  const [open, setOpen] = React.useState(false);
+  const startDate = React.useMemo(() => from ? parseISO(from) : startOfMonth(new Date()), [from]);
+  const endDate = React.useMemo(() => to ? parseISO(to) : endOfMonth(new Date()), [to]);
 
   return (
-    <div className={cn("grid gap-2", className)}>
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            className={cn(
-              "w-60 h-8 justify-start text-left font-normal text-xs",
-              !date?.from && "text-muted-foreground"
-            )}
-          >
-            <CalendarIcon className="mr-2 h-3.5 w-3.5" />
-            {date?.from ? (
-              date.to ? (
-                <>{format(date.from, "dd.MM.yy")} - {format(date.to, "dd.MM.yy")}</>
-              ) : (format(date.from, "dd.MM.yy"))
-            ) : (
-              <span>Select date range</span>
-            )}
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent className="w-auto p-0" align="start">
-          <Calendar
-            initialFocus
-            mode="range"
-            defaultMonth={date?.from}
-            selected={date}
-            onSelect={(range) => onUpdate(range ? { from: range.from, to: range.to } : undefined)}
-            numberOfMonths={showPresets ? 2 : 1}
-          />
-        </PopoverContent>
-      </Popover>
+    <div className={cn("flex flex-col sm:flex-row items-stretch sm:items-center w-full sm:w-auto", className)}>
+      {/* Input Od */}
+      <div className="w-full sm:w-auto flex-1 min-w-0">
+        <DatePicker
+          value={startDate}
+          onChange={(date) => date && onUpdate({ from: startOfDay(date), to: endDate })}
+          placeholder={t("date_ranges.from")}
+          disabled={(date) => isAfter(startOfDay(date), startOfDay(endDate))}
+          // Usunięto ramki i tło, wysokość ustawiona na h-8 (by pasowało wewnątrz h-9 z paddingiem lub bez)
+          className="w-full sm:w-[110px] lg:w-32 h-8 sm:h-9 text-xs border-none shadow-none bg-transparent px-2 hover:bg-muted/50 rounded-sm" 
+        />
+      </div>
+      
+      {/* Separator */}
+      <div className="flex items-center justify-center sm:block">
+        <span className="hidden sm:block text-muted-foreground text-[10px] font-bold opacity-30 mx-0.5">-</span>
+        {/* Pozioma linia na mobile */}
+        <div className="block sm:hidden w-full h-[1px] bg-border/40 my-0.5" />
+      </div>
+
+      {/* Input Do */}
+      <div className="w-full sm:w-auto flex-1 min-w-0">
+        <DatePicker
+          value={endDate}
+          onChange={(date) => date && onUpdate({ from: startDate, to: endOfDay(date) })}
+          placeholder={t("date_ranges.to")}
+          disabled={(date) => isBefore(startOfDay(date), startOfDay(startDate))}
+          className="w-full sm:w-[110px] lg:w-32 h-8 sm:h-9 text-xs border-none shadow-none bg-transparent px-2 hover:bg-muted/50 rounded-sm"
+        />
+      </div>
     </div>
   );
 }
