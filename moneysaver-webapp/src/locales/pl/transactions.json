@@ -57,41 +57,39 @@
     }
   },
   "errors": {
-    "Transaction": {
-      "Id": {
-        "InvalidFormat": "Nieprawidłowy format identyfikatora transakcji.",
-        "NotFound": "Nie znaleziono wskazanej transakcji."
+    "transaction": {
+      "id": {
+        "invalid_format": "Nieprawidłowy format identyfikatora transakcji.",
+        "not_found": "Nie znaleziono wskazanej transakcji."
       },
-      "Type": {
-        "Unsupported": "Ten typ transakcji nie jest obsługiwany przez system."
+      "type": {
+        "unsupported": "Ten typ transakcji nie jest obsługiwany przez system."
       },
-      "Amount": {
-        "NotPositive": "Kwota transakcji musi być dodatnia."
+      "amount": {
+        "not_positive": "Kwota transakcji musi być dodatnia."
       },
-      "Date": {
-        "Invalid": "Data transakcji jest nieprawidłowa."
+      "date": {
+        "invalid": "Data transakcji jest nieprawidłowa."
       },
-      "Description": {
-        "TooLong": "Opis transakcji przekracza maksymalną dozwoloną długość."
+      "description": {
+        "too_long": "Opis transakcji przekracza maksymalną dozwoloną długość."
       },
-      "WalletId": {
-        "Required": "Identyfikator portfela jest wymagany."
+      "wallet_id": {
+        "required": "Identyfikator portfela jest wymagany."
       },
-      "CategoryId": {
-        "Required": "Kategoria transakcji jest wymagana.",
-        "TypeMismatch": "Typ wybranej kategorii nie zgadza się z typem transakcji."
+      "category_id": {
+        "required": "Kategoria transakcji jest wymagana.",
+        "type_mismatch": "Typ wybranej kategorii nie zgadza się z typem transakcji."
       },
-      "BulkDelete": {
-        "EmptyList": "Lista transakcji do usunięcia nie może być pusta."
+      "bulk_delete": {
+        "empty_list": "Lista transakcji do usunięcia nie może być pusta."
       },
-      "Filtering": {
-        "MinAmountNotPositive": "Minimalna kwota musi być dodatnia lub równa zero.",
-        "MaxAmountNotPositive": "Maksymalna kwota musi być dodatnia lub równa zero.",
-        "InvalidAmountRange": "Maksymalna kwota nie może być mniejsza niż kwota minimalna.",
-        "InvalidDateRange": "Data końcowa nie może być wcześniejsza niż data początkowa.",
-        "InvalidPageNumber": "Numer strony musi wynosić co najmniej 1.",
-        "InvalidPageSize": "Rozmiar strony musi mieścić się w przedziale od 1 do 100.",
-        "BudgetOnlySupportsExpenses": "Lista transakcji budżetu obsługuje wyłącznie wydatki."
+      "filtering": {
+        "invalid_amount_range": "Maksymalna kwota nie może być mniejsza niż kwota minimalna.",
+        "invalid_date_range": "Data końcowa nie może być wcześniejsza niż data początkowa.",
+        "invalid_page_number": "Numer strony musi wynosić co najmniej 1.",
+        "invalid_page_size": "Rozmiar strony musi mieścić się w przedziale od 1 do 100.",
+        "budget_only_supports_expenses": "Lista transakcji budżetu obsługuje wyłącznie wydatki."
       }
     }
   }

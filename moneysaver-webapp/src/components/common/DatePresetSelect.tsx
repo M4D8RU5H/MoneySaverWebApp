@@ -13,6 +13,7 @@ import {
   type DateRangePresetType, 
   resolveDateRange 
 } from "@/utils";
+import { cn } from "@/lib/utils";
 
 interface Props {
   value?: string | null;
@@ -22,30 +23,43 @@ interface Props {
 export const DatePresetSelect = ({ value, onUpdate }: Props) => {
   const { t } = useTranslation("common");
 
+  const activePreset = Object.values(DateRangePreset).find(
+    (preset) => preset.toLowerCase() === (value?.toLowerCase() ?? "")
+  ) || DateRangePreset.Last30Days;
+
   const handleValueChange = (newValue: string) => {
-    const preset = newValue as DateRangePresetType;
-    const { fromDate, toDate } = resolveDateRange(preset);
-    
+    const { fromDate, toDate } = resolveDateRange(newValue as DateRangePresetType);
     if (fromDate && toDate) {
       onUpdate({ from: fromDate, to: toDate }, newValue);
     }
   };
 
   return (
-    <Select value={value ?? undefined} onValueChange={handleValueChange}>
-      <SelectTrigger className="w-40 h-8 text-xs border-none bg-transparent hover:bg-accent focus:ring-0 shadow-none px-2">
+    <Select value={activePreset} onValueChange={handleValueChange}>
+      <SelectTrigger 
+        className={cn(
+          "h-9 text-xs border-none bg-transparent hover:bg-accent/50 focus:ring-0 shadow-none px-2",
+          "w-full sm:w-40",
+          "justify-between",
+          "[&>span]:flex-1 [&>span]:text-center sm:[&>span]:text-left"
+        )}
+      >
         <SelectValue placeholder={t("date_ranges.placeholder")} />
       </SelectTrigger>
-      <SelectContent>
-        {Object.entries(DateRangePreset).map(([, presetValue]) => (
-          <SelectItem 
-            key={presetValue} 
-            value={presetValue} 
-            className="text-xs"
-          >
-            {t(`date_ranges.${presetValue.charAt(0).toLowerCase() + presetValue.slice(1)}`)}
-          </SelectItem>
-        ))}
+      
+      <SelectContent align="start">
+        {Object.entries(DateRangePreset).map(([, presetValue]) => {
+          const translationKey = presetValue.toLowerCase();
+          return (
+            <SelectItem 
+              key={presetValue} 
+              value={presetValue} 
+              className="text-xs"
+            >
+              {t(`date_ranges.${translationKey}`)}
+            </SelectItem>
+          );
+        })}
       </SelectContent>
     </Select>
   );

@@ -20,7 +20,6 @@ interface Props {
 export const CreateWalletForm = ({ onSuccess }: Props) => {
   const { form, submit, isCreating, t } = useCreateWalletForm();
 
-  // Wyciągamy błąd globalny (root) z formy
   const globalError = form.formState.errors.root?.message;
 
   return (

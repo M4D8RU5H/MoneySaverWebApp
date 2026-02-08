@@ -1,5 +1,6 @@
-"use client"
+"use client";
 
+import { useMemo } from "react";
 import { useWallets } from "@/features/wallets/hooks/useWallets";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,15 +15,17 @@ export const WalletMultiSelect = ({ value, onChange }: Props) => {
   const { t } = useTranslation("common");
   const { data, isLoading } = useWallets();
 
-  if (isLoading) {
-    return <Skeleton className="h-10 w-50" />;
-  }
+  const options = useMemo(() => 
+    data?.wallets?.map(wallet => ({
+      label: wallet.name ?? t("labels.unknown"),
+      value: wallet.walletId ?? ""
+    })) ?? [], 
+  [data, t]);
 
-  /* Ensure label and value are always strings using nullish coalescing */
-  const options = data?.wallets?.map(wallet => ({
-    label: wallet.name ?? "Unknown",
-    value: wallet.walletId ?? ""
-  })) ?? [];
+  if (isLoading) {
+    // ZMIANA: h-9 i responsywna szerokość
+    return <Skeleton className="h-9 w-full sm:w-[200px]" />;
+  }
 
   return (
     <MultiSelect
@@ -30,7 +33,11 @@ export const WalletMultiSelect = ({ value, onChange }: Props) => {
       options={options}
       value={value}
       onValueChange={onChange}
-      maxCount={2}
+      maxCount={1}
+      allSelectedLabel={t("transaction_types.all")}
+      // ZMIANA: Pełna szerokość na mobile, 200px na desktopie
+      className="w-full sm:w-[200px]"
+      defaultToAll={true}
     />
   );
 };

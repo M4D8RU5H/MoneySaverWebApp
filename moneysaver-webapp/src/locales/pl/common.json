@@ -2,13 +2,50 @@
   "date_ranges": {
     "placeholder": "Wybierz zakres",
     "today": "Dzisiaj",
-    "thisWeek": "W tym tygodniu",
-    "thisMonth": "W tym miesiącu",
-    "thisYear": "W tym roku",
+    "thisweek": "W tym tygodniu",
+    "thismonth": "W tym miesiącu",
+    "thisyear": "W tym roku",
     "last7days": "Ostatnie 7 dni",
     "last30days": "Ostatnie 30 dni",
     "last3months": "Ostatnie 3 miesiące",
     "last6months": "Ostatnie 6 miesięcy",
     "last12months": "Ostatnie 12 miesięcy"
+  },
+  "filters": {
+    "sections": {
+      "date": "Okres",
+      "type": "Typ",
+      "amount": "Kwota",
+      "wallets": "Portfele",
+      "categories": "Kategorie",
+      "budgets": "Budżety"
+    },
+    "select_wallets": "Wybierz portfele",
+    "select_categories": "Wybierz kategorie",
+    "select_budgets": "Wybierz budżety",
+    "placeholders": {
+      "type": "Typ",
+      "min": "Min",
+      "max": "Max"
+    },
+    "date_modes": {
+      "month": "Miesiąc",
+      "presets": "Szybki wybór",
+      "range": "Zakres dat"
+    },
+    "actions": {
+      "reset": "Resetuj filtry"
+    },
+      "validation": {
+      "range_error": "Kwota minimalna musi być mniejsza od kwoty maksymalnej."
+    }
+  },
+  "transaction_types": {
+    "all": "Wszystkie",
+    "income": "Przychody",
+    "expense": "Wydatki"
+  },
+  "labels": {
+    "unknown": "Nieznany"
   }
 }
