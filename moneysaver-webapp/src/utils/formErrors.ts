@@ -3,10 +3,6 @@ import { type TFunction, type i18n } from 'i18next';
 import type { ErrorResponse } from '@/api/generated/models';
 import { resolveApiErrorDescription, getErrorMessage } from '@/lib/i18n/getErrorMessage';
 
-/**
- * Mapuje błędy walidacji z API na pola formularza react-hook-form.
- * Wykorzystuje współdzieloną logikę getErrorMessage dla zachowania spójności tłumaczeń.
- */
 export const setServerErrors = <T extends FieldValues>(
   error: unknown,
   setError: UseFormSetError<T>,

@@ -3,7 +3,6 @@ import { AddTransactionForm } from "./AddTransactionForm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 
-// Inicjalizacja QueryClient dla Storybooka
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: { retry: false },
