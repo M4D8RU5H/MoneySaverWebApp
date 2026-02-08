@@ -13,6 +13,7 @@ import {
   type DateRangePresetType, 
   resolveDateRange 
 } from "@/utils";
+import { cn } from "@/lib/utils";
 
 interface Props {
   value?: string | null;
@@ -22,41 +23,42 @@ interface Props {
 export const DatePresetSelect = ({ value, onUpdate }: Props) => {
   const { t } = useTranslation("common");
 
-  // Normalizujemy wartość przychodzącą do małych liter dla pewności dopasowania
-console.log("DatePresetSelect Value:", value);
-  console.log("Available Presets:", Object.values(DateRangePreset).map(v => v.toLowerCase()));
-
-  const normalizedValue = value?.toLowerCase() || "";
-  
+  const activePreset = Object.values(DateRangePreset).find(
+    (preset) => preset.toLowerCase() === (value?.toLowerCase() ?? "")
+  ) || DateRangePreset.Last30Days;
 
   const handleValueChange = (newValue: string) => {
-    // newValue będzie teraz małe, np. "last30days"
-    // resolveDateRange musi to obsłużyć (zazwyczaj obsłuży, jeśli rzutujesz na typ)
     const { fromDate, toDate } = resolveDateRange(newValue as DateRangePresetType);
-    
     if (fromDate && toDate) {
       onUpdate({ from: fromDate, to: toDate }, newValue);
     }
   };
 
   return (
-    <Select value={normalizedValue} onValueChange={handleValueChange}>
-      <SelectTrigger className="w-40 h-8 text-xs border-none bg-transparent hover:bg-accent focus:ring-0 shadow-none px-2">
+    <Select value={activePreset} onValueChange={handleValueChange}>
+      <SelectTrigger 
+        className={cn(
+          "h-9 text-xs border-none bg-transparent hover:bg-accent/50 focus:ring-0 shadow-none px-2",
+          "w-full sm:w-[160px]",
+          // Strzałka na prawo
+          "justify-between",
+          // Tekst na środku (mobile) / po lewej (desktop)
+          "[&>span]:flex-1 [&>span]:text-center sm:[&>span]:text-left"
+        )}
+      >
         <SelectValue placeholder={t("date_ranges.placeholder")} />
       </SelectTrigger>
-      <SelectContent>
+      
+      <SelectContent align="start">
         {Object.entries(DateRangePreset).map(([, presetValue]) => {
-          // Normalizujemy klucz do małych liter (np. "Last30Days" -> "last30days")
-          const lowerKey = presetValue.toLowerCase();
-          
+          const translationKey = presetValue.toLowerCase();
           return (
             <SelectItem 
-              key={lowerKey} 
-              value={lowerKey} 
+              key={presetValue} 
+              value={presetValue} 
               className="text-xs"
             >
-              {/* Klucz tłumaczenia też bierzemy z małych liter */}
-              {t(`date_ranges.${lowerKey}`)}
+              {t(`date_ranges.${translationKey}`)}
             </SelectItem>
           );
         })}
