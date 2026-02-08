@@ -11,7 +11,7 @@ const NAVIGATION_GROUPS = [
       { icon: ArrowLeftRight, label: "Transactions", path: "/transactions" },
       { icon: Wallet, label: "Wallets", path: "/wallets" },
       { icon: PieChart, label: "Budgets", path: "/budgets" },
-      { icon: PieChart, label: "Kategorie transakcji", path: "/transaction-categories" },
+      { icon: PieChart, label: "Kategorie", path: "/categories" },
     ]
   },
   {
