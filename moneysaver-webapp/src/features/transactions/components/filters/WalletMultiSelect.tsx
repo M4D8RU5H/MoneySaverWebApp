@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useWallets } from "@/features/wallets/hooks/useWallets";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -22,17 +22,9 @@ export const WalletMultiSelect = ({ value, onChange }: Props) => {
     })) ?? [], 
   [data, t]);
 
-  /**
-   * Automatically select all available wallets if no selection is present.
-   */
-  useEffect(() => {
-    if (!isLoading && options.length > 0 && (!value || value.length === 0)) {
-      onChange(options.map(o => o.value));
-    }
-  }, [isLoading, options, value.length, onChange]);
-
   if (isLoading) {
-    return <Skeleton className="h-10 w-50" />;
+    // ZMIANA: h-9 i responsywna szerokość
+    return <Skeleton className="h-9 w-full sm:w-[200px]" />;
   }
 
   return (
@@ -43,7 +35,9 @@ export const WalletMultiSelect = ({ value, onChange }: Props) => {
       onValueChange={onChange}
       maxCount={1}
       allSelectedLabel={t("transaction_types.all")}
-      className="min-w-50"
+      // ZMIANA: Pełna szerokość na mobile, 200px na desktopie
+      className="w-full sm:w-[200px]"
+      defaultToAll={true}
     />
   );
 };
