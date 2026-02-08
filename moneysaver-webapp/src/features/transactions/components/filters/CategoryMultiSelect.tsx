@@ -34,7 +34,7 @@ export const CategoryMultiSelect = ({ value, onChange, transactionType }: Props)
 
   if (isLoading) {
     // ZMIANA: h-9 i responsywność
-    return <Skeleton className="h-9 w-full sm:w-[200px]" />;
+    return <Skeleton className="h-9 w-full sm:w-50" />;
   }
 
   return (
@@ -46,7 +46,7 @@ export const CategoryMultiSelect = ({ value, onChange, transactionType }: Props)
       maxCount={1}
       allSelectedLabel={t("transaction_types.all")}
       // ZMIANA: Pełna szerokość na mobile, 200px na desktopie
-      className="w-full sm:w-[200px]"
+      className="w-full sm:w-50"
       defaultToAll={true}
     />
   );

@@ -9,6 +9,7 @@ export const DOMAIN_TO_NAMESPACE: Record<string, string> = {
   'transaction': 'transactions',
   'wallet': 'wallets',
   'budget': 'budgets',
+  'transaction_category': 'categories',
   'account': 'finance',
   // Default fallback for any other codes
   'user': 'auth', 

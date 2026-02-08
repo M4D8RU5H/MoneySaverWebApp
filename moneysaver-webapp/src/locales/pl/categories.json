@@ -12,14 +12,74 @@
   },
   "list": {
     "error_loading": "Wystąpił błąd podczas ładowania kategorii.",
-    "add_new": "Nowa kategoria",
+    "empty": "Brak kategorii do wyświetlenia.",
     "actions": {
       "edit": "Edytuj",
       "delete": "Usuń"
     }
   },
+  "form": {
+    "title": {
+      "add": "Dodaj nową kategorię",
+      "edit": "Edytuj kategorię"
+    },
+    "name": {
+      "label": "Nazwa kategorii",
+      "placeholder": "np. Zakupy spożywcze"
+    },
+    "type": {
+      "label": "Typ transakcji"
+    },
+    "icon": {
+      "label": "Ikona"
+    },
+    "color": {
+      "label": "Kolor"
+    },
+    "submit": "Utwórz kategorię",
+    "save": "Zapisz zmiany",
+    "creating": "Tworzenie...",
+    "saving": "Zapisywanie...",
+    "success_message": "Kategoria została utworzona.",
+    "update_success_message": "Kategoria została zaktualizowana pomyślnie.",
+    "delete_success_message": "Kategoria została usunięta.",
+    "validation": {
+      "name_required": "Nazwa kategorii jest wymagana.",
+      "name_too_long": "Nazwa nie może przekraczać 50 znaków.",
+      "icon_required": "Wybór ikony jest wymagany.",
+      "invalid_color_format": "Nieprawidłowy format koloru."
+    }
+  },
   "types": {
     "Income": "Przychód",
     "Expense": "Wydatek"
+  },
+  "errors": {
+    "transaction_category": {
+      "id": {
+        "invalid_format": "Nieprawidłowy format identyfikatora kategorii.",
+        "not_found": "Podana kategoria transakcji nie została znaleziona."
+      },
+      "type": {
+        "unsupported": "Podany typ transakcji nie jest obsługiwany."
+      },
+      "name": {
+        "empty": "Nazwa kategorii nie może być pusta.",
+        "too_long": "Nazwa kategorii jest zbyt długa.",
+        "duplicate": "Kategoria o tej nazwie już istnieje."
+      },
+      "color_hex": {
+        "empty": "Kolor kategorii jest wymagany.",
+        "invalid_format": "Kolor musi być w formacie HEX (np. #FFFFFF).",
+        "unsupported": "Wybrany kolor nie jest obsługiwany."
+      },
+      "icon_key": {
+        "empty": "Ikona kategorii jest wymagana.",
+        "unsupported": "Wybrana ikona nie jest obsługiwana przez system."
+      },
+      "access": {
+        "denied": "Brak uprawnień do tej kategorii."
+      }
+    }
   }
 }

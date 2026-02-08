@@ -63,7 +63,7 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "transaction-categories",
+        path: "categories",
         element: (
           <Suspense fallback={<PageLoader />}>
             <CategoriesPage />

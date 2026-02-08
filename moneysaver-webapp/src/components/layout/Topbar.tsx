@@ -1,10 +1,8 @@
-import { Search, Bell, Moon, Sun, User, LogOut, Menu } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Bell, Moon, Sun, User, LogOut, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { SidebarContent } from "./Sidebar";
 
@@ -35,17 +33,6 @@ export const TopBar = () => {
               <SidebarContent />
             </SheetContent>
           </Sheet>
-        </div>
-
-        {/* Search Section - ukryty na bardzo małych ekranach */}
-        <div className="hidden md:flex items-center w-full max-w-md group">
-          <div className="relative w-full">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-sidebar-foreground/40 group-focus-within:text-primary transition-colors" />
-            <Input 
-              placeholder={t("common:nav.search_placeholder", { defaultValue: "Szukaj..." })} 
-              className="h-12 pl-12 text-base bg-background/50 border-none ring-1 ring-border focus-visible:ring-2 focus-visible:ring-primary/50 transition-all rounded-xl"
-            />
-          </div>
         </div>
       </div>
 

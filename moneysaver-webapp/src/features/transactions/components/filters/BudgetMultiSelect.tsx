@@ -24,8 +24,7 @@ export const BudgetMultiSelect = ({ value, onChange, disabled }: Props) => {
   [data, t]);
 
   if (isLoading) {
-    // ZMIANA: h-9 (zgodność z filtrami) i responsywna szerokość
-    return <Skeleton className="h-9 w-full sm:w-[180px]" />;
+    return <Skeleton className="h-9 w-full sm:w-45" />;
   }
 
   return (
@@ -36,8 +35,7 @@ export const BudgetMultiSelect = ({ value, onChange, disabled }: Props) => {
       onValueChange={onChange}
       maxCount={1}
       allSelectedLabel={t("transaction_types.all")}
-      // ZMIANA: Pełna szerokość na mobile, stała na desktopie
-      className="w-full sm:w-[180px]" 
+      className="w-full sm:w-45" 
       disabled={disabled}
       defaultToAll={false}
     />
