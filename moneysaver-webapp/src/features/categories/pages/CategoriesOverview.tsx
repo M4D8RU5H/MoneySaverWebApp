@@ -1,15 +1,30 @@
+"use client";
+
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CategoryList } from "../components/CategoryList";
-import { TransactionType } from "@/api/generated/models";
 import { Plus, TrendingDown, TrendingUp } from "lucide-react";
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+import { TransactionType } from "@/api/generated/models";
+import { CategoryList } from "../components/CategoryList";
+import { CreateCategoryForm } from "../components/CreateCategoryForm";
 
 export const CategoriesOverview = () => {
   const { t } = useTranslation("categories");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   return (
     <div className="space-y-8">
+      {/* Header Section */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
@@ -19,12 +34,27 @@ export const CategoriesOverview = () => {
             {t("overview.subtitle")}
           </p>
         </div>
-          <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20  h-11 px-5">
-            <Plus className="size-5 stroke-3" />
-            {t("overview.actions.add")}
-          </Button>
+
+        {/* Add Category Dialog */}
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
+            <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
+              <Plus className="size-5 stroke-3" />
+              {t("overview.actions.add")}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-h-[90vh] gap-6 overflow-y-auto sm:max-w-106.25">
+            <DialogHeader>
+              <DialogTitle className="text-xl font-bold">
+                {t("form.title.add")}
+              </DialogTitle>
+            </DialogHeader>
+            <CreateCategoryForm onSuccess={() => setIsDialogOpen(false)} />
+          </DialogContent>
+        </Dialog>
       </div>
 
+      {/* Tabs Section */}
       <Tabs defaultValue={TransactionType.Expense} className="w-full space-y-6">
         <div className="flex items-center justify-between border-b border-border pb-1">
           <TabsList className="bg-transparent h-auto p-0 gap-8">
