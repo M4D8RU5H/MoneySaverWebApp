@@ -14,34 +14,47 @@ export const useDashboardOverview = () => {
   const { t } = useTranslation(["common", "dashboard"]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+  // Pobieramy filtry z URL
   const { filters: reportFilters, setFilters: setReportFilters } = useTransactionFilters("report");
   const { filters: recentFilters, setFilters: setRecentFilters } = useTransactionFilters("recent");
 
   const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
 
   useEffect(() => {
-    // Inicjalizacja filtrów dla wykresu (Chart)
-    if (!reportFilters.dateMode) {
+    // 1. Inicjalizacja filtrów dla WYKRESU (Report)
+    // Sprawdzamy czy brakuje kluczowych danych, jeśli tak - ustawiamy domyślne
+    if (!reportFilters.range && !reportFilters.dateMode) {
       setReportFilters({
         dateMode: "presets",
         range: DateRangePreset.Last30Days,
         fromDate: defaultDates.fromDate,
         toDate: defaultDates.toDate,
-        transactionType: TransactionType.Expense, // Domyślnie Wydatki
+        transactionType: TransactionType.Expense,
       });
     }
 
-    // Inicjalizacja filtrów dla ostatnich transakcji
-    if (!recentFilters.dateMode) {
+    // 2. Inicjalizacja filtrów dla LISTY (Recent)
+    if (!recentFilters.range && !recentFilters.dateMode) {
       setRecentFilters({
         dateMode: "presets",
         range: DateRangePreset.Last30Days,
         fromDate: defaultDates.fromDate,
         toDate: defaultDates.toDate,
-        transactionType: undefined, // undefined/null oznacza "Wszystkie" (brak filtra)
+        transactionType: undefined, // Wszystkie
       });
     }
-  }, [defaultDates, reportFilters.dateMode, recentFilters.dateMode, setReportFilters, setRecentFilters]);
+  }, [
+    // Zależności ograniczone do minimum, aby uniknąć pętli
+    reportFilters.dateMode, 
+    reportFilters.range,
+    recentFilters.dateMode, 
+    recentFilters.range,
+    defaultDates, 
+    setReportFilters, 
+    setRecentFilters
+  ]);
+
+  // --- Reszta logiki bez zmian ---
 
   const getDateLabel = (f: typeof reportFilters) => {
     if (f.dateMode === "month" && f.fromDate) {
@@ -49,7 +62,6 @@ export const useDashboardOverview = () => {
     }
 
     if (f.range) {
-      // Normalizacja do małych liter, aby pasowało do kluczy w JSON (np. last30days)
       const translationKey = f.range.toLowerCase();
       const translation = t(`common:date_ranges.${translationKey}`);
       return translation.includes("date_ranges.") ? f.range : translation;
