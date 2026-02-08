@@ -1,3 +1,4 @@
+// src/features/transactions/hooks/useTransactionFilters.ts
 "use client";
 
 import { 
@@ -11,6 +12,7 @@ import {
 import { useMemo } from "react";
 import type { UnifiedTransactionFilters } from "../types/filters";
 import { TransactionType } from "@/api/generated/models";
+import { DateRangePreset } from "@/utils"; // Import DateRangePreset
 
 const filterParsers = {
   walletIds: parseAsArrayOf(parseAsString).withDefault([]),
@@ -21,8 +23,10 @@ const filterParsers = {
   maxAmount: parseAsFloat,
   fromDate: parseAsString,
   toDate: parseAsString,
-  range: parseAsString, 
-  dateMode: parseAsString.withDefault('range'),
+  // ZMIANA: Domyślnie last30days
+  range: parseAsString.withDefault(DateRangePreset.Last30Days.toLowerCase()), 
+  // ZMIANA: Domyślnie presets
+  dateMode: parseAsString.withDefault('presets'),
   pageNumber: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(20),
 };
@@ -50,12 +54,11 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
     history: 'replace',
   });
 
-  // POPRAWKA ODCZYTU: Bezpośrednie mapowanie z queryState
   const filters = useMemo(() => {
     const result = {} as Record<string, any>;
     (Object.keys(filterParsers) as FilterKeys[]).forEach((key) => {
       const namespacedKey = keys[key];
-      // nuqs przechowuje stan pod pełnym kluczem (np. report_range)
+      // nuqs zwraca wartość domyślną z definicji parsera, jeśli w URL jest null
       result[key] = queryState[namespacedKey] ?? (filterParsers[key] as any).defaultValue;
     });
     return result as UnifiedTransactionFilters;
@@ -64,7 +67,6 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
   const setFilters = (values: Partial<UnifiedTransactionFilters>, options?: Options) => {
     const updates = { ...values } as Record<string, any>;
     
-    // Normalizacja typów do porównania
     const newType = updates.transactionType ? String(updates.transactionType).toLowerCase() : undefined;
     const oldType = filters.transactionType ? String(filters.transactionType).toLowerCase() : undefined;
     const incomeValue = String(TransactionType.Income).toLowerCase();
@@ -76,7 +78,6 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
       }
     }
 
-    // Mapowanie updatów na klucze z prefixem
     const namespacedValues = Object.entries(updates).reduce((acc, [key, val]) => {
       const namespacedKey = keys[key as FilterKeys];
       if (namespacedKey) {
@@ -85,7 +86,6 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
       return acc;
     }, {} as Record<string, any>);
 
-    // Jeśli zmieniamy filtry (a nie samą stronę), resetujemy do 1
     if (!updates.pageNumber) {
       namespacedValues[keys['pageNumber']] = 1;
     }
@@ -94,6 +94,8 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
   };
 
   const resetFilters = () => {
+    // Przy resetowaniu chcemy wrócić do wartości domyślnych zdefiniowanych w parserach
+    // nuqs obsłuży to automatycznie, jeśli ustawimy null
     const resetValues = Object.values(keys).reduce((acc, namespacedKey) => {
       acc[namespacedKey] = null;
       return acc;

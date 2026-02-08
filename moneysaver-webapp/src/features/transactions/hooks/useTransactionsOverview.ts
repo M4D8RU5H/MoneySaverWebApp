@@ -9,50 +9,61 @@ export const useTransactionsOverview = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { filters, setFilters } = useTransactionFilters("overview");
 
+  // Wyliczamy domyślne daty dla "Ostatnie 30 dni"
   const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
 
-  // Inicjalizacja dat - identycznie jak w Dashboardzie
   useEffect(() => {
-    if (!filters.dateMode) {
-      setFilters({
-        dateMode: "presets",
-        range: DateRangePreset.Last30Days,
-        fromDate: defaultDates.fromDate,
-        toDate: defaultDates.toDate,
-      });
+    if (!filters.fromDate && !filters.toDate && filters.range) {
+      const { fromDate, toDate } = resolveDateRange(filters.range as any);
+      if (fromDate && toDate) {
+        setFilters({ fromDate, toDate });
+      }
+    } else if (!filters.fromDate && !filters.toDate && !filters.range) {
+        setFilters({
+            dateMode: 'presets',
+            range: DateRangePreset.Last30Days.toLowerCase(),
+            fromDate: defaultDates.fromDate,
+            toDate: defaultDates.toDate
+        });
     }
-  }, [filters.dateMode, setFilters, defaultDates]);
+  }, [filters.range, filters.fromDate, filters.toDate, defaultDates, setFilters]);
 
-  const queryParams = useMemo(() => {
-    // Pomocnicza funkcja: tylko prawidlowe wartosci przechodza dalej
-    const valid = (v: any) => (v === null || v === "" || v === undefined) ? undefined : v;
-    
-    // Tablice muszą być albo pełne, albo undefined (nigdy [])
-    const validArr = (a?: string[] | null) => (a && a.length > 0) ? a : undefined;
+  const { data, isLoading, refetch } = useTransactions({
+    pageNumber: filters.pageNumber,
+    pageSize: filters.pageSize,
+    fromDate: filters.fromDate || defaultDates.fromDate,
+    toDate: filters.toDate || defaultDates.toDate,
+    walletIds: filters.walletIds,
+    budgetIds: filters.budgetIds,
+    categoryIds: filters.categoryIds,
+    transactionType: filters.transactionType,
+    minAmount: filters.minAmount,
+    maxAmount: filters.maxAmount,
+  });
 
-    return {
-      fromDate: valid(filters.fromDate) || defaultDates.fromDate,
-      toDate: valid(filters.toDate) || defaultDates.toDate,
-      // To jest kluczowe dla przychodów:
-      transactionType: valid(filters.transactionType), 
-      walletIds: validArr(filters.walletIds),
-      budgetIds: validArr(filters.budgetIds),
-      categoryIds: validArr(filters.categoryIds),
-      minAmount: valid(filters.minAmount),
-      maxAmount: valid(filters.maxAmount),
-      pageSize: valid(filters.pageSize) || 50,
-      pageNumber: valid(filters.pageNumber) || 1,
-    };
-  }, [filters, defaultDates]);
+  // --- POPRAWKA TUTAJ ---
+  // Zmieniono sygnaturę funkcji, aby przyjmowała obiekt zamiast samego stringa
+  const handleEdit = ({ transactionId, walletId }: { transactionId: string; walletId: string }) => {
+    console.log("Edit transaction:", transactionId, "Wallet:", walletId);
+    // Tutaj logika otwierania dialogu edycji, np.:
+    // setEditingTransaction({ id: transactionId, walletId });
+    // setIsDialogOpen(true);
+  };
 
-  const { data, isLoading } = useTransactions(queryParams);
+  const handleAddSuccess = () => {
+    setIsDialogOpen(false);
+    refetch();
+  };
 
   return {
     transactions: data?.transactions ?? [],
     isLoading,
     isDialogOpen,
     setIsDialogOpen,
-    handleEdit: ({ transactionId }: { transactionId: string }) => console.log(transactionId),
-    handleAddSuccess: () => setIsDialogOpen(false),
+    handleEdit,
+    handleAddSuccess,
+    pageNumber: data?.pageNumber,
+    totalPages: data?.totalPages,
+    totalCount: data?.totalCount,
   };
 };

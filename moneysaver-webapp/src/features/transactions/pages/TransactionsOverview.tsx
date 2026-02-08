@@ -73,7 +73,7 @@ export const TransactionsOverview = () => {
         <TransactionList
           transactions={transactions}
           isLoading={isLoading}
-          onEdit={handleEdit}
+          onEdit={handleEdit} 
         />
       </div>
     </div>
