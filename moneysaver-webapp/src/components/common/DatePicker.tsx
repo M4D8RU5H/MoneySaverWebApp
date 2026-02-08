@@ -13,7 +13,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-// USUNIĘTO: import { FormControl } from "@/components/ui/form";
 
 interface DatePickerProps {
   value?: Date;
@@ -21,7 +20,7 @@ interface DatePickerProps {
   placeholder?: string;
   disabled?: (date: Date) => boolean;
   className?: string;
-  id?: string; // Opcjonalnie, dla lepszej współpracy z labelami
+  id?: string;
 }
 
 export const DatePicker = ({
@@ -37,7 +36,6 @@ export const DatePicker = ({
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        {/* USUNIĘTO: <FormControl> wrapper */}
         <Button
           id={id}
           variant={"outline"}
@@ -55,7 +53,6 @@ export const DatePicker = ({
           )}
           <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
         </Button>
-        {/* USUNIĘTO: </FormControl> */}
       </PopoverTrigger>
       <PopoverContent
         className="w-auto p-0"

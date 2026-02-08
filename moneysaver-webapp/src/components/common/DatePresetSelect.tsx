@@ -39,10 +39,8 @@ export const DatePresetSelect = ({ value, onUpdate }: Props) => {
       <SelectTrigger 
         className={cn(
           "h-9 text-xs border-none bg-transparent hover:bg-accent/50 focus:ring-0 shadow-none px-2",
-          "w-full sm:w-[160px]",
-          // Strzałka na prawo
+          "w-full sm:w-40",
           "justify-between",
-          // Tekst na środku (mobile) / po lewej (desktop)
           "[&>span]:flex-1 [&>span]:text-center sm:[&>span]:text-left"
         )}
       >

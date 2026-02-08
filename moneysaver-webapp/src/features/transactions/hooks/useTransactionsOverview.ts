@@ -8,8 +8,6 @@ import { resolveDateRange, DateRangePreset } from "@/utils";
 export const useTransactionsOverview = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { filters, setFilters } = useTransactionFilters("overview");
-
-  // Wyliczamy domyślne daty dla "Ostatnie 30 dni"
   const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
 
   useEffect(() => {
@@ -41,13 +39,8 @@ export const useTransactionsOverview = () => {
     maxAmount: filters.maxAmount,
   });
 
-  // --- POPRAWKA TUTAJ ---
-  // Zmieniono sygnaturę funkcji, aby przyjmowała obiekt zamiast samego stringa
   const handleEdit = ({ transactionId, walletId }: { transactionId: string; walletId: string }) => {
     console.log("Edit transaction:", transactionId, "Wallet:", walletId);
-    // Tutaj logika otwierania dialogu edycji, np.:
-    // setEditingTransaction({ id: transactionId, walletId });
-    // setIsDialogOpen(true);
   };
 
   const handleAddSuccess = () => {

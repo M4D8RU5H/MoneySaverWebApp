@@ -1,4 +1,3 @@
-// src/components/common/MonthStepper.tsx
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -57,8 +56,7 @@ export const MonthStepper = ({ dateFrom, onUpdate }: Props) => {
         <ChevronLeft className="h-4 w-4" />
       </Button>
       
-      {/* ZMIANA: MMMM -> LLLL (wymusza mianownik, np. "Styczeń" zamiast "Stycznia") */}
-      <span className="text-[11px] font-semibold min-w-25 text-center uppercase tracking-tighter text-muted-foreground capitalize">
+      <span className="text-[11px] font-semibold min-w-25 text-center uppercase tracking-tighter text-muted-foreground">
         {format(referenceDate, "LLLL yyyy", { locale: currentLocale })}
       </span>
 

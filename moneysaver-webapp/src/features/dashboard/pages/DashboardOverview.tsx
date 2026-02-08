@@ -85,7 +85,7 @@ export const DashboardOverview = () => {
         </div>
       </div>
 
-      {/* --- STATYSTYKI --- */}
+      {/* --- STATS --- */}
       <div className="grid shrink-0 gap-4 grid-cols-1 px-1 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           title={t("dashboard:stats.total_balance.title")}
@@ -127,7 +127,7 @@ export const DashboardOverview = () => {
 
       <div className="grid flex-1 gap-6 px-1 pb-4 min-h-0 lg:grid-cols-7">
         
-        {/* --- KARTA 1: WYKRES STRUKTURY --- */}
+        {/* --- CHART --- */}
         <Card className="col-span-1 flex flex-col overflow-hidden border-none bg-card/50 shadow-sm min-h-0 lg:col-span-4">
           <CardHeader className="flex shrink-0 flex-row items-center justify-between py-3">
             <div className="space-y-0.5">
@@ -137,25 +137,23 @@ export const DashboardOverview = () => {
               </p>
             </div>
             
-            {/* 3 KROPKI - POPOVER */}
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon" className="size-8">
                   <MoreVertical className="size-4" />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent align="end" className="w-[280px] p-4">
+              <PopoverContent align="end" className="w-70 p-4">
                 <div className="mb-4 flex items-center gap-2 border-b pb-2">
                   <Settings2 className="size-3.5 text-muted-foreground" />
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     {t("dashboard:charts.structure.options_label")}
                   </span>
                 </div>
-                {/* Filtry w układzie pionowym */}
                 <TransactionFilterBar
                   keyPrefix="report"
                   typeMode="strict"
-                  className="flex-col items-stretch gap-4" // Wymuszamy pionowy układ
+                  className="flex-col items-stretch gap-4" 
                   include={["date", "date:presets", "type"]}
                 />
               </PopoverContent>
@@ -172,7 +170,7 @@ export const DashboardOverview = () => {
           </CardContent>
         </Card>
 
-        {/* --- KARTA 2: OSTATNIE TRANSAKCJE --- */}
+        {/* --- RECENT TRANSACTIONS --- */}
         <Card className="col-span-1 flex flex-col overflow-hidden border-none bg-card/50 shadow-sm min-h-0 lg:col-span-3">
           <CardHeader className="flex shrink-0 flex-row items-center justify-between py-3">
             <div className="space-y-0.5">
@@ -184,21 +182,19 @@ export const DashboardOverview = () => {
               </p>
             </div>
 
-            {/* 3 KROPKI - POPOVER */}
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon" className="size-8">
                   <MoreVertical className="size-4" />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent align="end" className="w-[280px] p-4">
+              <PopoverContent align="end" className="w-70 p-4">
                 <div className="mb-4 flex items-center gap-2 border-b pb-2">
                   <Settings2 className="size-3.5 text-muted-foreground" />
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     {t("dashboard:recent_transactions.filters_label")}
                   </span>
                 </div>
-                {/* Filtry w układzie pionowym */}
                 <TransactionFilterBar
                   keyPrefix="recent"
                   typeMode="optional"

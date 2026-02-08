@@ -42,7 +42,6 @@ export const useAddTransactionForm = (onSuccess?: () => void, defaultWalletId?: 
       walletId: defaultWalletId || "",
       categoryId: "",
       type: TransactionType.Expense,
-      // Zmieniono na pusty string, aby placeholder "0.00" był widoczny
       amount: "" as any, 
       description: "",
       date: new Date(),
@@ -65,7 +64,7 @@ export const useAddTransactionForm = (onSuccess?: () => void, defaultWalletId?: 
       onSuccess: () => {
         form.reset({
           ...values,
-          amount: "" as any, // Czyścimy po sukcesie
+          amount: "" as any, 
           description: "",
         });
         onSuccess?.();

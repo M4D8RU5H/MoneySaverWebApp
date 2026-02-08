@@ -41,7 +41,7 @@ export const WalletsOverview = () => {
               {t("overview.actions.add")}
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px] p-6 gap-6 overflow-y-auto max-h-[90vh]">
+          <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
             <DialogHeader>
               <DialogTitle className="text-2xl font-bold">
                 {t("form.title.add")}

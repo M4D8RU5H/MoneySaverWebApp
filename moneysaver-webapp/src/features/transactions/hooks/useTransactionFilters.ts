@@ -1,4 +1,3 @@
-// src/features/transactions/hooks/useTransactionFilters.ts
 "use client";
 
 import { 
@@ -12,7 +11,7 @@ import {
 import { useMemo } from "react";
 import type { UnifiedTransactionFilters } from "../types/filters";
 import { TransactionType } from "@/api/generated/models";
-import { DateRangePreset } from "@/utils"; // Import DateRangePreset
+import { DateRangePreset } from "@/utils";
 
 const filterParsers = {
   walletIds: parseAsArrayOf(parseAsString).withDefault([]),
@@ -23,9 +22,7 @@ const filterParsers = {
   maxAmount: parseAsFloat,
   fromDate: parseAsString,
   toDate: parseAsString,
-  // ZMIANA: Domyślnie last30days
   range: parseAsString.withDefault(DateRangePreset.Last30Days.toLowerCase()), 
-  // ZMIANA: Domyślnie presets
   dateMode: parseAsString.withDefault('presets'),
   pageNumber: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(20),
@@ -58,7 +55,6 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
     const result = {} as Record<string, any>;
     (Object.keys(filterParsers) as FilterKeys[]).forEach((key) => {
       const namespacedKey = keys[key];
-      // nuqs zwraca wartość domyślną z definicji parsera, jeśli w URL jest null
       result[key] = queryState[namespacedKey] ?? (filterParsers[key] as any).defaultValue;
     });
     return result as UnifiedTransactionFilters;
@@ -94,8 +90,6 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
   };
 
   const resetFilters = () => {
-    // Przy resetowaniu chcemy wrócić do wartości domyślnych zdefiniowanych w parserach
-    // nuqs obsłuży to automatycznie, jeśli ustawimy null
     const resetValues = Object.values(keys).reduce((acc, namespacedKey) => {
       acc[namespacedKey] = null;
       return acc;

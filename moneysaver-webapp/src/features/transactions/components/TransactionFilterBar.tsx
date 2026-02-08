@@ -7,7 +7,7 @@ import { useTransactionFilters } from "../hooks/useTransactionFilters";
 import { cn } from "@/lib/utils";
 import { TransactionType } from "@/api/generated/models";
 
-// Komponenty
+// Components
 import { WalletMultiSelect } from "./filters/WalletMultiSelect";
 import { BudgetMultiSelect } from "./filters/BudgetMultiSelect";
 import { CategoryMultiSelect } from "./filters/CategoryMultiSelect";
@@ -17,13 +17,13 @@ import { DateRangePicker } from "@/components/common/DateRangePicker";
 import { MonthStepper } from "@/components/common/MonthStepper";
 import { DatePresetSelect } from "@/components/common/DatePresetSelect";
 
-// UI
+// UI Components
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 
-// Typy
+// Types
 type TransactionTypeMode = "optional" | "strict";
 type DateMode = "month" | "presets" | "range";
 type FilterScope = "wallet" | "budget" | "category" | "type" | "date" | "amount" | `date:${DateMode}`;
@@ -49,7 +49,7 @@ export const TransactionFilterBar = ({
   const { t } = useTranslation(["common", "transactions"]);
   const { filters, setFilters, resetFilters } = useTransactionFilters(keyPrefix);
   
-  // Stan do rozwijania filtrów na mobile
+  // State for expanding filters on mobile devices
   const [isExpanded, setIsExpanded] = React.useState(false);
 
   const isAllowed = (scope: FilterScope) => include.includes(scope);
@@ -60,7 +60,7 @@ export const TransactionFilterBar = ({
   const allowedDateModes = (["month", "presets", "range"] as const).filter((m) => isAllowed(`date:${m}`));
   const showModeSelector = allowedDateModes.length > 1;
 
-  // Obliczanie liczby aktywnych filtrów
+  // Calculate the number of active filters
   const activeFiltersCount = React.useMemo(() => {
     let count = 0;
     if (filters.walletIds?.length > 0) count++;
@@ -122,7 +122,7 @@ export const TransactionFilterBar = ({
         >
           <div className="flex items-center gap-2">
             <Filter className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">Filtrowanie</span>
+            <span className="text-sm font-medium">Filters</span>
             {activeFiltersCount > 0 && (
               <Badge variant="secondary" className="h-5 px-1.5 text-[10px] ml-1">
                 {activeFiltersCount}
@@ -133,13 +133,13 @@ export const TransactionFilterBar = ({
         </Button>
       </div>
 
-      {/* --- KONTENER FILTRÓW --- */}
+      {/* --- FILTERS CONTAINER --- */}
       <div className={cn(
         "flex-wrap items-end gap-3",
         isExpanded ? "flex" : "hidden md:flex"
       )}>
 
-        {/* --- 1. DATA --- */}
+        {/* --- 1. DATE --- */}
         {isAllowed("date") && allowedDateModes.length > 0 && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.date")}</Label>
@@ -169,7 +169,7 @@ export const TransactionFilterBar = ({
                   <Separator orientation="vertical" className="h-5 mx-0.5 shrink-0" />
                 </>
               )}
-              {/* Tutaj wymuszamy flex-1 i wyśrodkowanie na mobile, jeśli tego chcesz */}
+              {/* Force flex-1 and center alignment on mobile if needed */}
               <div className="flex-1 min-w-0 flex items-center justify-center sm:justify-start w-full">
                 {renderActivePicker()}
               </div>
@@ -177,7 +177,7 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 2. KWOTA --- */}
+        {/* --- 2. AMOUNT --- */}
         {isAllowed("amount") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.amount")}</Label>
@@ -189,12 +189,12 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 3. TYP --- */}
+        {/* --- 3. TYPE --- */}
         {isAllowed("type") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.type")}</Label>
             <div className="h-9 w-full sm:w-auto">
-              {/* Używamy w-full wewnątrz selecta, aby na mobile zajmował całą szerokość */}
+              {/* Use w-full inside the select to take full width on mobile */}
               <TransactionTypeSelect
                 value={filters.transactionType ?? null}
                 onChange={(v) => setFilters({ transactionType: v ? (v as TransactionType) : undefined })}
@@ -204,7 +204,7 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 4. PORTFELE --- */}
+        {/* --- 4. WALLETS --- */}
         {isAllowed("wallet") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.wallets")}</Label>
@@ -217,7 +217,7 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 5. BUDŻETY --- */}
+        {/* --- 5. BUDGETS --- */}
         {isAllowed("budget") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.budgets")}</Label>
@@ -231,7 +231,7 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 6. KATEGORIE --- */}
+        {/* --- 6. CATEGORIES --- */}
         {isAllowed("category") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.categories")}</Label>

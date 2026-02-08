@@ -48,7 +48,7 @@ export const AddTransactionForm = ({ onSuccess, defaultWalletId }: Props) => {
                   value={field.value}
                   onValueChange={(v) => {
                     field.onChange(v);
-                    form.setValue("categoryId", ""); // Reset kategorii przy zmianie typu
+                    form.setValue("categoryId", ""); 
                   }}
                   className="w-full"
                 >
@@ -67,7 +67,7 @@ export const AddTransactionForm = ({ onSuccess, defaultWalletId }: Props) => {
           )}
         />
 
-        {/* 2. Amount - Z walidacją "on the fly" */}
+        {/* 2. Amount */}
         <FormField
           control={form.control}
           name="amount"
@@ -88,7 +88,6 @@ export const AddTransactionForm = ({ onSuccess, defaultWalletId }: Props) => {
                     {...field}
                     onChange={(e) => {
                       const val = e.target.value;
-                      // REGEX: Tylko dodatnie liczby, max 2 miejsca po przecinku
                       if (val === "" || /^\d*\.?\d{0,2}$/.test(val)) {
                         field.onChange(val);
                       }
@@ -163,7 +162,6 @@ export const AddTransactionForm = ({ onSuccess, defaultWalletId }: Props) => {
           />
           
           <div className="hidden sm:block opacity-0 pointer-events-none">
-            {/* Spacer for desktop grid alignment */}
           </div>
         </div>
 

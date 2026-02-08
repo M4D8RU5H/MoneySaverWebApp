@@ -33,7 +33,7 @@ interface MultiSelectProps {
   className?: string
   allSelectedLabel?: string
   disabled?: boolean
-  defaultToAll?: boolean // <--- NOWY PROP
+  defaultToAll?: boolean
 }
 
 export function MultiSelect({
@@ -45,7 +45,7 @@ export function MultiSelect({
   className,
   allSelectedLabel = "All",
   disabled = false,
-  defaultToAll = false, // <--- Domyślnie false, żeby nie psuć innych miejsc
+  defaultToAll = false,
 }: MultiSelectProps) {
   const [open, setOpen] = React.useState(false)
 
@@ -56,7 +56,6 @@ export function MultiSelect({
     onValueChange(newValue)
   }
 
-  // Logika "Czy wszystko zaznaczone" teraz uwzględnia też pusty stan przy włączonym trybie defaultToAll
   const isAllSelected = 
     (options.length > 0 && value.length === options.length) || 
     (defaultToAll && value.length === 0);
@@ -76,7 +75,6 @@ export function MultiSelect({
           )}
         >
           <div className="flex flex-wrap gap-1 text-left">
-            {/* Wyświetlamy badge jeśli coś jest wybrane LUB mamy tryb defaultToAll przy pustej liście */}
             {value.length > 0 || (defaultToAll && value.length === 0) ? (
               <>
                 {isAllSelected && allSelectedLabel ? (
