@@ -28,12 +28,8 @@ export const TransactionTypeSelect = ({ value, onChange, allowAll = true }: Prop
     >
       <SelectTrigger 
         className={cn(
-          "h-9 w-full sm:w-[130px] text-xs px-3",
-          // Ustawiamy strzałkę zawsze po prawej
+          "h-9 w-full sm:w-32.5 text-xs px-3",
           "justify-between", 
-          // Stylujemy wewnętrzny span tekstu:
-          // Mobile: flex-1 (zajmuje miejsce) i text-center (środek)
-          // Desktop: text-left (do lewej)
           "[&>span]:flex-1 [&>span]:text-center sm:[&>span]:text-left"
         )}
       >

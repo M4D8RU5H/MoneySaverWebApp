@@ -23,8 +23,7 @@ export const WalletMultiSelect = ({ value, onChange }: Props) => {
   [data, t]);
 
   if (isLoading) {
-    // ZMIANA: h-9 i responsywna szerokość
-    return <Skeleton className="h-9 w-full sm:w-[200px]" />;
+    return <Skeleton className="h-9 w-full sm:w-50" />;
   }
 
   return (
@@ -35,8 +34,7 @@ export const WalletMultiSelect = ({ value, onChange }: Props) => {
       onValueChange={onChange}
       maxCount={1}
       allSelectedLabel={t("transaction_types.all")}
-      // ZMIANA: Pełna szerokość na mobile, 200px na desktopie
-      className="w-full sm:w-[200px]"
+      className="w-full sm:w-50"
       defaultToAll={true}
     />
   );

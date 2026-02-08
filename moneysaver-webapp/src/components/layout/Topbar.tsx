@@ -1,10 +1,8 @@
-import { Search, Bell, Moon, Sun, User, LogOut, Menu } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Bell, Moon, Sun, User, LogOut, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { SidebarContent } from "./Sidebar";
 
