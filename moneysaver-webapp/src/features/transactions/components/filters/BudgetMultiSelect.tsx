@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 interface Props {
   value: string[];
   onChange: (value: string[]) => void;
-  disabled?: boolean; // Nowy opcjonalny prop
+  disabled?: boolean;
 }
 
 export const BudgetMultiSelect = ({ value, onChange, disabled }: Props) => {
@@ -24,7 +24,8 @@ export const BudgetMultiSelect = ({ value, onChange, disabled }: Props) => {
   [data, t]);
 
   if (isLoading) {
-    return <Skeleton className="h-10 w-45" />;
+    // ZMIANA: h-9 (zgodność z filtrami) i responsywna szerokość
+    return <Skeleton className="h-9 w-full sm:w-[180px]" />;
   }
 
   return (
@@ -35,8 +36,10 @@ export const BudgetMultiSelect = ({ value, onChange, disabled }: Props) => {
       onValueChange={onChange}
       maxCount={1}
       allSelectedLabel={t("transaction_types.all")}
-      className="min-w-45"
-      disabled={disabled} // Przekazanie do bazowego komponentu
+      // ZMIANA: Pełna szerokość na mobile, stała na desktopie
+      className="w-full sm:w-[180px]" 
+      disabled={disabled}
+      defaultToAll={false}
     />
   );
 };
