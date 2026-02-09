@@ -61,7 +61,11 @@ export function MultiSelect({
     (defaultToAll && value.length === 0);
 
   return (
-    <Popover open={open && !disabled} onOpenChange={setOpen}>
+    <Popover 
+      open={open && !disabled} 
+      onOpenChange={setOpen} 
+      modal={true} // FIX: Ensures scroll works inside another modal/dialog
+    >
       <PopoverTrigger asChild>
         <Button
           variant="outline"
@@ -116,10 +120,10 @@ export function MultiSelect({
         </Button>
       </PopoverTrigger>
       {!disabled && (
-        <PopoverContent className="w-50 p-0" align="start">
+        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
           <Command>
             <CommandInput placeholder="Search..." />
-            <CommandList>
+            <CommandList className="max-h-64 overflow-y-auto overscroll-contain">
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup>
                 {options.map((option) => {
@@ -127,6 +131,7 @@ export function MultiSelect({
                   return (
                     <CommandItem
                       key={option.value}
+                      value={option.label}
                       onSelect={() => toggleOption(option.value)}
                     >
                       <div

@@ -6,14 +6,27 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 import { useCategories } from "@/features/categories/hooks/useCategories";
 import { TransactionType } from "@/api/generated/models";
+import { cn } from "@/lib/utils";
 
 interface Props {
   value: string[];
   onChange: (value: string[]) => void;
   transactionType?: TransactionType;
+  className?: string;
+  defaultToAll?: boolean;
+  maxCount?: number;
+  placeholder?: string;
 }
 
-export const CategoryMultiSelect = ({ value, onChange, transactionType }: Props) => {
+export const CategoryMultiSelect = ({ 
+  value, 
+  onChange, 
+  transactionType,
+  className,
+  defaultToAll = false,
+  maxCount = 3,
+  placeholder
+}: Props) => {
   const { t } = useTranslation("common");
   const { data, isLoading } = useCategories();
 
@@ -33,21 +46,19 @@ export const CategoryMultiSelect = ({ value, onChange, transactionType }: Props)
   }, [data, t, transactionType]);
 
   if (isLoading) {
-    // ZMIANA: h-9 i responsywność
-    return <Skeleton className="h-9 w-full sm:w-50" />;
+    return <Skeleton className={cn("h-10 w-full", className)} />;
   }
 
   return (
     <MultiSelect
-      placeholder={t("filters.select_categories")}
+      placeholder={placeholder ?? t("filters.select_categories")}
       options={options}
       value={value}
       onValueChange={onChange}
-      maxCount={1}
+      maxCount={maxCount}
       allSelectedLabel={t("transaction_types.all")}
-      // ZMIANA: Pełna szerokość na mobile, 200px na desktopie
-      className="w-full sm:w-50"
-      defaultToAll={true}
+      className={cn("w-full", className)}
+      defaultToAll={defaultToAll}
     />
   );
 };
