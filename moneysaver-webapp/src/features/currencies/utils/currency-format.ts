@@ -1,4 +1,3 @@
-// features/currencies/types.ts lub bezpośrednio w utils
 interface CurrencyInfo {
   symbol?: string | null;
   symbolPosition?: string | null;

@@ -4,6 +4,11 @@
     "subtitle": "Historia ostatnich operacji finansowych",
     "actions": {
       "add": "Dodaj transakcję"
+    },
+    "stats": {
+      "total_amount": "Suma (wybrane)",
+      "count": "Znaleziono transakcji",
+      "in_currency": "W walucie {{code}}"
     }
   },
   "types": {
