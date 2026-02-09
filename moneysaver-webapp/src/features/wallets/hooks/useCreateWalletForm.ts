@@ -41,7 +41,7 @@ export const useCreateWalletForm = () => {
       name: "",
       description: "",
       currencyCode: "PLN",
-      initialBalance: 0,
+      initialBalance: "" as any, // Zmiana z 0 na "" aby pokazać placeholder
       iconKey: "wallet",
       colorHex: "#3b82f6",
     },
@@ -65,4 +65,3 @@ export const useCreateWalletForm = () => {
     t
   };
 };
-
