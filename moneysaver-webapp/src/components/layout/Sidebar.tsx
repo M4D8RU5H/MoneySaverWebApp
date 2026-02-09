@@ -23,7 +23,6 @@ const NAVIGATION_GROUPS = [
   }
 ];
 
-// 1. SidebarContent jako osobny komponent eksportowany
 export const SidebarContent = () => {
   const { t } = useTranslation("common");
 
@@ -91,7 +90,6 @@ export const SidebarContent = () => {
   );
 };
 
-// 2. Główny Sidebar (Desktopowy)
 export const Sidebar = () => {
   return (
     <aside className="hidden lg:flex w-72 border-r border-sidebar-border flex-col h-full shrink-0">
