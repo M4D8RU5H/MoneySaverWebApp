@@ -7,6 +7,7 @@ import plAuth from '@/locales/pl/auth.json';
 import plDashboard from '@/locales/pl/dashboard.json';
 import plTransactions from '@/locales/pl/transactions.json';
 import plWallets from '@/locales/pl/wallets.json'; 
+import plBudgets from '@/locales/pl/budgets.json';
 import plCategories from '@/locales/pl/categories.json';
 import plReports from '@/locales/pl/reports.json';
 import plCommon from '@/locales/pl/common.json'; 
@@ -21,6 +22,7 @@ i18n
         dashboard: plDashboard,
         transactions: plTransactions,
         wallets: plWallets,
+        budgets: plBudgets,
         categories: plCategories,
         reports: plReports,
         common: plCommon 
@@ -28,7 +30,7 @@ i18n
     },
     lng: 'pl', 
     fallbackLng: 'pl',
-    ns: ['auth', 'dashboard', 'transactions', 'wallets', 'categories', 'reports', 'common'], 
+    ns: ['auth', 'dashboard', 'transactions', 'wallets', 'budgets', 'categories', 'reports', 'common'], 
     defaultNS: 'auth', 
     interpolation: { escapeValue: false },
     detection: {
