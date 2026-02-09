@@ -12,23 +12,22 @@ interface BudgetItemProps {
 export const BudgetItem = ({ budget }: BudgetItemProps) => {
   const themeColor = budget.colorHex ?? "var(--primary)";
 
-  const handleEdit = () => console.log("Edit budget", budget.budgetId);
-  const handleDelete = () => console.log("Delete budget", budget.budgetId);
-
   return (
-    <Card className="group relative border bg-card shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+    <Card className="group relative border bg-card shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
       <div
-        className="absolute top-0 left-0 w-1 h-full z-10 transition-all duration-300 ease-in-out group-hover:w-3"
+        className="absolute top-0 left-0 w-1.5 h-full z-10 transition-all duration-300 ease-in-out group-hover:w-3"
         style={{ backgroundColor: themeColor }}
       />
 
-      <CardContent className="p-5 pl-7 relative z-20">
-        <div className="grid grid-cols-[1fr_auto] gap-4">
-          <BudgetDisplay budget={budget} variant="default" />
-          <div className="-mt-1 -mr-1">
-             <BudgetActions onEdit={handleEdit} onDelete={handleDelete} />
-          </div>
-        </div>
+      <div className="absolute top-2 right-2 z-30 transition-opacity duration-200 opacity-100 lg:opacity-0 lg:group-hover:opacity-100">
+         <BudgetActions 
+            onEdit={() => console.log("edit")} 
+            onDelete={() => console.log("delete")} 
+         />
+      </div>
+
+      <CardContent className="p-6 pl-9 relative z-20">
+        <BudgetDisplay budget={budget} variant="default" />
       </CardContent>
     </Card>
   );

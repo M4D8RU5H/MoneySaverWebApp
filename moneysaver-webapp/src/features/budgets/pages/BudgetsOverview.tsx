@@ -75,7 +75,7 @@ export const BudgetsOverview = () => {
       {/* Main Content: Budgets List */}
       <div className="flex items-center">
         <h2 className="text-xl font-semibold tracking-tight">
-          {t("overview.list.title")} ({budgetsCount})
+          {t("list.title")} ({budgetsCount})
         </h2>
       </div>
       
@@ -85,3 +85,4 @@ export const BudgetsOverview = () => {
     </div>
   );
 };
+

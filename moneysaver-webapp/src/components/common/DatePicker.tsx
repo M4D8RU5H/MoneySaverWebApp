@@ -41,7 +41,7 @@ export const DatePicker = ({
           variant={"outline"}
           type="button"
           className={cn(
-            "h-9 w-full pl-3 text-left font-normal rounded-md border-input hover:bg-accent",
+            "h-12 w-full pl-3 text-left font-normal rounded-md border-input hover:bg-accent",
             !value && "text-muted-foreground",
             className
           )}
@@ -79,19 +79,19 @@ export const DatePicker = ({
             month: "space-y-4",
             caption: "flex justify-center pt-1 relative items-center h-10",
             caption_label: "text-sm font-semibold",
-            nav: "flex items-center justify-between absolute left-1/2 -translate-x-1/2 w-52 h-9",
+            nav: "flex items-center justify-between absolute left-1/2 -translate-x-1/2 w-48 sm:w-52 h-9",
             nav_button: "h-9 w-9 bg-transparent p-0 opacity-50 hover:opacity-100 z-20",
             nav_button_previous: "",
             nav_button_next: "",
             table: "w-full border-collapse space-y-1",
             head_row: "flex",
-            head_cell: "text-muted-foreground rounded-md w-12 font-normal text-[0.85rem]",
+            head_cell: "text-muted-foreground rounded-md w-8 sm:w-12 font-normal text-[0.75rem] sm:text-[0.85rem]",
             row: "flex w-full mt-2",
-            cell: "h-12 w-12 text-center text-sm p-0 relative focus-within:relative focus-within:z-20",
-            day: "h-12 w-12 p-0 font-normal aria-selected:opacity-100 hover:bg-accent rounded-md",
+            cell: "h-8 w-8 sm:h-12 sm:w-12 text-center text-sm p-0 relative focus-within:relative focus-within:z-20",
+            day: "h-8 w-8 sm:h-12 sm:w-12 p-0 font-normal aria-selected:opacity-100 hover:bg-accent rounded-md",
             day_selected:
               "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
-            day_today: "bg-accent text-accent-foreground font-bold",
+            day_today: "bg-accent text-accent-foreground font-bold text-xs sm:text-sm",
           }}
         />
       </PopoverContent>

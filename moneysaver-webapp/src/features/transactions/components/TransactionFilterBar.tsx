@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils";
 import { TransactionType } from "@/api/generated/models";
 
 // Components
-import { WalletMultiSelect } from "./filters/WalletMultiSelect";
-import { BudgetMultiSelect } from "./filters/BudgetMultiSelect";
-import { CategoryMultiSelect } from "./filters/CategoryMultiSelect";
-import { TransactionTypeSelect } from "./filters/TransactionTypeSelect";
-import { AmountFilter } from "./filters/AmountRangeSelect";
+import { WalletMultiSelect } from "../../../components/common/WalletMultiSelect";
+import { BudgetMultiSelect } from "../../../components/common/BudgetMultiSelect";
+import { CategoryMultiSelect } from "../../../components/common/CategoryMultiSelect";
+import { TransactionTypeSelect } from "../../../components/common/TransactionTypeSelect";
+import { AmountFilter } from "../../../components/common/AmountRangeSelect";
 import { DateRangePicker } from "@/components/common/DateRangePicker";
 import { MonthStepper } from "@/components/common/MonthStepper";
 import { DatePresetSelect } from "@/components/common/DatePresetSelect";

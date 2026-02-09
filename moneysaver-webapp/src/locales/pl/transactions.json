@@ -40,7 +40,7 @@
       "label": "Opis (opcjonalnie)",
       "placeholder": "Na co wydano, skąd wpływ..."
     },
-    "submit": "Zapisz transakcję",
+    "submit": "Dodaj transakcję",
     "submitting": "Zapisywanie...",
     "success_message": "Transakcja została dodana",
     "validation": {

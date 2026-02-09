@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Wallet, ArrowLeftRight, PieChart, Settings, ShieldCheck } from "lucide-react";
+import { PiggyBank, Tags, LayoutDashboard, Wallet, ArrowLeftRight, Settings, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 
@@ -10,8 +10,8 @@ const NAVIGATION_GROUPS = [
       { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
       { icon: ArrowLeftRight, label: "Transactions", path: "/transactions" },
       { icon: Wallet, label: "Wallets", path: "/wallets" },
-      { icon: PieChart, label: "Budgets", path: "/budgets" },
-      { icon: PieChart, label: "Kategorie", path: "/categories" },
+      { icon: PiggyBank, label: "Budgets", path: "/budgets" },
+      { icon: Tags, label: "Kategorie", path: "/categories" },
     ]
   },
   {

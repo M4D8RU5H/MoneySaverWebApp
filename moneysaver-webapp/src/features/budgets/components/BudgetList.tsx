@@ -24,14 +24,14 @@ export const BudgetList = () => {
 
   if (budgets.length === 0) {
      return (
-        <div className="text-center py-10 text-muted-foreground">
+        <div className="text-center py-10 text-muted-foreground bg-muted/10 rounded-xl border-2 border-dashed">
            {t("list.empty_state")}
         </div>
      );
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 w-full">
       {budgets.map((budget) => (
         <BudgetItem key={budget.budgetId} budget={budget} />
       ))}
@@ -39,24 +39,27 @@ export const BudgetList = () => {
   );
 };
 
-// Co-located Skeleton component
 const BudgetsListSkeleton = () => (
-  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <div className="grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 w-full">
     {[1, 2, 3].map((i) => (
-      <Card key={i} className="h-45 p-5 pl-7 flex flex-col justify-between">
-        <div className="flex justify-between items-start">
-           <div className="space-y-2 w-full">
-              <Skeleton className="h-3 w-24" />
-              <Skeleton className="h-8 w-32" />
+      <Card key={i} className="h-44 p-5 flex flex-col justify-between overflow-hidden">
+        <div className="flex justify-between items-start gap-4">
+           <div className="space-y-2 w-full min-w-0">
+              <Skeleton className="h-3 w-20" />
+              <Skeleton className="h-8 w-full max-w-[140px]" />
            </div>
-           <Skeleton className="size-12 rounded-xl" />
+           <Skeleton className="size-10 sm:size-12 rounded-xl shrink-0" />
         </div>
         <div className="space-y-3 pt-4">
            <div className="flex justify-between">
               <Skeleton className="h-3 w-8" />
-              <Skeleton className="h-3 w-16" />
+              <Skeleton className="h-3 w-20" />
            </div>
            <Skeleton className="h-2 w-full rounded-full" />
+           <div className="flex justify-between">
+              <Skeleton className="h-2 w-12" />
+              <Skeleton className="h-2 w-12" />
+           </div>
         </div>
       </Card>
     ))}
