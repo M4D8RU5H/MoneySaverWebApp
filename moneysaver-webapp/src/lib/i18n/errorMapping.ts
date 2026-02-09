@@ -23,7 +23,7 @@ export const resolveErrorNamespace = (errorCode: string): string => {
   
   // Find the first prefix that matches the error code
   const match = Object.keys(DOMAIN_TO_NAMESPACE)
-    .sort((a, b) => b.length - a.length) // Ensure 'user.auth' is checked before 'user'
+    .sort((a, b) => b.length - a.length) 
     .find(prefix => code.startsWith(prefix));
 
   return match ? DOMAIN_TO_NAMESPACE[match] : 'common';
