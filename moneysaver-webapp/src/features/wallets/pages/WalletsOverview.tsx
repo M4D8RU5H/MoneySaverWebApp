@@ -74,7 +74,7 @@ export const WalletsOverview = () => {
       {/* Main Content: Wallets List */}
       <div className="flex items-center">
         <h2 className="text-xl font-semibold tracking-tight">
-          {t("overview.list.title")} ({walletsCount})
+          {t("list.title")} ({walletsCount})
         </h2>
       </div>
       

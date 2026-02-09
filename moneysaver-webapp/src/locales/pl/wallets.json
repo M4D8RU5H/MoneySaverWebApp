@@ -13,16 +13,16 @@
       "converted_to": "W walucie {{code}}",
       "active_accounts": "Aktywne konta",
       "total_visibility": "Widoczność całkowita"
-    },
-    "list": {
-      "title": "Lista portfeli",
-      "add_new": "Dodaj portfel",
-      "empty_state": "Nie masz jeszcze żadnych portfeli. Dodaj pierwszy, aby zacząć śledzić wydatki.",
-      "error_loading": "Wystąpił błąd podczas ładowania listy portfeli.",
-      "actions": {
-        "edit": "Edytuj portfel",
-        "delete": "Usuń portfel"
-      }
+    }
+  },
+  "list": {
+    "title": "Lista portfeli",
+    "add_new": "Dodaj portfel",
+    "empty_state": "Nie masz jeszcze żadnych portfeli. Dodaj pierwszy, aby zacząć śledzić wydatki.",
+    "error_loading": "Wystąpił błąd podczas ładowania listy portfeli.",
+    "actions": {
+      "edit": "Edytuj portfel",
+      "delete": "Usuń portfel"
     }
   },
   "form": {
