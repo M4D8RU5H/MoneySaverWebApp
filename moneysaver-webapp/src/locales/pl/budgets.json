@@ -25,6 +25,116 @@
   "form": {
     "title": {
       "add": "Nowy budżet"
+    },
+    "name": {
+      "label": "Nazwa budżetu",
+      "placeholder": "np. Zakupy spożywcze"
+    },
+    "limit": {
+      "label": "Wysokość budżetu"
+    },
+    "currency": {
+      "label": "Waluta"
+    },
+    "start_date": {
+      "label": "Data rozpoczęcia"
+    },
+    "end_date": {
+      "label": "Data zakończenia"
+    },
+    "wallets": {
+      "label": "Obejmowane portfele",
+      "placeholder": "Wybierz portfele..."
+    },
+    "categories": {
+      "label": "Obejmowane kategorie",
+      "placeholder": "Wybierz kategorie..."
+    },
+    "icon": {
+      "label": "Ikona"
+    },
+    "color": {
+      "label": "Kolor"
+    },
+    "description": {
+      "label": "Opis (opcjonalnie)",
+      "placeholder": "Dodatkowe uwagi..."
+    },
+    "submit": "Utwórz budżet",
+    "creating": "Tworzenie...",
+    "success_message": "Budżet został utworzony pomyślnie.",
+    "validation": {
+      "name_required": "Nazwa budżetu jest wymagana.",
+      "name_too_long": "Nazwa nie może przekraczać 100 znaków.",
+      "description_too_long": "Opis nie może przekraczać 500 znaków.",
+      "limit_positive": "Kwota musi być większa od 0.",
+      "invalid_number": "Wprowadzono nieprawidłową liczbę.",
+      "max_two_decimals": "Maksymalnie dwa miejsca po przecinku.",
+      "invalid_currency_format": "Nieprawidłowy kod waluty.",
+      "start_date_required": "Data rozpoczęcia jest wymagana.",
+      "end_date_required": "Data zakończenia jest wymagana.",
+      "invalid_date": "Nieprawidłowy format daty.",
+      "end_date_before_start": "Data zakończenia musi być późniejsza niż data rozpoczęcia.",
+      "icon_required": "Wybór ikony jest wymagany.",
+      "invalid_color_format": "Nieprawidłowy format koloru.",
+      "wallets_required": "Wybierz przynajmniej jeden portfel.",
+      "categories_required": "Wybierz przynajmniej jedną kategorię."
+    }
+  },
+  "errors": {
+    "budget": {
+      "id": {
+        "invalid_format": "Identyfikator budżetu ma nieprawidłowy format.",
+        "not_found": "Nie znaleziono budżetu."
+      },
+      "name": {
+        "empty": "Nazwa budżetu nie może być pusta.",
+        "too_long": "Nazwa budżetu jest za długa.",
+        "duplicate": "Budżet o tej nazwie już istnieje."
+      },
+      "description": {
+        "too_long": "Opis przekracza maksymalną dozwoloną długość."
+      },
+      "limit": {
+        "not_positive": "Limit budżetu musi być większy niż 0.",
+        "invalid_precision": "Limit nie może mieć więcej niż dwa miejsca po przecinku."
+      },
+      "start_date": {
+        "empty": "Data rozpoczęcia jest wymagana."
+      },
+      "end_date": {
+        "empty": "Data zakończenia jest wymagana.",
+        "before_start": "Data zakończenia musi być późniejsza lub równa dacie rozpoczęcia.",
+        "in_past": "Data rozpoczęcia nie może być w przeszłości."
+      },
+      "status": {
+        "unsupported": "Podany status budżetu nie jest obsługiwany."
+      },
+      "color_hex": {
+        "empty": "Kolor budżetu nie może być pusty.",
+        "invalid_format": "Kolor musi być poprawnym kodem Hex (np. #FFFFFF).",
+        "unsupported": "Wybrany kolor nie znajduje się w palecie obsługiwanych kolorów."
+      },
+      "icon_key": {
+        "empty": "Ikona budżetu nie może być pusta.",
+        "unsupported": "Wybrana ikona nie jest obsługiwana przez system."
+      },
+      "assigned_wallets": {
+        "empty": "Do budżetu musi być przypisany co najmniej jeden portfel.",
+        "last_wallet_required": "Nie można usunąć portfela, ponieważ jest on jedynym przypisanym do budżetu."
+      },
+      "assigned_categories": {
+        "empty": "Do budżetu musi być przypisana co najmniej jedna kategoria transakcji.",
+        "only_expenses_allowed": "Do budżetu można przypisać tylko kategorie wydatków.",
+        "last_category_required": "Nie można usunąć kategorii, ponieważ jest ona jedyną przypisaną do budżetu."
+      },
+      "access": {
+        "denied": "Nie masz uprawnień do dostępu do tego budżetu."
+      },
+      "filtering": {
+        "invalid_date_range": "Data końcowa nie może być wcześniejsza niż data początkowa.",
+        "invalid_status": "Podany filtr statusu jest nieprawidłowy."
+      }
     }
   }
 }
