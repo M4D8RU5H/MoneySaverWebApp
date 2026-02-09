@@ -1,0 +1,30 @@
+{
+  "overview": {
+    "title": "Budżety",
+    "description": "Planuj swoje wydatki i kontroluj limity finansowe",
+    "actions": {
+      "add": "Dodaj budżet"
+    },
+    "stats": {
+      "total_limit": "Limit łącznie",
+      "total_spent": "Wydano łącznie",
+      "converted_to": "W walucie {{code}}"
+    }
+  },
+  "list": {
+    "title": "Lista budżetów",
+    "actions": {
+      "edit": "Edytuj",
+      "delete": "Usuń"
+    },
+    "status": {
+      "over_budget": "Przekroczono",
+      "remaining": "Pozostało"
+    }
+  },
+  "form": {
+    "title": {
+      "add": "Nowy budżet"
+    }
+  }
+}
