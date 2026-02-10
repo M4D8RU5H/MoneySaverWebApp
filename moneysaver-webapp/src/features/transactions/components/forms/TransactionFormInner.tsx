@@ -8,7 +8,7 @@ import { Form, FormField, FormItem, FormLabel, FormMessage } from "@/components/
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TransactionType } from "@/api/generated/models";
 import { WalletSelect } from "@/features/wallets/components/list/WalletSelect";
-import { CategorySelect } from "@/features/categories/components/CategorySelect";
+import { CategorySelect } from "@/features/categories/components/list/CategorySelect";
 import { DatePicker } from "@/components/common/DatePicker";
 import type { UseFormReturn } from "react-hook-form";
 import type { TransactionFormValues } from "../../hooks/forms/useTransactionFormSchema";

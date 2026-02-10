@@ -16,7 +16,6 @@ export const useCreateWalletForm = (onSuccess?: () => void) => {
   const schema = useMemo(() => getWalletFormSchema(t), [t]);
 
   const form = useForm<WalletFormValues>({
-    // fix: cast resolver to any to handle type mismatch caused by z.coerce
     resolver: zodResolver(schema) as any,
     defaultValues: {
       name: "",
@@ -32,7 +31,7 @@ export const useCreateWalletForm = (onSuccess?: () => void) => {
     const apiData: CreateWalletRequest = {
       ...values,
       description: values.description || null,
-      initialBalance: Number(values.initialBalance), // Ensure number type for API
+      initialBalance: Number(values.initialBalance),
     };
 
     createWallet(
