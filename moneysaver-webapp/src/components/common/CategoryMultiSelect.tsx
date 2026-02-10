@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useEffect, useRef } from "react";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
@@ -29,6 +29,7 @@ export const CategoryMultiSelect = ({
 }: Props) => {
   const { t } = useTranslation("common");
   const { data, isLoading } = useCategories();
+  const hasInitialized = useRef(false);
 
   const options = useMemo(() => {
     const allCategories = data?.categories ?? [];
@@ -45,6 +46,21 @@ export const CategoryMultiSelect = ({
     }));
   }, [data, t, transactionType]);
 
+  useEffect(() => {
+    if (defaultToAll && !isLoading && options.length > 0 && !hasInitialized.current) {
+      const allFilteredIds = options.map(o => o.value);
+      onChange(allFilteredIds);
+      hasInitialized.current = true;
+    }
+  }, [defaultToAll, isLoading, options, onChange]);
+
+  const filteredValue = useMemo(() => {
+    if (!transactionType) return value;
+
+    const optionIds = new Set(options.map(o => o.value));
+    return value.filter(id => optionIds.has(id));
+  }, [value, options, transactionType]);
+
   if (isLoading) {
     return <Skeleton className={cn("h-10 w-full", className)} />;
   }
@@ -53,7 +69,7 @@ export const CategoryMultiSelect = ({
     <MultiSelect
       placeholder={placeholder ?? t("filters.select_categories")}
       options={options}
-      value={value}
+      value={filteredValue}
       onValueChange={onChange}
       maxCount={maxCount}
       allSelectedLabel={t("transaction_types.all")}

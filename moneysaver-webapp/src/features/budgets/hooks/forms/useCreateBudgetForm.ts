@@ -1,125 +1,110 @@
 "use client";
 
-import { useMemo, useEffect } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { useTranslation } from "react-i18next";
-import { format } from "date-fns"; 
 import { useCreateBudget } from "../api/useCreateBudget";
-import { useWallets } from "@/features/wallets/hooks/api/useWallets";
-import { useCategories } from "@/features/categories/hooks/useCategories";
 import { setServerErrors } from "@/utils";
+import { getBudgetFormSchema, type BudgetFormValues } from "./useBudgetFormSchema";
 import type { CreateBudgetRequest } from "@/api/generated/models";
+import { useWallets } from "@/features/wallets/hooks/api/useWallets"; 
+import { useCategories } from "@/features/categories/hooks/useCategories"; 
 
-export const useCreateBudgetForm = () => {
+const formatDateToApi = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+export const useCreateBudgetForm = (onSuccess?: () => void) => {
   const { t, i18n } = useTranslation("budgets");
   const { mutate: createBudget, isPending: isCreating } = useCreateBudget();
   
-  const { data: walletsData } = useWallets();
-  const { data: categoriesData } = useCategories();
+  // State to prevent overwriting user selection multiple times
+  const [hasInitialized, setHasInitialized] = useState(false);
 
-  const now = new Date();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  // Fetch data
+  const { data: walletsData, isSuccess: walletsSuccess } = useWallets();
+  const { data: categoriesData, isSuccess: categoriesSuccess } = useCategories(); 
 
-  const formSchema = useMemo(() => z.object({
-    name: z.string()
-      .min(1, { message: t("form.validation.name_required") })
-      .max(50, { message: t("form.validation.name_too_long") }),
-    description: z.string()
-      .max(250, { message: t("form.validation.description_too_long") })
-      .optional()
-      .nullable(),
-    limit: z.coerce
-      .number()
-      .min(0.01, { message: t("form.validation.limit_positive") })
-      .refine((val) => !isNaN(val), { message: t("form.validation.invalid_number") })
-      .refine((val) => {
-        const strVal = val.toString();
-        if (strVal.includes('.')) {
-          return strVal.split('.')[1].length <= 2;
-        }
-        return true;
-      }, { message: t("form.validation.max_two_decimals") }),
-    currencyCode: z.string()
-      .regex(/^[A-Z]{3}$/, { message: t("form.validation.invalid_currency_format") }),
-    startDate: z.date({
-      message: t("form.validation.invalid_date"),
-    }),
-    endDate: z.date({
-      message: t("form.validation.invalid_date"),
-    }),
-    iconKey: z.string()
-      .min(1, { message: t("form.validation.icon_required") }),
-    colorHex: z.string()
-      .regex(/^#(?:[0-9a-fA-F]{3}){1,2}$/, { message: t("form.validation.invalid_color_format") }),
-    walletIdsToAssign: z.array(z.string())
-      .min(1, { message: t("form.validation.wallets_required") }),
-    transactionCategoryIdsToAssign: z.array(z.string())
-      .min(1, { message: t("form.validation.categories_required") }),
-  }).refine((data) => data.endDate >= data.startDate, {
-    message: t("form.validation.end_date_before_start"),
-    path: ["endDate"],
-  }), [t]);
+  const schema = useMemo(() => getBudgetFormSchema(t), [t]);
 
-  type CreateBudgetFormInput = z.input<typeof formSchema>;
+  const defaultDates = useMemo(() => {
+    const now = new Date();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    return { start: startOfMonth, end: endOfMonth };
+  }, []);
 
-  const form = useForm<CreateBudgetFormInput>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<BudgetFormValues>({
+    resolver: zodResolver(schema) as any,
     defaultValues: {
       name: "",
+      limit: "" as unknown as number,
+      currencyCode: "PLN",
+      startDate: defaultDates.start,
+      endDate: defaultDates.end,
+      iconKey: "piggy_bank", 
+      colorHex: "#10b981",   
       description: "",
-      currencyCode: "PLN", 
-      limit: "" as any, 
-      startDate: startOfMonth,
-      endDate: endOfMonth,
-      iconKey: "piggy_bank",
-      colorHex: "#10b981",
-      walletIdsToAssign: [],
-      transactionCategoryIdsToAssign: [],
+      walletIdsToAssign: [], 
+      transactionCategoryIdsToAssign: [], 
     },
   });
 
+  // Effect: Select All Wallets & Expense Categories by default
   useEffect(() => {
-    if (walletsData?.wallets && walletsData.wallets.length > 0) {
-      if (!form.getFieldState("walletIdsToAssign").isDirty) {
-        const allWalletIds = walletsData.wallets
-            .map(w => w.walletId)
-            .filter((id): id is string => !!id);
+    if (hasInitialized) return;
+
+    if (walletsSuccess && categoriesSuccess && walletsData && categoriesData) {
+      
+      const allWallets = walletsData.wallets || [];
+      const allCategories = categoriesData.categories || [];
+      
+      // Extract Wallet IDs
+      const allWalletIds = allWallets
+        .map(w => w.walletId)
+        .filter((id): id is string => !!id);
+
+      // Extract Category IDs (Filter only 'Expense' to avoid server error 400)
+      const expenseCategoryIds = allCategories
+        .filter(c => String(c.type).toLowerCase() === 'expense')
+        .map(c => c.categoryId)
+        .filter((id): id is string => !!id);
+
+      if (allWalletIds.length > 0 || expenseCategoryIds.length > 0) {
+        const currentValues = form.getValues();
         
-        form.setValue("walletIdsToAssign", allWalletIds);
+        form.reset({
+          ...currentValues,
+          walletIdsToAssign: allWalletIds,
+          transactionCategoryIdsToAssign: expenseCategoryIds,
+        });
+        
+        setHasInitialized(true);
       }
     }
-  }, [walletsData, form]);
+  }, [walletsSuccess, categoriesSuccess, walletsData, categoriesData, hasInitialized, form]);
 
-  useEffect(() => {
-    if (categoriesData?.categories && categoriesData.categories.length > 0) {
-      if (!form.getFieldState("transactionCategoryIdsToAssign").isDirty) {
-        const expenseCategoryIds = categoriesData.categories
-          .filter(c => c.type === "Expense")
-          .map(c => c.categoryId)
-          .filter((id): id is string => !!id);
-          
-        form.setValue("transactionCategoryIdsToAssign", expenseCategoryIds);
-      }
-    }
-  }, [categoriesData, form]);
-
-  const onSubmit = (values: CreateBudgetFormInput, onSuccess?: () => void) => {
-    const validatedData = formSchema.parse(values);
-
+  const onSubmit = (values: BudgetFormValues) => {
     const apiData: CreateBudgetRequest = {
-        ...validatedData,
-        description: validatedData.description || null,
-        startDate: format(validatedData.startDate, "yyyy-MM-dd"), 
-        endDate: format(validatedData.endDate, "yyyy-MM-dd"),
+      ...values,
+      description: values.description || null,
+      limit: Number(values.limit),
+      startDate: formatDateToApi(values.startDate),
+      endDate: formatDateToApi(values.endDate),
     };
 
     createBudget(
       { data: apiData },
       {
-        onSuccess: () => onSuccess?.(),
+        onSuccess: () => {
+          form.reset();
+          setHasInitialized(false);
+          onSuccess?.();
+        },
         onError: (error) => setServerErrors(error, form.setError, t, i18n),
       }
     );
@@ -127,7 +112,7 @@ export const useCreateBudgetForm = () => {
 
   return {
     form,
-    submit: (onSuccess?: () => void) => form.handleSubmit((data) => onSubmit(data, onSuccess)),
+    submit: form.handleSubmit(onSubmit),
     isCreating,
     t
   };

@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { useColors } from "../hooks/useColors";
 import {
   Select,
@@ -12,6 +11,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
+import { useMemo } from "react";
 
 interface ColorSelectProps {
   value?: string;
@@ -31,11 +31,12 @@ export const ColorSelect = ({
   const { t } = useTranslation("common");
   const { colors, isLoading } = useColors();
 
-  useEffect(() => {
-    if (!isLoading && colors.length > 0 && !value) {
-      onChange(colors[0]);
+  const options = useMemo(() => {
+    if (value && !colors.includes(value)) {
+      return [value, ...colors];
     }
-  }, [isLoading, colors, value, onChange]);
+    return colors;
+  }, [colors, value]);
 
   if (isLoading) {
     return <Skeleton className={cn("h-16 w-full rounded-md", className)} />;
@@ -51,21 +52,23 @@ export const ColorSelect = ({
         )}
       >
         <div className="flex items-center gap-3">
-          {value && (
+          {value ? (
             <div 
               className="size-6 rounded-full border border-black/10 shrink-0" 
               style={{ backgroundColor: value }}
             />
+          ) : (
+             <div className="size-6 rounded-full border border-dashed border-muted-foreground/30 shrink-0" />
           )}
           <SelectValue placeholder={t("placeholders.select_color")}>
-            <span className="sr-only">{value}</span>
+             {value && <span className="sr-only">{value}</span>}
           </SelectValue>
         </div>
       </SelectTrigger>
 
       <SelectContent className="max-h-80 shadow-2xl">
         <div className="grid grid-cols-5 gap-2 p-3">
-          {colors.map((hex) => (
+          {options.map((hex) => (
             <SelectItem
               key={hex}
               value={hex}

@@ -34,7 +34,8 @@
   },
   "form": {
     "title": {
-      "add": "Nowy budżet"
+      "add": "Nowy budżet",
+      "edit": "Edytuj budżet"
     },
     "name": {
       "label": "Nazwa budżetu",

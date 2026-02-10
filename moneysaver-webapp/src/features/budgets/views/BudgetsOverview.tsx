@@ -111,6 +111,7 @@ export const BudgetsOverview = () => {
           {editingBudgetId && (
             <UpdateBudgetForm 
               budgetId={editingBudgetId} 
+              key={editingBudgetId} 
               onSuccess={handleEditSuccess} 
             />
           )}
