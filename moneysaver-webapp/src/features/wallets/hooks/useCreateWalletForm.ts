@@ -23,10 +23,16 @@ export const useCreateWalletForm = () => {
       .nullable(),
     currencyCode: z.string()
       .regex(/^[A-Z]{3}$/, { message: t("form.validation.invalid_currency_format") }),
-    initialBalance: z.coerce
-      .number()
-      .step(0.01, { message: t("form.validation.max_two_decimals") })
-      .refine((val) => !isNaN(val), { message: t("form.validation.invalid_number") }),
+    initialBalance: z.coerce.number()
+      .min(0, { message: t("form.validation.balance_positive") })
+      .refine((val) => !isNaN(val), { message: t("form.validation.invalid_number") })
+      .refine((val) => {
+        const strVal = val.toString();
+        if (strVal.includes('.')) {
+          return strVal.split('.')[1].length <= 2;
+        }
+        return true;
+      }, { message: t("form.validation.balance_precision") }),
     iconKey: z.string()
       .min(1, { message: t("form.validation.icon_required") }),
     colorHex: z.string()
@@ -41,16 +47,22 @@ export const useCreateWalletForm = () => {
       name: "",
       description: "",
       currencyCode: "PLN",
-      initialBalance: "" as any, // Zmiana z 0 na "" aby pokazać placeholder
+      initialBalance: "" as any, 
       iconKey: "wallet",
-      colorHex: "#3b82f6",
+      colorHex: "#3b82f6", 
     },
   });
 
   const onSubmit = (values: CreateWalletFormInput, onSuccess?: () => void) => {
     const validatedData = formSchema.parse(values);
+
+    const apiData: CreateWalletRequest = {
+      ...validatedData,
+      description: validatedData.description || null,
+    };
+
     createWallet(
-      { data: validatedData as CreateWalletRequest },
+      { data: apiData },
       {
         onSuccess: () => onSuccess?.(),
         onError: (error) => setServerErrors(error, form.setError, t, i18n),

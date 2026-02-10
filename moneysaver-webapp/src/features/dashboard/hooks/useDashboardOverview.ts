@@ -12,7 +12,15 @@ import { TransactionType } from "@/api/generated/models";
 
 export const useDashboardOverview = () => {
   const { t } = useTranslation(["common", "dashboard"]);
+  
+  // Add dialog state
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  
+  // Edit dialog state
+  const [editingParams, setEditingParams] = useState<{ 
+    transactionId: string; 
+    walletId: string 
+  } | null>(null);
 
   const { filters: reportFilters, setFilters: setReportFilters } = useTransactionFilters("report");
   const { filters: recentFilters, setFilters: setRecentFilters } = useTransactionFilters("recent");
@@ -86,13 +94,32 @@ export const useDashboardOverview = () => {
     pageNumber: 1,
   });
 
+  // Edit handler
+  const handleEdit = (params: { transactionId: string; walletId: string }) => {
+    setEditingParams(params);
+  };
+
+  // Edit success handler
+  const handleEditSuccess = () => {
+    setEditingParams(null);
+  };
+
   return {
     balance,
     cashFlow,
     budget,
     transactions: transactionsData?.transactions ?? [],
+    
+    // Add logic
     isDialogOpen,
     setIsDialogOpen,
+    
+    // Edit logic
+    editingParams,
+    setEditingParams,
+    handleEdit,
+    handleEditSuccess,
+
     isLoading: isBalanceLoading || isCashFlowLoading || isBudgetsLoading,
     isTransactionsLoading,
     chartType: reportFilters.transactionType ?? TransactionType.Expense,

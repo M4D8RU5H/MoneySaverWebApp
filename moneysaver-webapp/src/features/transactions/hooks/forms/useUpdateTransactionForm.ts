@@ -14,13 +14,17 @@ import type { TransactionFormValues } from "./useTransactionFormSchema";
 export const useUpdateTransactionForm = (walletId: string, transactionId: string, onSuccess?: () => void) => {
   const { t, i18n } = useTranslation("transactions");
   const { mutate, isPending: isUpdating } = useUpdateTransaction();
+  
+  // Fetch existing transaction data
   const { data: transaction, isLoading: isFetching } = useTransaction(walletId, transactionId);
+  
   const schema = useMemo(() => getTransactionFormSchema(t), [t]);
 
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(schema) as any,
   });
 
+  // Sync form with fetched data
   useEffect(() => {
     if (transaction) {
       form.reset({
@@ -39,7 +43,7 @@ export const useUpdateTransactionForm = (walletId: string, transactionId: string
       walletId, 
       transactionId,
       data: {
-        destinationWalletId: values.walletId, 
+        destinationWalletId: values.walletId,
         amount: Math.round(values.amount * 100) / 100,
         categoryId: values.categoryId,
         date: format(values.date, "yyyy-MM-dd"),

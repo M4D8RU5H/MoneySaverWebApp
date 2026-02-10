@@ -1,4 +1,3 @@
-// src/features/transactions/components/TransactionDisplay.tsx
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { pl } from 'date-fns/locale';

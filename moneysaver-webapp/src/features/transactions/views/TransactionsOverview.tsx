@@ -1,13 +1,12 @@
-// src/features/transactions/views/TransactionsOverview.tsx
 "use client";
 
-import { Plus, History, Banknote, Trash2, X, Loader2 } from "lucide-react";
+import { Plus, History, Banknote, Trash2, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { StatsCard } from "@/components/ui/statscard"; 
-import { TransactionList } from "../components//list/TransactionList";
+import { TransactionList } from "../components/list/TransactionList";
 import { AddTransactionForm } from "../components/forms/AddTransactionForm";
 import { UpdateTransactionForm } from "../components/forms/UpdateTransactionForm";
 import { TransactionFilterBar } from "../components/TransactionFilterBar";
@@ -30,17 +29,17 @@ export const TransactionsOverview = () => {
   const { t } = useTranslation(["transactions", "common"]);
   
   const {
-    // Dane i Paginacja
+    // Data & Pagination
     transactions, totalAmount, commonCurrency,
     isLoading, pageNumber, totalPages, hasNextPage, hasPreviousPage, onPageChange,
     
-    // Okno Dodawania
+    // Add Dialog
     isAddOpen, setIsAddOpen, handleAddSuccess, 
 
-    // Okno Edycji
+    // Edit Dialog
     editingParams, setEditingParams, handleEditSuccess,
 
-    // Selekcja i Usuwanie
+    // Selection & Deletion
     selectedIds, handleToggleSelection, handleBulkDelete, handleClearSelection,
     isDeleting, isSelectionMode
   } = useTransactionsOverview();
@@ -52,7 +51,7 @@ export const TransactionsOverview = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between h-14 transition-all duration-300">
         
         {isSelectionMode ? (
-          /* TRYB MASOWY (USUWANIE) */
+          /* DELETE MODE */
           <div className="flex w-full items-center justify-between rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 animate-in fade-in slide-in-from-top-2">
             <div className="flex items-center gap-3">
               <Button variant="ghost" size="icon" onClick={handleClearSelection} className="h-8 w-8">
@@ -87,14 +86,14 @@ export const TransactionsOverview = () => {
             </AlertDialog>
           </div>
         ) : (
-          /* TRYB NORMALNY */
+          /* DEFAULT MODE */
           <>
             <div>
               <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{t("transactions:overview.title")}</h1>
               <p className="flex items-center gap-2 text-sm text-muted-foreground"><History className="size-4" /> {t("transactions:overview.subtitle")}</p>
             </div>
 
-            {/* OKNO: DODAJ TRANSAKCJĘ */}
+            {/* ADD TRANSACTION DIALOG */}
             <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
               <DialogTrigger asChild>
                 <Button className="h-11 gap-2 px-5 shadow-lg shadow-primary/20">
@@ -113,7 +112,7 @@ export const TransactionsOverview = () => {
         )}
       </div>
 
-      {/* 2. STATS & 3. FILTERS */}
+      {/* 2. STATS */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard 
           title={t("transactions:overview.stats.total_amount")} 
@@ -123,16 +122,17 @@ export const TransactionsOverview = () => {
         />
       </div>
 
+      {/* 3. FILTERS */}
       <div className="rounded-xl border bg-card/50 p-4 shadow-sm">
         <TransactionFilterBar keyPrefix="overview" typeMode="optional" />
       </div>
 
-      {/* 4. LISTA Z OBSŁUGĄ EDYCJI */}
+      {/* 4. LIST & PAGINATION */}
       <div className="min-h-100 flex flex-col justify-between">
         <TransactionList
           transactions={transactions}
           isLoading={isLoading}
-          onEdit={(params) => setEditingParams(params)} // TU USTALAMY CO EDYTOWAĆ
+          onEdit={(params) => setEditingParams(params)}
           selectedIds={selectedIds}
           onToggleSelection={handleToggleSelection}
         />
@@ -144,7 +144,7 @@ export const TransactionsOverview = () => {
         />
       </div>
 
-      {/* --- OKNO: EDYCJA TRANSAKCJI --- */}
+      {/* --- EDIT TRANSACTION DIALOG --- */}
       <Dialog 
         open={!!editingParams} 
         onOpenChange={(open) => !open && setEditingParams(null)}
@@ -165,7 +165,6 @@ export const TransactionsOverview = () => {
           )}
         </DialogContent>
       </Dialog>
-
     </div>
   );
 };

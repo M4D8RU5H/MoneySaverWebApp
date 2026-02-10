@@ -20,7 +20,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { StatsCard } from "@/components/ui/statscard";
-// ZMIANA: Używamy Popover zamiast DropdownMenu dla lepszej obsługi formularzy (kalendarza) wewnątrz
 import {
   Popover,
   PopoverContent,
@@ -28,7 +27,8 @@ import {
 } from "@/components/ui/popover";
 
 import { AddTransactionForm } from "@/features/transactions/components/forms/AddTransactionForm";
-import { TransactionList } from "@/features/transactions/components/TransactionList";
+import { UpdateTransactionForm } from "@/features/transactions/components/forms/UpdateTransactionForm"; 
+import { TransactionList } from "@/features/transactions/components/list/TransactionList";
 import { TransactionFilterBar } from "@/features/transactions/components/TransactionFilterBar";
 import { useDashboardOverview } from "../hooks/useDashboardOverview";
 import { CategoryStructureChart } from "@/features/reports/components/CategoryStructureChart";
@@ -49,6 +49,10 @@ export const DashboardOverview = () => {
     reportDateLabel,
     recentDateLabel,
     chartParams,
+    editingParams,
+    setEditingParams,
+    handleEdit,
+    handleEditSuccess
   } = useDashboardOverview();
 
   return (
@@ -207,7 +211,12 @@ export const DashboardOverview = () => {
           </CardHeader>
           <CardContent className="flex-none overflow-y-visible px-4 pb-4 min-h-0 scrollbar-thin lg:flex-1 lg:overflow-y-auto">
             <div className="flex flex-col">
-              <TransactionList transactions={transactions} isLoading={isTransactionsLoading} />
+              {/* Passing onEdit handler */}
+              <TransactionList 
+                transactions={transactions} 
+                isLoading={isTransactionsLoading} 
+                onEdit={handleEdit} 
+              />
               {!isTransactionsLoading && transactions.length > 0 && (
                 <Button
                   variant="ghost"
@@ -221,6 +230,28 @@ export const DashboardOverview = () => {
           </CardContent>
         </Card>
       </div>
+
+      {/* --- EDIT TRANSACTION DIALOG --- */}
+      <Dialog 
+        open={!!editingParams} 
+        onOpenChange={(open) => !open && setEditingParams(null)}
+      >
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-125">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">
+              {t("transactions:form.title.edit")}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {editingParams && (
+            <UpdateTransactionForm 
+              walletId={editingParams.walletId}
+              transactionId={editingParams.transactionId}
+              onSuccess={handleEditSuccess}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

@@ -22,7 +22,7 @@ export const useAddTransactionForm = (onSuccess?: () => void, defaultWalletId?: 
       walletId: defaultWalletId || "",
       categoryId: "",
       type: TransactionType.Expense,
-      amount: "" as any,
+      amount: undefined as unknown as number, 
       description: "",
       date: new Date(),
     },
@@ -33,7 +33,7 @@ export const useAddTransactionForm = (onSuccess?: () => void, defaultWalletId?: 
       walletId: values.walletId,
       data: {
         ...values,
-        amount: Math.round(values.amount * 100) / 100,
+        amount: Math.round(values.amount * 100) / 100, 
         date: format(values.date, "yyyy-MM-dd"),
         description: values.description || null,
       },

@@ -77,7 +77,7 @@ export const CreateWalletForm = ({ onSuccess }: Props) => {
                       form.formState.errors.initialBalance ? "text-destructive" : "text-muted-foreground"
                     )} />
                     <Input
-                      type="text"
+                      type="text" // changed to text for regex control
                       inputMode="decimal"
                       placeholder="0.00"
                       className={cn(
@@ -87,6 +87,7 @@ export const CreateWalletForm = ({ onSuccess }: Props) => {
                       value={(value as string) ?? ""} 
                       onChange={(e) => {
                         const val = e.target.value;
+                        // allows empty, integers, max 2 decimals
                         if (val === "" || /^\d*\.?\d{0,2}$/.test(val)) {
                           onChange(val);
                         }

@@ -19,7 +19,8 @@
   },
   "messages": {
     "delete_success": "Transakcja została usunięta.",
-    "bulk_delete_success": "Transakcje zostały usunięte."
+    "bulk_delete_success": "Transakcje zostały usunięte.",
+    "update_success": "Transakcja została zaktualizowana."
   },
   "form": {
     "title": {

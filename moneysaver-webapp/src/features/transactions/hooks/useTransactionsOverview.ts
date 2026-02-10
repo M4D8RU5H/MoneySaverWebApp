@@ -7,13 +7,14 @@ import { resolveDateRange, DateRangePreset } from "@/utils";
 import { useRemoveTransactions } from "./api/useRemoveTransactions"; 
 
 export const useTransactionsOverview = () => {
-  // --- STAN OKIEN (MODALI) ---
-  const [isAddOpen, setIsAddOpen] = useState(false); // Zmienione z isDialogOpen dla spójności z widokiem
+  // --- UI State (Modals) ---
+  const [isAddOpen, setIsAddOpen] = useState(false);
   const [editingParams, setEditingParams] = useState<{ 
     transactionId: string; 
     walletId: string 
   } | null>(null);
 
+  // --- Filtering & Selection ---
   const { filters, setFilters } = useTransactionFilters("overview");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   
@@ -27,7 +28,7 @@ export const useTransactionsOverview = () => {
 
   const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
 
-  // 1. Domyślne filtry
+  // 1. Set default filters if none exist
   useEffect(() => {
     if (!filters.fromDate && !filters.toDate && !filters.range) {
         setFilters({
@@ -41,7 +42,7 @@ export const useTransactionsOverview = () => {
     }
   }, [filters, defaultDates, setFilters]);
 
-  // 2. Pobieranie danych
+  // 2. Fetch Transactions Data
   const { data, isLoading, isPlaceholderData, refetch } = useTransactions({
     pageNumber: filters.pageNumber || 1,
     pageSize: filters.pageSize || 10,
@@ -57,7 +58,7 @@ export const useTransactionsOverview = () => {
 
   const transactions = data?.transactions ?? [];
 
-  // --- HANDLERY AKCJI ---
+  // --- Action Handlers ---
 
   const handleToggleSelection = (transactionId: string) => {
     setSelectedIds((prev) => 
@@ -86,7 +87,7 @@ export const useTransactionsOverview = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Ustawienie parametrów otwiera okno edycji w widoku
+  // Triggering the edit modal
   const handleEdit = (params: { transactionId: string; walletId: string }) => {
     setEditingParams(params);
   };
@@ -107,7 +108,7 @@ export const useTransactionsOverview = () => {
     totalAmount: data?.totalAmountInCommonCurrency ?? 0,
     commonCurrency: data?.commonCurrency,
     
-    // Pagination & meta
+    // Pagination & Meta
     isLoading,
     isPlaceholderData, 
     pageNumber: data?.pageNumber ?? 1,
@@ -116,7 +117,7 @@ export const useTransactionsOverview = () => {
     hasNextPage: data?.hasNextPage ?? false,
     hasPreviousPage: data?.hasPreviousPage ?? false,
 
-    // UI actions (Modale)
+    // UI Actions (Modals)
     isAddOpen,
     setIsAddOpen,
     editingParams,
@@ -126,7 +127,7 @@ export const useTransactionsOverview = () => {
     handleEditSuccess,
     onPageChange: handlePageChange,
 
-    // Selection actions
+    // Selection Actions
     selectedIds,
     isSelectionMode: selectedIds.length > 0,
     handleToggleSelection,
