@@ -3,7 +3,7 @@
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useCreateWallet as useCreateWalletOrval } from "@/api/generated/wallets/wallets";
-import { useInvalidateFinancialData } from "@/features/transactions/hooks/api/useInvalidateFinancialData";
+import { useInvalidateFinancialData } from "@/features/common/hooks/useInvalidateFinancialData";
 
 export const useCreateWallet = () => {
   const { t } = useTranslation("wallets");

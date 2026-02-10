@@ -3,7 +3,7 @@
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useCreateBudget as useCreateBudgetOrval } from "@/api/generated/budgets/budgets";
-import { useInvalidateFinancialData } from "@/features/transactions/hooks/api/useInvalidateFinancialData";
+import { useInvalidateFinancialData } from "@/features/common/hooks/useInvalidateFinancialData";
 
 export const useCreateBudget = () => {
   const { t } = useTranslation("budgets");
