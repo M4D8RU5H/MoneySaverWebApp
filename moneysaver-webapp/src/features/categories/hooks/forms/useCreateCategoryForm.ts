@@ -3,32 +3,21 @@
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { useTranslation } from "react-i18next";
 import { useCreateCategory } from "../api/useCreateCategory"; 
 import { setServerErrors } from "@/utils";
+import { getCategoryFormSchema, type CategoryFormValues } from "./useCategoryFormSchema";
 import { TransactionType } from "@/api/generated/models";
 import type { CreateTransactionCategoryRequest } from "@/api/generated/models";
 
-export const useCreateCategoryForm = () => {
+export const useCreateCategoryForm = (onSuccess?: () => void) => {
   const { t, i18n } = useTranslation("categories");
   const { mutate: createCategory, isPending: isCreating } = useCreateCategory();
 
-  const formSchema = useMemo(() => z.object({
-    name: z.string()
-      .min(1, { message: t("form.validation.name_required") })
-      .max(50, { message: t("form.validation.name_too_long") }),
-    type: z.nativeEnum(TransactionType),
-    iconKey: z.string()
-      .min(1, { message: t("form.validation.icon_required") }),
-    colorHex: z.string()
-      .regex(/^#(?:[0-9a-fA-F]{3}){1,2}$/, { message: t("form.validation.invalid_color_format") }),
-  }), [t]);
+  const schema = useMemo(() => getCategoryFormSchema(t), [t]);
 
-  type CreateCategoryFormInput = z.input<typeof formSchema>;
-
-  const form = useForm<CreateCategoryFormInput>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<CategoryFormValues>({
+    resolver: zodResolver(schema) as any,
     defaultValues: {
       name: "",
       type: TransactionType.Expense,
@@ -37,11 +26,14 @@ export const useCreateCategoryForm = () => {
     },
   });
 
-  const onSubmit = (values: CreateCategoryFormInput, onSuccess?: () => void) => {
-    const validatedData = formSchema.parse(values);
+  const onSubmit = (values: CategoryFormValues) => {
+    const apiData: CreateTransactionCategoryRequest = {
+      ...values,
+      type: values.type as TransactionType, 
+    };
 
     createCategory(
-      { data: validatedData as CreateTransactionCategoryRequest },
+      { data: apiData },
       {
         onSuccess: () => {
           form.reset(); 
@@ -54,7 +46,7 @@ export const useCreateCategoryForm = () => {
 
   return {
     form,
-    submit: (onSuccess?: () => void) => form.handleSubmit((data) => onSubmit(data, onSuccess)),
+    submit: form.handleSubmit(onSubmit),
     isCreating,
     t
   };

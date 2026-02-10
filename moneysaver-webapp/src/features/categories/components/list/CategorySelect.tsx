@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useCategories } from "../hooks/useCategories"
+import { useCategories } from "../../hooks/api/useCategories"
 import { CategoryDisplay } from "./CategoryDisplay"
 import { TransactionType } from "@/api/generated/models"
 import { cn } from "@/lib/utils"
@@ -55,8 +55,7 @@ export const CategorySelect = ({
         <SelectValue placeholder={placeholder || "Wybierz kategorię"} />
       </SelectTrigger>
       
-      {/* KLUCZ: max-h zapobiega uciekaniu listy poza ekran */}
-      <SelectContent className="max-h-[350px] overflow-y-auto bg-popover/95 backdrop-blur-sm">
+      <SelectContent className="max-h-87.5 overflow-y-auto bg-popover/95 backdrop-blur-sm">
         {categories.map((category) => (
           <SelectItem 
             key={category.categoryId} 

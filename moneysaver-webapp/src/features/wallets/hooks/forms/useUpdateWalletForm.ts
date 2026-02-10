@@ -26,8 +26,8 @@ export const useUpdateWalletForm = (walletId: string, onSuccess?: () => void) =>
       description: "",
       currencyCode: "PLN",
       initialBalance: 0,
-      iconKey: "", // Start empty
-      colorHex: "", // Start empty
+      iconKey: "",
+      colorHex: "",
     }
   });
 
@@ -43,7 +43,6 @@ export const useUpdateWalletForm = (walletId: string, onSuccess?: () => void) =>
         colorHex: wallet.colorHex || "#3b82f6",
       };
 
-      // Fix: Use setTimeout to ensure UI components (Selects) are ready
       const timer = setTimeout(() => {
         form.reset(newValues);
 
@@ -62,7 +61,6 @@ export const useUpdateWalletForm = (walletId: string, onSuccess?: () => void) =>
       description: values.description || null,
       iconKey: values.iconKey,
       colorHex: values.colorHex,
-      // Note: currencyCode and initialBalance are usually not updatable via this endpoint
     };
 
     updateWallet(
