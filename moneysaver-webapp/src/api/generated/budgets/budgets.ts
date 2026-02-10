@@ -354,9 +354,9 @@ export const useUpdateBudget = <TError = ErrorType<ErrorResponse | ProblemDetail
       return useMutation(getUpdateBudgetMutationOptions(options), queryClient);
     }
     /**
- * @summary Permanently removes a budget.
+ * @summary Permanently deletes a budget.
  */
-export const removeBudget = (
+export const deleteBudget = (
     id: string,
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
@@ -370,11 +370,11 @@ export const removeBudget = (
   
 
 
-export const getRemoveBudgetMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBudget>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof removeBudget>>, TError,{id: string}, TContext> => {
+export const getDeleteBudgetMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteBudget>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteBudget>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['removeBudget'];
+const mutationKey = ['deleteBudget'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -384,10 +384,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeBudget>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteBudget>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  removeBudget(id,requestOptions)
+          return  deleteBudget(id,requestOptions)
         }
 
 
@@ -397,22 +397,22 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type RemoveBudgetMutationResult = NonNullable<Awaited<ReturnType<typeof removeBudget>>>
+    export type DeleteBudgetMutationResult = NonNullable<Awaited<ReturnType<typeof deleteBudget>>>
     
-    export type RemoveBudgetMutationError = ErrorType<ErrorResponse | ProblemDetails>
+    export type DeleteBudgetMutationError = ErrorType<ErrorResponse | ProblemDetails>
 
     /**
- * @summary Permanently removes a budget.
+ * @summary Permanently deletes a budget.
  */
-export const useRemoveBudget = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBudget>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+export const useDeleteBudget = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteBudget>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof removeBudget>>,
+        Awaited<ReturnType<typeof deleteBudget>>,
         TError,
         {id: string},
         TContext
       > => {
-      return useMutation(getRemoveBudgetMutationOptions(options), queryClient);
+      return useMutation(getDeleteBudgetMutationOptions(options), queryClient);
     }
     /**
  * Provides aggregated totals including limits and spent amounts converted to the user's common currency. 

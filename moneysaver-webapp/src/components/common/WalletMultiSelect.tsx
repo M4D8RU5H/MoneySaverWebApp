@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useWallets } from "@/features/wallets/hooks/useWallets";
+import { useWallets } from "@/features/wallets/hooks/api/useWallets";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";

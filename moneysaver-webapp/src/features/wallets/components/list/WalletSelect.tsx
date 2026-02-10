@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react";
-import { useWallets } from "../hooks/useWallets";
+import { useWallets } from "../../hooks/api/useWallets";
 import { WalletDisplay } from "./WalletDisplay";
 import {
   Select,

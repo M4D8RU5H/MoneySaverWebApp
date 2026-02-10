@@ -2,11 +2,11 @@
 
 import { Plus, Wallet, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
 
-import { useWallets } from "../hooks/useWallets";
-import { WalletList } from "../components/WalletList";
-import { CreateWalletForm } from "../components/CreateWalletForm";
+import { useWalletsOverview } from "../hooks/useWalletsOverview";
+import { WalletList } from "../components/list/WalletList";
+import { CreateWalletForm } from "../components/forms/CreateWalletForm";
+import { UpdateWalletForm } from "../components/forms/UpdateWalletForm";
 import { StatsCard } from "@/components/ui/statscard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -14,12 +14,20 @@ import { formatCurrency } from "@/utils";
 
 export const WalletsOverview = () => {
   const { t } = useTranslation("wallets");
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const { data, isLoading } = useWallets();
-
-  const totalBalance = data?.totalBalanceInCommonCurrency ?? 0;
-  const commonCurrency = data?.commonCurrency;
-  const walletsCount = data?.wallets?.length ?? 0;
+  
+  const {
+    // Data
+    wallets, totalBalance, commonCurrency, isLoading,
+    
+    // Create
+    isCreateOpen, setIsCreateOpen, handleCreateSuccess,
+    
+    // Edit
+    editingWalletId, setEditingWalletId, handleEditSuccess,
+    
+    // Actions
+    handleDelete
+  } = useWalletsOverview();
 
   return (
     <div className="space-y-6 lg:space-y-8">
@@ -34,7 +42,8 @@ export const WalletsOverview = () => {
           </p>
         </div>
 
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        {/* Create Wallet Dialog */}
+        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
             <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
               <Plus className="size-5 stroke-3" />
@@ -47,7 +56,7 @@ export const WalletsOverview = () => {
                 {t("form.title.add")}
               </DialogTitle>
             </DialogHeader>
-            <CreateWalletForm onSuccess={() => setIsDialogOpen(false)} />
+            <CreateWalletForm onSuccess={handleCreateSuccess} />
           </DialogContent>
         </Dialog>
       </div>
@@ -74,13 +83,39 @@ export const WalletsOverview = () => {
       {/* Main Content: Wallets List */}
       <div className="flex items-center">
         <h2 className="text-xl font-semibold tracking-tight">
-          {t("list.title")} ({walletsCount})
+          {t("list.title")} ({wallets.length})
         </h2>
       </div>
       
       <div className="pt-2">
-        <WalletList />
+        <WalletList 
+          wallets={wallets}
+          isLoading={isLoading}
+          onEdit={(id) => setEditingWalletId(id)}
+          onDelete={(id) => handleDelete(id)}
+        />
       </div>
+
+      {/* Edit Wallet Dialog */}
+      <Dialog 
+        open={!!editingWalletId} 
+        onOpenChange={(open) => !open && setEditingWalletId(null)}
+      >
+        <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">
+              {t("form.title.edit")}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {editingWalletId && (
+            <UpdateWalletForm 
+              walletId={editingWalletId} 
+              onSuccess={handleEditSuccess} 
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

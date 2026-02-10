@@ -2,7 +2,7 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useRemoveTransactions as useOrvalRemoveTransactions } from "@/api/generated/transactions/transactions";
 import type { TransactionReference } from "@/api/generated/models";
-import { useInvalidateFinancialData } from "./useInvalidateFinancialData";
+import { useInvalidateFinancialData } from "../../../common/hooks/useInvalidateFinancialData";
 
 interface UseRemoveTransactionsOptions {
   onSuccess?: () => void;

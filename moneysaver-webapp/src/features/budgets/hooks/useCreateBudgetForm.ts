@@ -7,7 +7,7 @@ import * as z from "zod";
 import { useTranslation } from "react-i18next";
 import { format } from "date-fns"; 
 import { useCreateBudget } from "./useCreateBudget";
-import { useWallets } from "@/features/wallets/hooks/useWallets";
+import { useWallets } from "@/features/wallets/hooks/api/useWallets";
 import { useCategories } from "@/features/categories/hooks/useCategories";
 import { setServerErrors } from "@/utils";
 import type { CreateBudgetRequest } from "@/api/generated/models";
