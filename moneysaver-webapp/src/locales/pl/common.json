@@ -47,5 +47,8 @@
   },
   "labels": {
     "unknown": "Nieznany"
+  },
+  "actions": {
+    "confirm_delete": "Usuń"
   }
 }
