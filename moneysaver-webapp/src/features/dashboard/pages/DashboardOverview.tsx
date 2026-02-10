@@ -27,7 +27,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-import { AddTransactionForm } from "@/features/transactions/components/AddTransactionForm";
+import { AddTransactionForm } from "@/features/transactions/components/forms/AddTransactionForm";
 import { TransactionList } from "@/features/transactions/components/TransactionList";
 import { TransactionFilterBar } from "@/features/transactions/components/TransactionFilterBar";
 import { useDashboardOverview } from "../hooks/useDashboardOverview";

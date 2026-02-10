@@ -11,7 +11,7 @@ import { WalletSelect } from "@/features/wallets/components/WalletSelect";
 import { CategorySelect } from "@/features/categories/components/CategorySelect";
 import { DatePicker } from "@/components/common/DatePicker";
 import type { UseFormReturn } from "react-hook-form";
-import type { TransactionFormValues } from "../hooks/forms/useTransactionFormSchema";
+import type { TransactionFormValues } from "../../hooks/forms/useTransactionFormSchema";
 import type { TFunction } from "i18next";
 
 interface Props {

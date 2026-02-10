@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { TransactionList } from "./TransactionList";
-import { AddTransactionForm } from "./AddTransactionForm";
-import { UpdateTransactionForm } from "./UpdateTransactionForm";
+import { TransactionList } from "./list/TransactionList";
+import { AddTransactionForm } from "./forms/AddTransactionForm";
+import { UpdateTransactionForm } from "./forms/UpdateTransactionForm";
 import { useTranslation } from "react-i18next";
 import type { TransactionListItemResponse } from "@/api/generated/models";
 

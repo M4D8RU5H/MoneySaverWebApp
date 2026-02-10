@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
-import { useUpdateTransactionForm } from "../hooks/forms/useUpdateTransactionForm";
+import { useUpdateTransactionForm } from "../../hooks/forms/useUpdateTransactionForm";
 import { TransactionFormInner } from "./TransactionFormInner";
 
 export const UpdateTransactionForm = ({ walletId, transactionId, onSuccess }: { walletId: string, transactionId: string, onSuccess?: () => void }) => {
