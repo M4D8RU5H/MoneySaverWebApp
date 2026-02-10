@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus, TrendingDown, TrendingUp } from "lucide-react";
 
+import { useCategoriesOverview } from "../hooks/useCategoriesOverview";
+import { CategoryList } from "../components/list/CategoryList";
+import { CreateCategoryForm } from "../components/forms/CreateCategoryForm";
+import { UpdateCategoryForm } from "../components/forms/UpdateCategoryForm"; 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,14 +16,27 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-
 import { TransactionType } from "@/api/generated/models";
-import { CategoryList } from "../components/CategoryList";
-import { CreateCategoryForm } from "../components/forms/CreateCategoryForm";
 
 export const CategoriesOverview = () => {
   const { t } = useTranslation("categories");
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  
+  const {
+    // Data
+    categories, isLoading, isError,
+    
+    // Tabs
+    activeTab, setActiveTab,
+    
+    // Create
+    isCreateOpen, setIsCreateOpen, handleCreateSuccess,
+    
+    // Edit
+    editingCategoryId, setEditingCategoryId, handleEditSuccess,
+    
+    // Actions
+    handleDelete
+  } = useCategoriesOverview();
 
   return (
     <div className="space-y-8">
@@ -36,7 +52,7 @@ export const CategoriesOverview = () => {
         </div>
 
         {/* Add Category Dialog */}
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
             <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
               <Plus className="size-5 stroke-3" />
@@ -49,13 +65,17 @@ export const CategoriesOverview = () => {
                 {t("form.title.add")}
               </DialogTitle>
             </DialogHeader>
-            <CreateCategoryForm onSuccess={() => setIsDialogOpen(false)} />
+            <CreateCategoryForm onSuccess={handleCreateSuccess} />
           </DialogContent>
         </Dialog>
       </div>
 
       {/* Tabs Section */}
-      <Tabs defaultValue={TransactionType.Expense} className="w-full space-y-6">
+      <Tabs 
+        value={activeTab} 
+        onValueChange={(v) => setActiveTab(v as TransactionType)} 
+        className="w-full space-y-6"
+      >
         <div className="flex items-center justify-between border-b border-border pb-1">
           <TabsList className="bg-transparent h-auto p-0 gap-8">
             <TabsTrigger 
@@ -79,14 +99,39 @@ export const CategoriesOverview = () => {
           </TabsList>
         </div>
 
-        <TabsContent value={TransactionType.Expense} className="mt-0 focus-visible:outline-none">
-          <CategoryList type={TransactionType.Expense} />
-        </TabsContent>
-
-        <TabsContent value={TransactionType.Income} className="mt-0 focus-visible:outline-none">
-          <CategoryList type={TransactionType.Income} />
+        {/* Content */}
+        <TabsContent value={activeTab} className="mt-0 focus-visible:outline-none">
+          <CategoryList 
+            categories={categories}
+            type={activeTab}
+            isLoading={isLoading}
+            isError={isError}
+            onEdit={(id) => setEditingCategoryId(id)}
+            onDelete={(id) => handleDelete(id)}
+          />
         </TabsContent>
       </Tabs>
+
+      {/* Edit Category Dialog */}
+      <Dialog 
+        open={!!editingCategoryId} 
+        onOpenChange={(open) => !open && setEditingCategoryId(null)}
+      >
+        <DialogContent className="max-h-[90vh] gap-6 overflow-y-auto sm:max-w-106.25">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold">
+              {t("form.title.edit")}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {editingCategoryId && (
+            <UpdateCategoryForm 
+              categoryId={editingCategoryId} 
+              onSuccess={handleEditSuccess} 
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
