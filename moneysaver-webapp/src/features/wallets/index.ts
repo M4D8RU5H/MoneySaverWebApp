@@ -1,1 +1,1 @@
-export * from "./hooks/useTotalBalance";
+export * from "./hooks/api/useTotalBalance";

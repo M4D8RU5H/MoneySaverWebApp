@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useTotalBalanceStats } from "@/features/wallets/hooks/useTotalBalanceStats";
+import { useTotalBalanceStats } from "@/features/wallets/hooks/api/useTotalBalanceStats";
 import { useCurrentMonthCashFlowStats } from "@/features/reports/hooks/useCurrentMonthCashFlowStats";
 import { useActiveBudgetStats } from "@/features/budgets/hooks/useActiveBudgetStats";
 import { useTransactions } from "@/features/transactions/hooks/api/useTransactions";

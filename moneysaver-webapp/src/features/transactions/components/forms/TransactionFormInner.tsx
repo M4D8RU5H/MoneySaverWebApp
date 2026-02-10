@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TransactionType } from "@/api/generated/models";
-import { WalletSelect } from "@/features/wallets/components/WalletSelect";
+import { WalletSelect } from "@/features/wallets/components/list/WalletSelect";
 import { CategorySelect } from "@/features/categories/components/CategorySelect";
 import { DatePicker } from "@/components/common/DatePicker";
 import type { UseFormReturn } from "react-hook-form";

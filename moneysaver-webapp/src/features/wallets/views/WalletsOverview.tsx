@@ -4,9 +4,9 @@ import { Plus, Wallet, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
-import { useWallets } from "../hooks/useWallets";
+import { useWallets } from "../hooks/api/useWallets";
 import { WalletList } from "../components/WalletList";
-import { CreateWalletForm } from "../components/CreateWalletForm";
+import { CreateWalletForm } from "../components/form/CreateWalletForm";
 import { StatsCard } from "@/components/ui/statscard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";

@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { CurrencySelect } from "@/features/currencies/components/CurrencySelect";
 import { IconSelect } from "@/features/visuals/components/IconSelect";
 import { ColorSelect } from "@/features/visuals/components/ColorSelect";
-import { useCreateWalletForm } from "../hooks/useCreateWalletForm";
+import { useCreateWalletForm } from "../../hooks/form/useCreateWalletForm";
 
 interface Props {
   onSuccess?: () => void;
