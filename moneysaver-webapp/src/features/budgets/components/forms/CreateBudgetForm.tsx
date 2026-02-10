@@ -12,7 +12,7 @@ import { ColorSelect } from "@/features/visuals/components/ColorSelect";
 import { WalletMultiSelect } from "@/components/common/WalletMultiSelect";
 import { CategoryMultiSelect } from "@/components/common/CategoryMultiSelect";
 import { DatePicker } from "@/components/common/DatePicker"; 
-import { useCreateBudgetForm } from "../hooks/useCreateBudgetForm";
+import { useCreateBudgetForm } from "../../hooks/forms/useCreateBudgetForm";
 
 interface Props {
   onSuccess?: () => void;

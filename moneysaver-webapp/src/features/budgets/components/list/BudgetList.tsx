@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
-import { useBudgets } from "../hooks/useBudgets";
+import { useBudgets } from "../../hooks/api/useBudgets";
 import { BudgetItem } from "./BudgetItem";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
