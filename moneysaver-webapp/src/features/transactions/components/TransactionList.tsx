@@ -1,22 +1,34 @@
-// src/features/transactions/components/TransactionList.tsx
 import { format, isToday, isYesterday, parseISO } from "date-fns";
 import { pl } from "date-fns/locale";
 import type { TransactionListItemResponse } from "@/api/generated/models";
 import { TransactionItem } from "./TransactionItem";
-import { Plus, SearchX } from "lucide-react";
+import { SearchX, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useRemoveTransaction } from "../hooks/useRemoveTransaction"; 
 
 interface TransactionListProps {
   transactions: TransactionListItemResponse[];
   isLoading: boolean;
   onEdit?: (params: { transactionId: string; walletId: string }) => void;
+  onAddClick?: () => void;
+  selectedIds?: string[];
+  onToggleSelection?: (id: string) => void;
 }
 
-export const TransactionList = ({ transactions, isLoading, onEdit }: TransactionListProps) => {
-  if (isLoading) return <TransactionListSkeleton />;
-  if (!transactions || transactions.length === 0) return <EmptyState />;
+export const TransactionList = ({ 
+  transactions, 
+  isLoading, 
+  onEdit, 
+  onAddClick,
+  selectedIds = [],
+  onToggleSelection
+}: TransactionListProps) => {
+  const { mutate: removeTransaction } = useRemoveTransaction();
 
-  // Grouping logic
+  if (isLoading) return <TransactionListSkeleton />;
+  if (!transactions || transactions.length === 0) return <EmptyState onAddClick={onAddClick} />;
+
   const groupedTransactions = transactions.reduce((groups, transaction) => {
     const date = transaction.date ? transaction.date.split('T')[0] : 'unknown';
     if (!groups[date]) groups[date] = [];
@@ -33,31 +45,47 @@ export const TransactionList = ({ transactions, isLoading, onEdit }: Transaction
     const date = parseISO(dateStr);
     if (isToday(date)) return "Dzisiaj";
     if (isYesterday(date)) return "Wczoraj";
-    return format(date, "d MMMM yyyy", { locale: pl });
+    return format(date, "d MMMM yyyy, EEEE", { locale: pl });
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {sortedDates.map((date) => (
-        <div key={date} className="space-y-2">
-          <div className="flex items-center gap-4 px-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/60 whitespace-nowrap">
+        <div key={date} className="space-y-3">
+          <div className="flex items-center gap-4 px-1">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/70 whitespace-nowrap bg-background pr-2 z-10">
               {formatDateLabel(date)}
             </span>
-            <div className="h-px w-full bg-muted/40" />
+            <div className="h-px w-full bg-border/60 -ml-2" />
           </div>
 
-          <div className="space-y-2">
+          <div className="grid gap-2">
             {groupedTransactions[date].map((transaction) => {
               const { transactionId, walletId } = transaction;
+
+              if (!transactionId) return null;
+
               return (
                 <TransactionItem 
                   key={transactionId}
                   data={transaction} 
-                  onClick={() => {
-                    if (transactionId && walletId) {
+                  isSelected={selectedIds.includes(transactionId)}
+
+                  onToggleSelection={
+                    onToggleSelection 
+                      ? () => onToggleSelection(transactionId) 
+                      : undefined
+                  }
+                  
+                  onEdit={() => {
+                    if (walletId) {
                       onEdit?.({ transactionId, walletId });
                     }
+                  }}
+                  onDelete={() => {
+                     if (walletId) {
+                        removeTransaction({ transactionId, walletId });
+                     }
                   }}
                 />
               );
@@ -69,23 +97,23 @@ export const TransactionList = ({ transactions, isLoading, onEdit }: Transaction
   );
 };
 
-
+// ... Skeleton and EmptyState ...
 const TransactionListSkeleton = () => (
-  <div className="space-y-6">
+  <div className="space-y-8">
     {Array.from({ length: 3 }).map((_, groupIndex) => (
       <div key={groupIndex} className="space-y-3">
-        <div className="h-3 w-24 bg-muted/40 rounded ml-2 animate-pulse" />
+        <div className="h-3 w-32 bg-muted/50 rounded ml-1 animate-pulse" />
         <div className="space-y-2">
           {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i} className="flex items-center justify-between p-3 border rounded-xl animate-pulse">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-muted" />
-                <div className="space-y-2">
-                  <div className="h-4 w-24 bg-muted rounded" />
-                  <div className="h-3 w-32 bg-muted/60 rounded" />
+            <div key={i} className="flex items-center justify-between p-3 border rounded-xl bg-card">
+              <div className="flex items-center gap-3 w-full">
+                <Skeleton className="size-10 rounded-full shrink-0" />
+                <div className="space-y-2 flex-1">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-3 w-32 opacity-60" />
                 </div>
+                <Skeleton className="h-5 w-16" />
               </div>
-              <div className="h-5 w-16 bg-muted rounded" />
             </div>
           ))}
         </div>
@@ -94,31 +122,30 @@ const TransactionListSkeleton = () => (
   </div>
 );
 
+interface EmptyStateProps {
+  onAddClick?: () => void;
+  title?: string;
+  description?: string;
+}
 
 const EmptyState = ({ 
   onAddClick, 
   title = "Brak transakcji", 
   description = "Nie znaleźliśmy żadnych operacji w wybranym okresie." 
 }: EmptyStateProps) => (
-  <div className="flex flex-col items-center justify-center p-8 text-center border-2 border-dashed rounded-xl bg-muted/10">
-    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-muted">
-      <SearchX className="w-6 h-6 text-muted-foreground" />
+  <div className="flex flex-col items-center justify-center py-16 px-4 text-center border border-dashed rounded-xl bg-muted/5">
+    <div className="flex items-center justify-center w-16 h-16 rounded-full bg-muted/30 mb-4">
+      <SearchX className="w-8 h-8 text-muted-foreground/60" />
     </div>
-    <h3 className="mt-4 text-base font-semibold">{title}</h3>
-    <p className="mt-2 text-xs text-muted-foreground max-w-62.5 leading-relaxed">
+    <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+    <p className="mt-2 text-sm text-muted-foreground max-w-sm leading-relaxed mb-6">
       {description}
     </p>
     {onAddClick && (
-      <Button onClick={onAddClick} variant="outline" className="mt-6 gap-2 h-9 text-xs font-bold">
-        <Plus className="w-3.5 h-3.5" />
+      <Button onClick={onAddClick} className="gap-2 font-semibold">
+        <Plus className="w-4 h-4" />
         Dodaj transakcję
       </Button>
     )}
   </div>
 );
-
-interface EmptyStateProps {
-  onAddClick?: () => void;
-  title?: string;
-  description?: string;
-}
