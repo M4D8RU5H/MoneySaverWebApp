@@ -10,6 +10,12 @@
  */
 export interface UpdateTransactionRequest {
   /**
+   * The unique identifier of the wallet where the transaction should be assigned.
+If different from the current wallet, the transaction will be moved.
+   * @minLength 1
+   */
+  destinationWalletId: string;
+  /**
    * The monetary value of the transaction.
 Must be greater than 0.
    * @minimum 0.01
