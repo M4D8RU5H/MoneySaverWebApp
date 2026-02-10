@@ -121,12 +121,12 @@
       },
       "assigned_wallets": {
         "empty": "Do budżetu musi być przypisany co najmniej jeden portfel.",
-        "last_wallet_required": "Nie można usunąć portfela, ponieważ jest on jedynym przypisanym do budżetu."
+        "last_wallet_required": "Nie można usunąć portfela. Jest on jedynym portfelem przypisanym do budżetów: {{details}}"
       },
       "assigned_categories": {
         "empty": "Do budżetu musi być przypisana co najmniej jedna kategoria transakcji.",
         "only_expenses_allowed": "Do budżetu można przypisać tylko kategorie wydatków.",
-        "last_category_required": "Nie można usunąć kategorii, ponieważ jest ona jedyną przypisaną do budżetu."
+        "last_category_required": "Nie można usunąć kategorii. Jest ona jedyną kategorią przypisaną do budżetów: {{details}}"
       },
       "access": {
         "denied": "Nie masz uprawnień do dostępu do tego budżetu."

@@ -1,5 +1,6 @@
 import { type TFunction, type i18n } from 'i18next';
-import type { ErrorResponse, ProblemDetails, ErrorItem } from '@/api/generated/models';
+// DODANO: ErrorResponse do importów
+import type { ProblemDetails, ErrorItem, ErrorResponse } from '@/api/generated/models';
 import { resolveErrorNamespace } from './errorMapping';
 
 export const resolveApiErrorDescription = (
@@ -9,6 +10,7 @@ export const resolveApiErrorDescription = (
   fallbackDetail?: string
 ): string => {
   const rawCode = errorItem?.code as string | undefined;
+  const description = (errorItem?.description as string) || fallbackDetail;
 
   if (rawCode) {
     const errorCode = rawCode.toLowerCase();
@@ -16,11 +18,17 @@ export const resolveApiErrorDescription = (
     const translationKey = `${ns}:errors.${errorCode}`;
 
     if (i18nInstance.exists(translationKey)) {
-      return t(translationKey as any);
+      const match = description?.match(/'([^']+)'/);
+      const details = match ? match[1] : description;
+
+      return t(translationKey, { 
+        details: details, 
+        defaultValue: description 
+      });
     }
   }
 
-  return (errorItem?.description as string) || fallbackDetail || t('common:errors.unknown');
+  return description || t('common:errors.unknown');
 };
 
 export const getErrorMessage = (
