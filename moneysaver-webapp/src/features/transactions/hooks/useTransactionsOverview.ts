@@ -1,15 +1,20 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { useTransactions } from "./useTransactions"; 
+import { useTransactions } from "./api/useTransactions"; 
 import { useTransactionFilters } from "./useTransactionFilters";
 import { resolveDateRange, DateRangePreset } from "@/utils";
-import { useRemoveTransactions } from "./useRemoveTransactions"; 
+import { useRemoveTransactions } from "./api/useRemoveTransactions"; 
 
 export const useTransactionsOverview = () => {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  // --- STAN OKIEN (MODALI) ---
+  const [isAddOpen, setIsAddOpen] = useState(false); // Zmienione z isDialogOpen dla spójności z widokiem
+  const [editingParams, setEditingParams] = useState<{ 
+    transactionId: string; 
+    walletId: string 
+  } | null>(null);
+
   const { filters, setFilters } = useTransactionFilters("overview");
-  
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   
   const handleClearSelection = () => {
@@ -22,7 +27,7 @@ export const useTransactionsOverview = () => {
 
   const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
 
-  // 1. Filters default settings
+  // 1. Domyślne filtry
   useEffect(() => {
     if (!filters.fromDate && !filters.toDate && !filters.range) {
         setFilters({
@@ -36,7 +41,7 @@ export const useTransactionsOverview = () => {
     }
   }, [filters, defaultDates, setFilters]);
 
-  // 2. Fetch transactions
+  // 2. Pobieranie danych
   const { data, isLoading, isPlaceholderData, refetch } = useTransactions({
     pageNumber: filters.pageNumber || 1,
     pageSize: filters.pageSize || 10,
@@ -52,6 +57,8 @@ export const useTransactionsOverview = () => {
 
   const transactions = data?.transactions ?? [];
 
+  // --- HANDLERY AKCJI ---
+
   const handleToggleSelection = (transactionId: string) => {
     setSelectedIds((prev) => 
       prev.includes(transactionId) 
@@ -66,12 +73,11 @@ export const useTransactionsOverview = () => {
     const transactionsToDelete = transactions
       .filter((t) => t.transactionId && t.walletId && selectedIds.includes(t.transactionId))
       .map((t) => ({
-        transactionId: t.transactionId as string, // Rzutowanie bezpieczne dzięki filtrowi wyżej
+        transactionId: t.transactionId as string,
         walletId: t.walletId as string
       }));
 
     if (transactionsToDelete.length === 0) return;
-
     removeTransactions(transactionsToDelete);
   };
 
@@ -80,13 +86,19 @@ export const useTransactionsOverview = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleEdit = ({ transactionId }: { transactionId: string }) => {
-    console.log("Edit transaction:", transactionId);
+  // Ustawienie parametrów otwiera okno edycji w widoku
+  const handleEdit = (params: { transactionId: string; walletId: string }) => {
+    setEditingParams(params);
   };
 
   const handleAddSuccess = () => {
-    setIsDialogOpen(false);
+    setIsAddOpen(false);
     refetch(); 
+  };
+
+  const handleEditSuccess = () => {
+    setEditingParams(null);
+    refetch();
   };
 
   return {
@@ -104,11 +116,14 @@ export const useTransactionsOverview = () => {
     hasNextPage: data?.hasNextPage ?? false,
     hasPreviousPage: data?.hasPreviousPage ?? false,
 
-    // UI actions
-    isDialogOpen,
-    setIsDialogOpen,
+    // UI actions (Modale)
+    isAddOpen,
+    setIsAddOpen,
+    editingParams,
+    setEditingParams,
     handleEdit,
     handleAddSuccess,
+    handleEditSuccess,
     onPageChange: handlePageChange,
 
     // Selection actions

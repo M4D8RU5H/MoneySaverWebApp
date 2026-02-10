@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useTotalBalanceStats } from "@/features/wallets/hooks/useTotalBalanceStats";
 import { useCurrentMonthCashFlowStats } from "@/features/reports/hooks/useCurrentMonthCashFlowStats";
 import { useActiveBudgetStats } from "@/features/budgets/hooks/useActiveBudgetStats";
-import { useTransactions } from "@/features/transactions/hooks/useTransactions";
+import { useTransactions } from "@/features/transactions/hooks/api/useTransactions";
 import { useTransactionFilters } from "@/features/transactions/hooks/useTransactionFilters";
 import { resolveDateRange, DateRangePreset } from "@/utils";
 import { TransactionType } from "@/api/generated/models";

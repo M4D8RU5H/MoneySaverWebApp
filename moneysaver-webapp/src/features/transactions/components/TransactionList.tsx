@@ -5,7 +5,7 @@ import { TransactionItem } from "./TransactionItem";
 import { SearchX, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useRemoveTransaction } from "../hooks/useRemoveTransaction"; 
+import { useRemoveTransaction } from "../hooks/api/useRemoveTransaction"; 
 
 interface TransactionListProps {
   transactions: TransactionListItemResponse[];
@@ -149,3 +149,4 @@ const EmptyState = ({
     )}
   </div>
 );
+
