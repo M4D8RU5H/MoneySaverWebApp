@@ -15,12 +15,22 @@
     "title": "Lista budżetów",
     "actions": {
       "edit": "Edytuj",
-      "delete": "Usuń"
+      "delete": "Usuń",
+      "delete_confirm": {
+        "title": "Czy na pewno chcesz usunąć ten budżet?",
+        "description": "Tej operacji nie możesz cofnąć. Budżet zostanie trwale usunięty.",
+        "confirm": "Usuń",
+        "cancel": "Anuluj"
+      }
     },
     "status": {
       "over_budget": "Przekroczono",
       "remaining": "Pozostało"
     }
+  },
+  "messages": {
+    "delete_success": "Budżet został usunięty.",
+    "update_success": "Budżet został zaktualizowany."
   },
   "form": {
     "title": {

@@ -7,9 +7,11 @@ import { BudgetActions } from "./BudgetActions";
 
 interface BudgetItemProps {
   budget: BudgetListItemResponse;
+  onEdit: () => void;
+  onDelete: () => void;
 }
 
-export const BudgetItem = ({ budget }: BudgetItemProps) => {
+export const BudgetItem = ({ budget, onEdit, onDelete }: BudgetItemProps) => {
   const themeColor = budget.colorHex ?? "var(--primary)";
 
   return (
@@ -21,8 +23,8 @@ export const BudgetItem = ({ budget }: BudgetItemProps) => {
 
       <div className="absolute top-2 right-2 z-30 transition-opacity duration-200 opacity-100 lg:opacity-0 lg:group-hover:opacity-100">
          <BudgetActions 
-            onEdit={() => console.log("edit")} 
-            onDelete={() => console.log("delete")} 
+            onEdit={onEdit} 
+            onDelete={onDelete} 
          />
       </div>
 

@@ -2,11 +2,11 @@
 
 import { Plus, TrendingUp, Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
 
-import { useBudgets } from "../hooks/api/useBudgets";
+import { useBudgetsOverview } from "../hooks/useBudgetsOverview";
 import { BudgetList } from "../components/list/BudgetList";
-import { CreateBudgetForm } from "../components/forms/CreateBudgetForm"; 
+import { CreateBudgetForm } from "../components/forms/CreateBudgetForm";
+import { UpdateBudgetForm } from "../components/forms/UpdateBudgetForm"; 
 import { StatsCard } from "@/components/ui/statscard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -14,13 +14,20 @@ import { formatCurrency } from "@/utils";
 
 export const BudgetsOverview = () => {
   const { t } = useTranslation("budgets");
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const { data, isLoading } = useBudgets();
-
-  const totalLimit = data?.totalLimitInCommonCurrency ?? 0;
-  const totalSpent = data?.totalSpentAmountInCommonCurrency ?? 0;
-  const commonCurrency = data?.commonCurrency;
-  const budgetsCount = data?.budgets?.length ?? 0;
+  
+  const {
+    // Data
+    budgets, totalLimit, totalSpent, commonCurrency, isLoading,
+    
+    // Create
+    isCreateOpen, setIsCreateOpen, handleCreateSuccess,
+    
+    // Edit
+    editingBudgetId, setEditingBudgetId, handleEditSuccess,
+    
+    // Actions
+    handleDelete
+  } = useBudgetsOverview();
 
   return (
     <div className="space-y-6 lg:space-y-8">
@@ -35,7 +42,8 @@ export const BudgetsOverview = () => {
           </p>
         </div>
 
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        {/* Create Budget Dialog */}
+        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
             <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
               <Plus className="size-5 stroke-3" />
@@ -48,7 +56,7 @@ export const BudgetsOverview = () => {
                 {t("form.title.add")}
               </DialogTitle>
             </DialogHeader>
-            <CreateBudgetForm onSuccess={() => setIsDialogOpen(false)} />
+            <CreateBudgetForm onSuccess={handleCreateSuccess} />
           </DialogContent>
         </Dialog>
       </div>
@@ -75,14 +83,39 @@ export const BudgetsOverview = () => {
       {/* Main Content: Budgets List */}
       <div className="flex items-center">
         <h2 className="text-xl font-semibold tracking-tight">
-          {t("list.title")} ({budgetsCount})
+          {t("list.title")} ({budgets.length})
         </h2>
       </div>
       
       <div className="pt-2">
-        <BudgetList />
+        <BudgetList 
+          budgets={budgets}
+          isLoading={isLoading}
+          onEdit={(id) => setEditingBudgetId(id)}
+          onDelete={(id) => handleDelete(id)}
+        />
       </div>
+
+      {/* Edit Budget Dialog */}
+      <Dialog 
+        open={!!editingBudgetId} 
+        onOpenChange={(open) => !open && setEditingBudgetId(null)}
+      >
+        <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">
+              {t("form.title.edit")}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {editingBudgetId && (
+            <UpdateBudgetForm 
+              budgetId={editingBudgetId} 
+              onSuccess={handleEditSuccess} 
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
-
