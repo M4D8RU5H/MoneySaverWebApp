@@ -743,7 +743,7 @@ export const useUpdateWallet = <TError = ErrorType<ErrorResponse | ProblemDetail
     /**
  * @summary Permanently deletes a wallet and removes its association with future transactions.
  */
-export const removeWallet = (
+export const deleteWallet = (
     id: string,
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
@@ -757,11 +757,11 @@ export const removeWallet = (
   
 
 
-export const getRemoveWalletMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeWallet>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof removeWallet>>, TError,{id: string}, TContext> => {
+export const getDeleteWalletMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteWallet>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteWallet>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['removeWallet'];
+const mutationKey = ['deleteWallet'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -771,10 +771,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeWallet>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteWallet>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  removeWallet(id,requestOptions)
+          return  deleteWallet(id,requestOptions)
         }
 
 
@@ -784,22 +784,22 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type RemoveWalletMutationResult = NonNullable<Awaited<ReturnType<typeof removeWallet>>>
+    export type DeleteWalletMutationResult = NonNullable<Awaited<ReturnType<typeof deleteWallet>>>
     
-    export type RemoveWalletMutationError = ErrorType<ErrorResponse | ProblemDetails>
+    export type DeleteWalletMutationError = ErrorType<ErrorResponse | ProblemDetails>
 
     /**
  * @summary Permanently deletes a wallet and removes its association with future transactions.
  */
-export const useRemoveWallet = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeWallet>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+export const useDeleteWallet = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteWallet>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof removeWallet>>,
+        Awaited<ReturnType<typeof deleteWallet>>,
         TError,
         {id: string},
         TContext
       > => {
-      return useMutation(getRemoveWalletMutationOptions(options), queryClient);
+      return useMutation(getDeleteWalletMutationOptions(options), queryClient);
     }
     /**
  * Balances from multiple wallets are aggregated and converted into the user's primary currency.

@@ -1,30 +1,33 @@
 "use client";
 
-import { Wallet, FileText, Banknote, Plus, Loader2, AlertCircle } from "lucide-react";
+import { Wallet, FileText, Banknote, Plus, Loader2, AlertCircle, Save } from "lucide-react";
 import { cn } from "@/lib/utils";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-
 import { CurrencySelect } from "@/features/currencies/components/CurrencySelect";
 import { IconSelect } from "@/features/visuals/components/IconSelect";
 import { ColorSelect } from "@/features/visuals/components/ColorSelect";
-import { useCreateWalletForm } from "../../hooks/form/useCreateWalletForm";
+import type { UseFormReturn } from "react-hook-form";
+import type { WalletFormValues } from "@/features/wallets/hooks/forms/useWalletFormSchema";
+import type { TFunction } from "i18next";
 
 interface Props {
-  onSuccess?: () => void;
+  form: UseFormReturn<WalletFormValues>;
+  onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
+  isPending: boolean;
+  t: TFunction;
+  submitLabel?: string;
+  isCurrencyDisabled?: boolean;
 }
 
-export const CreateWalletForm = ({ onSuccess }: Props) => {
-  const { form, submit, isCreating, t } = useCreateWalletForm();
-
+export const WalletFormInner = ({ form, onSubmit, isPending, t, submitLabel, isCurrencyDisabled }: Props) => {
   const globalError = form.formState.errors.root?.message;
 
   return (
     <Form {...form}>
-      <form onSubmit={submit(onSuccess)} className="space-y-5 p-1">
+      <form onSubmit={onSubmit} className="space-y-5 p-1">
         
         {/* Global Error Message */}
         {globalError && (
@@ -77,18 +80,22 @@ export const CreateWalletForm = ({ onSuccess }: Props) => {
                       form.formState.errors.initialBalance ? "text-destructive" : "text-muted-foreground"
                     )} />
                     <Input
-                      type="text" // changed to text for regex control
+                      type="text" // regex control
                       inputMode="decimal"
                       placeholder="0.00"
                       className={cn(
                         "pl-10 h-12 text-base",
                         "[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       )}
-                      value={(value as string) ?? ""} 
+                      // Allows showing empty string or the numeric value
+                      value={value ?? ""} 
                       onChange={(e) => {
                         const val = e.target.value;
-                        // allows empty, integers, max 2 decimals
-                        if (val === "" || /^\d*\.?\d{0,2}$/.test(val)) {
+                        // Regex allows: 
+                        // 1. Empty string ""
+                        // 2. Just a minus sign "-" (for typing negatives)
+                        // 3. Optional minus, digits, optional dot, max 2 decimals
+                        if (val === "" || val === "-" || /^-?\d*\.?\d{0,2}$/.test(val)) {
                           onChange(val);
                         }
                       }}
@@ -113,6 +120,7 @@ export const CreateWalletForm = ({ onSuccess }: Props) => {
                     onChange={field.onChange}
                     className="h-12"
                     error={!!form.formState.errors.currencyCode}
+                    disabled={isCurrencyDisabled}
                   />
                 </FormControl>
                 <FormMessage />
@@ -188,12 +196,15 @@ export const CreateWalletForm = ({ onSuccess }: Props) => {
         <Button
           type="submit"
           className="w-full h-12 text-base font-semibold mt-4 shadow-md"
-          disabled={isCreating}
+          disabled={isPending}
         >
-          {isCreating ? (
-            <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t("form.creating")}</>
+          {isPending ? (
+            <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t("form.saving", "Zapisywanie...")}</>
           ) : (
-            <><Plus className="mr-2 h-5 w-5" /> {t("form.submit")}</>
+            <>
+              {submitLabel ? <Save className="mr-2 h-5 w-5" /> : <Plus className="mr-2 h-5 w-5" />} 
+              {submitLabel || t("form.submit")}
+            </>
           )}
         </Button>
       </form>

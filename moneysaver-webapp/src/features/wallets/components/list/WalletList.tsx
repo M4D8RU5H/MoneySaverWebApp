@@ -1,28 +1,45 @@
+"use client";
+
 import { useTranslation } from "react-i18next";
-import { useWallets } from "../../hooks/api/useWallets";
 import { WalletItem } from "./WalletItem";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
+import type { WalletListItemResponse } from "@/api/generated/models";
 
-export const WalletList = () => {
+interface WalletListProps {
+  wallets: WalletListItemResponse[];
+  isLoading: boolean;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
+}
+
+export const WalletList = ({ wallets, isLoading, onEdit, onDelete }: WalletListProps) => {
   const { t } = useTranslation("wallets");
-  const { data, isLoading, isError } = useWallets();
 
   if (isLoading) return <WalletsListSkeleton />;
-  if (isError) return <div className="p-4 text-destructive">{t("list.error_loading")}</div>;
 
-  const wallets = data?.wallets ?? [];
+  if (wallets.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center p-8 text-center border rounded-lg border-dashed text-muted-foreground h-48">
+        <p>{t("list.empty", "Brak portfeli. Dodaj pierwszy portfel!")}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {wallets.map((wallet) => (
-        <WalletItem key={wallet.walletId} wallet={wallet} />
+        <WalletItem 
+          key={wallet.walletId} 
+          wallet={wallet} 
+          onEdit={() => onEdit(wallet.walletId!)}
+          onDelete={() => onDelete(wallet.walletId!)}
+        />
       ))}
     </div>
   );
 };
 
-// Co-located Skeleton component
 const WalletsListSkeleton = () => (
   <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {[1, 2, 3].map((i) => (
