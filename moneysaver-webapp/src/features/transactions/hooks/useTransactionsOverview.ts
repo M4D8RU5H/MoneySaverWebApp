@@ -1,13 +1,25 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { useTransactions } from "./useTransactions"; // Twój hook orval/react-query
-import { useTransactionFilters } from "./useTransactionFilters"; // Twój hook do URL
+import { useTransactions } from "./useTransactions"; 
+import { useTransactionFilters } from "./useTransactionFilters";
 import { resolveDateRange, DateRangePreset } from "@/utils";
+import { useRemoveTransactions } from "./useRemoveTransactions"; 
 
 export const useTransactionsOverview = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { filters, setFilters } = useTransactionFilters("overview");
+  
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  
+  const handleClearSelection = () => {
+    setSelectedIds([]);
+  };
+
+  const { mutate: removeTransactions, isPending: isDeleting } = useRemoveTransactions({
+    onSuccess: handleClearSelection
+  });
+
   const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
 
   // 1. Filters default settings
@@ -24,7 +36,7 @@ export const useTransactionsOverview = () => {
     }
   }, [filters, defaultDates, setFilters]);
 
-  // 2. Fetch transactions with applied filters
+  // 2. Fetch transactions
   const { data, isLoading, isPlaceholderData, refetch } = useTransactions({
     pageNumber: filters.pageNumber || 1,
     pageSize: filters.pageSize || 10,
@@ -38,7 +50,31 @@ export const useTransactionsOverview = () => {
     maxAmount: filters.maxAmount,
   });
 
-  // 3. Pagination handler
+  const transactions = data?.transactions ?? [];
+
+  const handleToggleSelection = (transactionId: string) => {
+    setSelectedIds((prev) => 
+      prev.includes(transactionId) 
+        ? prev.filter(id => id !== transactionId) 
+        : [...prev, transactionId]
+    );
+  };
+
+  const handleBulkDelete = () => {
+    if (selectedIds.length === 0) return;
+
+    const transactionsToDelete = transactions
+      .filter((t) => t.transactionId && t.walletId && selectedIds.includes(t.transactionId))
+      .map((t) => ({
+        transactionId: t.transactionId as string, // Rzutowanie bezpieczne dzięki filtrowi wyżej
+        walletId: t.walletId as string
+      }));
+
+    if (transactionsToDelete.length === 0) return;
+
+    removeTransactions(transactionsToDelete);
+  };
+
   const handlePageChange = (newPage: number) => {
     setFilters({ pageNumber: newPage });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -46,7 +82,6 @@ export const useTransactionsOverview = () => {
 
   const handleEdit = ({ transactionId }: { transactionId: string }) => {
     console.log("Edit transaction:", transactionId);
-    // Tutaj logika otwierania modala edycji
   };
 
   const handleAddSuccess = () => {
@@ -55,10 +90,8 @@ export const useTransactionsOverview = () => {
   };
 
   return {
-    // List of transactions
-    transactions: data?.transactions ?? [],
-    
-    // Stats
+    // List & Data
+    transactions,
     totalAmount: data?.totalAmountInCommonCurrency ?? 0,
     commonCurrency: data?.commonCurrency,
     
@@ -77,5 +110,13 @@ export const useTransactionsOverview = () => {
     handleEdit,
     handleAddSuccess,
     onPageChange: handlePageChange,
+
+    // Selection actions
+    selectedIds,
+    isSelectionMode: selectedIds.length > 0,
+    handleToggleSelection,
+    handleClearSelection,
+    handleBulkDelete,
+    isDeleting, 
   };
 };
