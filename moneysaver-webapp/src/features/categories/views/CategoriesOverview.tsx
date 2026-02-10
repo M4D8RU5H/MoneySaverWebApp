@@ -16,7 +16,7 @@ import {
 
 import { TransactionType } from "@/api/generated/models";
 import { CategoryList } from "../components/CategoryList";
-import { CreateCategoryForm } from "../components/CreateCategoryForm";
+import { CreateCategoryForm } from "../components/forms/CreateCategoryForm";
 
 export const CategoriesOverview = () => {
   const { t } = useTranslation("categories");

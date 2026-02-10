@@ -4,7 +4,7 @@ import { useMemo, useEffect, useRef } from "react";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
-import { useCategories } from "@/features/categories/hooks/useCategories";
+import { useCategories } from "@/features/categories/hooks/api/useCategories";
 import { TransactionType } from "@/api/generated/models";
 import { cn } from "@/lib/utils";
 

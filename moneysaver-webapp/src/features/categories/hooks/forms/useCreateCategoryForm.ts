@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useTranslation } from "react-i18next";
-import { useCreateCategory } from "./useCreateCategory"; 
+import { useCreateCategory } from "../api/useCreateCategory"; 
 import { setServerErrors } from "@/utils";
 import { TransactionType } from "@/api/generated/models";
 import type { CreateTransactionCategoryRequest } from "@/api/generated/models";

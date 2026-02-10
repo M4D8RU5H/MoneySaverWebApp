@@ -11,7 +11,7 @@ import { TransactionType } from "@/api/generated/models";
 
 import { IconSelect } from "@/features/visuals/components/IconSelect";
 import { ColorSelect } from "@/features/visuals/components/ColorSelect";
-import { useCreateCategoryForm } from "../hooks/useCreateCategoryForm";
+import { useCreateCategoryForm } from "../../hooks/forms/useCreateCategoryForm";
 
 interface Props {
   onSuccess?: () => void;
