@@ -7,7 +7,7 @@ import {
   useCreateCategory as useCreateCategoryOrval, 
   getGetCategoriesQueryKey 
 } from "@/api/generated/categories/categories"; 
-import { useInvalidateFinancialData } from "@/features/transactions/hooks/useInvalidateFinancialData";
+import { useInvalidateFinancialData } from "@/features/transactions/hooks/api/useInvalidateFinancialData";
 
 export const useCreateCategory = () => {
   const { t } = useTranslation("categories"); 

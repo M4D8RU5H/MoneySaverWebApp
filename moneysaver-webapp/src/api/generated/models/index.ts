@@ -44,6 +44,7 @@ export * from './transactionCategoryReportResponse';
 export * from './transactionCategoryResponse';
 export * from './transactionListItemResponse';
 export * from './transactionReference';
+export * from './transactionResponse';
 export * from './transactionType';
 export * from './trendGranularity';
 export * from './trendPointResponse';

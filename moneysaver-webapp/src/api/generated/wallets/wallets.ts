@@ -31,6 +31,7 @@ import type {
   PagedTransactionsResponse,
   ProblemDetails,
   TransactionListItemResponse,
+  TransactionResponse,
   UpdateTransactionRequest,
   UpdateWalletRequest,
   WalletListResponse,
@@ -56,7 +57,7 @@ export const getTransaction = (
 ) => {
       
       
-      return axiosInstance<TransactionListItemResponse>(
+      return axiosInstance<TransactionResponse>(
       {url: `/api/users/me/wallets/${walletId}/transactions/${transactionId}`, method: 'GET', signal
     },
       options);
