@@ -1,6 +1,7 @@
 import type { UseFormSetError, FieldValues, Path } from "react-hook-form";
 import { type TFunction, type i18n } from 'i18next';
 import type { ErrorResponse } from '@/api/generated/models';
+// Upewnij się, że importujesz zaktualizowaną funkcję powyżej
 import { resolveApiErrorDescription, getErrorMessage } from '@/lib/i18n/getErrorMessage';
 
 export const setServerErrors = <T extends FieldValues>(
@@ -34,7 +35,6 @@ export const setServerErrors = <T extends FieldValues>(
       }
     });
   }
-
 
   if (!hasFieldErrors) {
     setError("root" as Path<T>, { 

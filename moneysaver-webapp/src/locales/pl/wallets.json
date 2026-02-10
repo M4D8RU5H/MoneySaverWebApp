@@ -22,8 +22,18 @@
     "error_loading": "Wystąpił błąd podczas ładowania listy portfeli.",
     "actions": {
       "edit": "Edytuj portfel",
-      "delete": "Usuń portfel"
+      "delete": "Usuń",
+      "delete_confirm": {
+        "title": "Czy na pewno chcesz usunąć ten portfel?",
+        "description": "Tej operacji nie możesz cofniąć. Portfel zostanie trwale usunięty wraz z całą historią transakcji.",
+        "confirm": "Usuń",
+        "cancel": "Anuluj"
+      }
     }
+  },
+  "messages": {
+    "delete_success": "Portfel został usunięty.",
+    "update_success": "Portfel został zaktualizowany."
   },
   "form": {
     "title": {
