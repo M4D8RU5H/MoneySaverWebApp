@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
 import { useWallets } from "../hooks/api/useWallets";
-import { WalletList } from "../components/WalletList";
+import { WalletList } from "../components/list/WalletList";
 import { CreateWalletForm } from "../components/form/CreateWalletForm";
 import { StatsCard } from "@/components/ui/statscard";
 import { Button } from "@/components/ui/button";

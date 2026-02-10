@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useWallets } from "../hooks/useWallets";
+import { useWallets } from "../../hooks/api/useWallets";
 import { WalletItem } from "./WalletItem";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
