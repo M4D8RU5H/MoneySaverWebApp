@@ -8,7 +8,6 @@ import { useCreateBudget } from "../api/useCreateBudget";
 import { setServerErrors } from "@/utils";
 import { getBudgetFormSchema, type BudgetFormValues } from "./useBudgetFormSchema";
 import type { CreateBudgetRequest } from "@/api/generated/models";
-
 import { useWallets } from "@/features/wallets/hooks/api/useWallets"; 
 import { useCategories } from "@/features/categories/hooks/useCategories"; 
 
@@ -23,8 +22,10 @@ export const useCreateBudgetForm = (onSuccess?: () => void) => {
   const { t, i18n } = useTranslation("budgets");
   const { mutate: createBudget, isPending: isCreating } = useCreateBudget();
   
+  // State to prevent overwriting user selection multiple times
   const [hasInitialized, setHasInitialized] = useState(false);
 
+  // Fetch data
   const { data: walletsData, isSuccess: walletsSuccess } = useWallets();
   const { data: categoriesData, isSuccess: categoriesSuccess } = useCategories(); 
 
@@ -53,6 +54,7 @@ export const useCreateBudgetForm = (onSuccess?: () => void) => {
     },
   });
 
+  // Effect: Select All Wallets & Expense Categories by default
   useEffect(() => {
     if (hasInitialized) return;
 
@@ -61,21 +63,24 @@ export const useCreateBudgetForm = (onSuccess?: () => void) => {
       const allWallets = walletsData.wallets || [];
       const allCategories = categoriesData.categories || [];
       
+      // Extract Wallet IDs
       const allWalletIds = allWallets
         .map(w => w.walletId)
         .filter((id): id is string => !!id);
 
-      const allCategoryIds = allCategories
+      // Extract Category IDs (Filter only 'Expense' to avoid server error 400)
+      const expenseCategoryIds = allCategories
+        .filter(c => String(c.type).toLowerCase() === 'expense')
         .map(c => c.categoryId)
         .filter((id): id is string => !!id);
 
-      if (allWalletIds.length > 0 || allCategoryIds.length > 0) {
+      if (allWalletIds.length > 0 || expenseCategoryIds.length > 0) {
         const currentValues = form.getValues();
         
         form.reset({
           ...currentValues,
           walletIdsToAssign: allWalletIds,
-          transactionCategoryIdsToAssign: allCategoryIds,
+          transactionCategoryIdsToAssign: expenseCategoryIds,
         });
         
         setHasInitialized(true);
