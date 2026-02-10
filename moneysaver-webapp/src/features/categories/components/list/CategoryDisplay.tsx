@@ -1,3 +1,5 @@
+"use client";
+
 import { type TransactionCategoryResponse } from "@/api/generated/models";
 import { getIconByKey } from "@/features/visuals/utils/icon-mapper";
 import { cn } from "@/lib/utils";
@@ -6,7 +8,7 @@ interface CategoryDisplayProps {
   category: TransactionCategoryResponse;
   variant?: "default" | "compact";
   className?: string;
-  typeLabel?: string; // Przekazujemy sformatowany label z i18n
+  typeLabel?: string; 
 }
 
 export const CategoryDisplay = ({ category, variant = "default", className, typeLabel }: CategoryDisplayProps) => {

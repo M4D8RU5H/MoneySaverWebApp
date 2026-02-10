@@ -7,12 +7,11 @@ import {
   useCreateCategory as useCreateCategoryOrval, 
   getGetCategoriesQueryKey 
 } from "@/api/generated/categories/categories"; 
-import { useInvalidateFinancialData } from "@/features/common/hooks/useInvalidateFinancialData";
+import { getErrorMessage } from "@/lib/i18n/getErrorMessage";
 
 export const useCreateCategory = () => {
-  const { t } = useTranslation("categories"); 
+  const { t, i18n } = useTranslation("categories"); 
   const queryClient = useQueryClient();
-  const invalidateFinancialData = useInvalidateFinancialData();
 
   return useCreateCategoryOrval({
     mutation: {
@@ -21,8 +20,11 @@ export const useCreateCategory = () => {
           queryKey: getGetCategoriesQueryKey() 
         });
         
-        await invalidateFinancialData();   
         toast.success(t("form.success_message"));
+      },
+      onError: (error) => {
+        const message = getErrorMessage(error, t, i18n);
+        toast.error(message);
       },
     },
   });

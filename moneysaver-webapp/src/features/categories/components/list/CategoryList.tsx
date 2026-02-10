@@ -1,26 +1,51 @@
-import { Plus } from "lucide-react";
+"use client";
+
 import { useTranslation } from "react-i18next";
-import { useCategories } from "../hooks/useCategories";
-import { TransactionType } from "@/api/generated/models";
+import { TransactionType, type TransactionCategoryResponse } from "@/api/generated/models";
 import { CategoryItem } from "./CategoryItem";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
 
 interface CategoryListProps {
+  categories: TransactionCategoryResponse[];
   type: TransactionType;
+  isLoading: boolean;
+  isError: boolean;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
-export const CategoryList = ({ type }: CategoryListProps) => {
+export const CategoryList = ({ 
+  categories, 
+  type, 
+  isLoading, 
+  isError, 
+  onEdit, 
+  onDelete 
+}: CategoryListProps) => {
   const { t } = useTranslation("categories");
-  const { data, isLoading, isError } = useCategories({ type });
 
   if (isLoading) return <CategoriesListSkeleton />;
   if (isError) return <div className="p-4 text-destructive font-medium">{t("list.error_loading")}</div>;
+  
+  if (categories.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center p-8 text-center border rounded-lg border-dashed text-muted-foreground h-48 col-span-full">
+        <p>{t("list.empty", "Brak kategorii. Dodaj pierwszą kategorię!")}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {data?.categories?.map((category) => (
-        <CategoryItem key={category.categoryId} category={category} type={type} />
+      {categories.map((category) => (
+        <CategoryItem 
+          key={category.categoryId} 
+          category={category} 
+          type={type} 
+          onEdit={() => onEdit(category.categoryId!)}
+          onDelete={() => onDelete(category.categoryId!)}
+        />
       ))}
     </div>
   );

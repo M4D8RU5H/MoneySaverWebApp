@@ -1,22 +1,19 @@
+"use client";
+
 import { type TransactionCategoryResponse, TransactionType } from "@/api/generated/models";
 import { Card, CardContent } from "@/components/ui/card";
 import { CategoryDisplay } from "./CategoryDisplay";
-import { MoreHorizontal } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CategoryActions } from "./CategoryActions";
 import { useTranslation } from "react-i18next";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuTrigger 
-} from "@/components/ui/dropdown-menu";
 
 interface CategoryItemProps {
   category: TransactionCategoryResponse;
   type: TransactionType;
+  onEdit: () => void;
+  onDelete: () => void;
 }
 
-export const CategoryItem = ({ category, type }: CategoryItemProps) => {
+export const CategoryItem = ({ category, type, onEdit, onDelete }: CategoryItemProps) => {
   const { t } = useTranslation("categories");
   const themeColor = category.colorHex ?? "var(--primary)";
 
@@ -33,17 +30,7 @@ export const CategoryItem = ({ category, type }: CategoryItemProps) => {
           typeLabel={t(`types.${type}`)} 
         />
 
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="size-8 p-0 rounded-full hover:bg-muted/50">
-              <MoreHorizontal className="size-4 text-muted-foreground/50" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-40">
-            <DropdownMenuItem className="cursor-pointer font-medium">{t("list.actions.edit")}</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive cursor-pointer font-bold">{t("list.actions.delete")}</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <CategoryActions onEdit={onEdit} onDelete={onDelete} />
       </CardContent>
     </Card>
   );

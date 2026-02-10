@@ -15,7 +15,13 @@
     "empty": "Brak kategorii do wyświetlenia.",
     "actions": {
       "edit": "Edytuj",
-      "delete": "Usuń"
+      "delete": "Usuń",
+      "delete_confirm": {
+        "title": "Czy na pewno chcesz usunąć tę kategorię?",
+        "description": "Tej operacji nie możesz cofnąć. Kategoria zostanie trwale usunięta.",
+        "confirm": "Usuń",
+        "cancel": "Anuluj"
+      }
     }
   },
   "form": {

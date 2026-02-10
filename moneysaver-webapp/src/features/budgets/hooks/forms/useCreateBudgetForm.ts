@@ -9,7 +9,7 @@ import { setServerErrors } from "@/utils";
 import { getBudgetFormSchema, type BudgetFormValues } from "./useBudgetFormSchema";
 import type { CreateBudgetRequest } from "@/api/generated/models";
 import { useWallets } from "@/features/wallets/hooks/api/useWallets"; 
-import { useCategories } from "@/features/categories/hooks/useCategories"; 
+import { useCategories } from "@/features/categories/hooks/api/useCategories"; 
 
 const formatDateToApi = (date: Date): string => {
   const year = date.getFullYear();
