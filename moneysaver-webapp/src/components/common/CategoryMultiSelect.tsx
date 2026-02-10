@@ -45,6 +45,13 @@ export const CategoryMultiSelect = ({
     }));
   }, [data, t, transactionType]);
 
+  const filteredValue = useMemo(() => {
+    if (!transactionType) return value;
+
+    const optionIds = new Set(options.map(o => o.value));
+    return value.filter(id => optionIds.has(id));
+  }, [value, options, transactionType]);
+
   if (isLoading) {
     return <Skeleton className={cn("h-10 w-full", className)} />;
   }
@@ -53,7 +60,7 @@ export const CategoryMultiSelect = ({
     <MultiSelect
       placeholder={placeholder ?? t("filters.select_categories")}
       options={options}
-      value={value}
+      value={filteredValue}
       onValueChange={onChange}
       maxCount={maxCount}
       allSelectedLabel={t("transaction_types.all")}
