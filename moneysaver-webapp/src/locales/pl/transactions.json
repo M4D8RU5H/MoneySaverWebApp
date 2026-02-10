@@ -2,11 +2,13 @@
   "overview": {
     "title": "Transakcje",
     "subtitle": "Historia ostatnich operacji finansowych",
+    "selected_count": "{{count}} zaznaczonych",
     "actions": {
-      "add": "Dodaj transakcję"
+      "add": "Dodaj transakcję",
+      "delete": "Usuń zaznaczone"
     },
     "stats": {
-      "total_amount": "Suma (wybrane)",
+      "total_amount": "Razem",
       "count": "Znaleziono transakcji",
       "in_currency": "W walucie {{code}}"
     }
@@ -14,6 +16,10 @@
   "types": {
     "Expense": "Wydatek",
     "Income": "Przychód"
+  },
+  "messages": {
+    "delete_success": "Transakcja została usunięta.",
+    "bulk_delete_success": "Transakcje zostały usunięte."
   },
   "form": {
     "title": {
@@ -58,7 +64,14 @@
     "load_more": "Załaduj więcej",
     "actions": {
       "edit": "Edytuj",
-      "delete": "Usuń"
+      "delete": "Usuń",
+      "delete_confirm": {
+        "title": "Czy na pewno chcesz usunąć tę transakcję?",
+        "description": "Tej operacji nie można cofnąć. Transakcja zostanie trwale usunięta z historii portfela.",
+        "description_bulk": "Czy na pewno chcesz usunąć te transakcje ({{count}})? Tej operacji nie można cofnąć.",
+        "confirm": "Usuń",
+        "cancel": "Anuluj"
+      }
     }
   },
   "errors": {
