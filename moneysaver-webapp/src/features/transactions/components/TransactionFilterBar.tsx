@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useTransactionFilters } from "../hooks/useTransactionFilters";
 import { cn } from "@/lib/utils";
 import { TransactionType } from "@/api/generated/models";
+import { DateRangePreset, resolveDateRange } from "@/utils"; // Added resolveDateRange
 
 // Components
 import { WalletMultiSelect } from "../../../components/common/WalletMultiSelect";
@@ -49,7 +50,6 @@ export const TransactionFilterBar = ({
   const { t } = useTranslation(["common", "transactions"]);
   const { filters, setFilters, resetFilters } = useTransactionFilters(keyPrefix);
   
-  // State for expanding filters on mobile devices
   const [isExpanded, setIsExpanded] = React.useState(false);
 
   const isAllowed = (scope: FilterScope) => include.includes(scope);
@@ -60,7 +60,6 @@ export const TransactionFilterBar = ({
   const allowedDateModes = (["month", "presets", "range"] as const).filter((m) => isAllowed(`date:${m}`));
   const showModeSelector = allowedDateModes.length > 1;
 
-  // Calculate the number of active filters
   const activeFiltersCount = React.useMemo(() => {
     let count = 0;
     if (filters.walletIds?.length > 0) count++;
@@ -79,6 +78,37 @@ export const TransactionFilterBar = ({
       setFilters({ transactionType: TransactionType.Expense });
     }
   }, [filters.dateMode, allowedDateModes, filters.transactionType, typeMode, setFilters]);
+
+  // --- CHANGED LOGIC HERE ---
+  const handleDateModeChange = (newMode: DateMode) => {
+    if (newMode === "range") {
+      setFilters({
+        dateMode: newMode,
+        range: undefined 
+      });
+    } else if (newMode === "presets") {
+      // Calculate dates for the default preset immediately
+      const defaultPreset = DateRangePreset.Last30Days;
+      const { fromDate, toDate } = resolveDateRange(defaultPreset);
+
+      setFilters({
+        dateMode: newMode,
+        range: defaultPreset,
+        fromDate: fromDate, // Set calculated date immediately
+        toDate: toDate      // Set calculated date immediately
+      });
+    } else { // month
+      // Calculate dates for the current month immediately
+      const { fromDate, toDate } = resolveDateRange(DateRangePreset.ThisMonth);
+
+      setFilters({
+        dateMode: newMode,
+        range: undefined,
+        fromDate: fromDate, // Set calculated date immediately
+        toDate: toDate      // Set calculated date immediately
+      });
+    }
+  };
 
   const Label = ({ children }: { children: React.ReactNode }) => (
     <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70 ml-1">
@@ -151,7 +181,7 @@ export const TransactionFilterBar = ({
                 <>
                   <Select
                     value={filters.dateMode ?? ""}
-                    onValueChange={(v) => setFilters({ dateMode: v as DateMode })}
+                    onValueChange={(v) => handleDateModeChange(v as DateMode)}
                   >
                     <SelectTrigger className="w-9 h-full border-none bg-transparent focus:ring-0 shadow-none px-0 flex justify-center shrink-0 hover:bg-muted/50 rounded-none">
                       {filters.dateMode === "month" && <CalendarDays className="h-4 w-4 text-muted-foreground" />}
@@ -194,7 +224,6 @@ export const TransactionFilterBar = ({
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.type")}</Label>
             <div className="h-9 w-full sm:w-auto">
-              {/* Use w-full inside the select to take full width on mobile */}
               <TransactionTypeSelect
                 value={filters.transactionType ?? null}
                 onChange={(v) => setFilters({ transactionType: v ? (v as TransactionType) : undefined })}

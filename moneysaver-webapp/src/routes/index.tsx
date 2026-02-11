@@ -1,3 +1,5 @@
+"use client";
+
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import LoginPage from "@/pages/auth/loginPage"; 
@@ -11,6 +13,7 @@ const TransactionsPage = lazy(() => import("@/pages/transactions/transactionsOve
 const WalletOverviewPage = lazy(() => import("@/pages/wallets/walletsOverviewPage"));
 const BudgetsPage = lazy(() => import("@/pages/budgets/budgetsOverviewPage"));
 const CategoriesPage = lazy(() => import("@/pages/categories/categoriesOverviewPage"));
+const SettingsPage = lazy(() => import("@/pages/settings/settingsPage"));
 
 const PageLoader = () => (
   <div className="h-full w-full flex items-center justify-center min-h-100">
@@ -76,6 +79,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<PageLoader />}>
             <CategoriesPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "settings", // Dodano trasę ustawień
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <SettingsPage />
           </Suspense>
         ),
       },

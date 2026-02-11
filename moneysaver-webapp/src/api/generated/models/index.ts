@@ -54,6 +54,7 @@ export * from './updatePasswordRequest';
 export * from './updateTransactionCategoryRequest';
 export * from './updateTransactionRequest';
 export * from './updateWalletRequest';
+export * from './userResponse';
 export * from './walletListItemResponse';
 export * from './walletListResponse';
 export * from './walletResponse';

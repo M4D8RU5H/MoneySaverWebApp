@@ -167,7 +167,7 @@ export const BudgetFormInner = ({ form, onSubmit, isPending, t, submitLabel }: P
           />
         </div>
 
-<FormField
+        <FormField
           control={form.control}
           name="walletIdsToAssign"
           render={({ field }) => (
@@ -206,7 +206,7 @@ export const BudgetFormInner = ({ form, onSubmit, isPending, t, submitLabel }: P
                   transactionType="Expense"
                   className="w-full"
                   placeholder={t("form.categories.placeholder")}
-                  defaultToAll={true}
+                  defaultToAll={false} 
                 />
               </FormControl>
               <FormMessage />

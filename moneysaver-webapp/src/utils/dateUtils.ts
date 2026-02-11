@@ -3,17 +3,15 @@ import {
   subMonths, 
   format, 
   startOfToday, 
+  endOfToday,
   startOfWeek, 
+  endOfWeek,
   startOfMonth, 
-  startOfYear 
+  endOfMonth,
+  startOfYear,
+  endOfYear
 } from "date-fns";
 
-/**
- * Formats a Date object to a local ISO-style date string (YYYY-MM-DD).
- * Avoids UTC shifts from toISOString().
- * * @param date The date to format
- * @returns A string in YYYY-MM-DD format
- */
 export const toLocalISODate = (date: Date): string => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -22,11 +20,6 @@ export const toLocalISODate = (date: Date): string => {
   return `${year}-${month}-${day}`;
 };
 
-/**
- * Returns a range of dates for the last N days.
- * * @param days Number of days back from now
- * @returns An object containing fromDate and toDate strings
- */
 export const getLastDaysRange = (days: number) => {
   const toDate = new Date();
   const fromDate = new Date();
@@ -58,23 +51,35 @@ export const resolveDateRange = (preset: DateRangePresetType) => {
 
   switch (preset) {
     case DateRangePreset.Today:
-      return { fromDate: fmt(startOfToday()), toDate: fmt(now) };
+      return { 
+        fromDate: fmt(startOfToday()), 
+        toDate: fmt(endOfToday()) 
+      };
     case DateRangePreset.ThisWeek:
-      return { fromDate: fmt(startOfWeek(now, { weekStartsOn: 1 })), toDate: fmt(now) };
+      return { 
+        fromDate: fmt(startOfWeek(now, { weekStartsOn: 1 })), 
+        toDate: fmt(endOfWeek(now, { weekStartsOn: 1 })) 
+      };
     case DateRangePreset.ThisMonth:
-      return { fromDate: fmt(startOfMonth(now)), toDate: fmt(now) };
+      return { 
+        fromDate: fmt(startOfMonth(now)), 
+        toDate: fmt(endOfMonth(now)) 
+      };
     case DateRangePreset.ThisYear:
-      return { fromDate: fmt(startOfYear(now)), toDate: fmt(now) };
+      return { 
+        fromDate: fmt(startOfYear(now)), 
+        toDate: fmt(endOfYear(now)) 
+      };
     case DateRangePreset.Last7Days:
-      return { fromDate: fmt(subDays(now, 7)), toDate: fmt(now) };
+      return { fromDate: fmt(subDays(now, 7)), toDate: fmt(endOfToday()) };
     case DateRangePreset.Last30Days:
-      return { fromDate: fmt(subDays(now, 30)), toDate: fmt(now) };
+      return { fromDate: fmt(subDays(now, 30)), toDate: fmt(endOfToday()) };
     case DateRangePreset.Last3Months:
-      return { fromDate: fmt(subMonths(now, 3)), toDate: fmt(now) };
+      return { fromDate: fmt(subMonths(now, 3)), toDate: fmt(endOfToday()) };
     case DateRangePreset.Last6Months:
-      return { fromDate: fmt(subMonths(now, 6)), toDate: fmt(now) };
+      return { fromDate: fmt(subMonths(now, 6)), toDate: fmt(endOfToday()) };
     case DateRangePreset.Last12Months:
-      return { fromDate: fmt(subMonths(now, 12)), toDate: fmt(now) };
+      return { fromDate: fmt(subMonths(now, 12)), toDate: fmt(endOfToday()) };
     default:
       return { fromDate: undefined, toDate: undefined };
   }
