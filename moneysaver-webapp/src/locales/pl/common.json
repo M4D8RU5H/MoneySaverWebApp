@@ -50,5 +50,20 @@
   },
   "actions": {
     "confirm_delete": "Usuń"
+  },
+  "nav": {
+    "groups": {
+      "menu": "Menu",
+      "settings": "Ustawienia"
+    },
+    "items": {
+      "dashboard": "Panel główny",
+      "transactions": "Transakcje",
+      "wallets": "Portfele",
+      "budgets": "Budżety",
+      "categories": "Kategorie",
+      "settings": "Preferencje",
+      "security": "Bezpieczeństwo"
+    }
   }
 }
