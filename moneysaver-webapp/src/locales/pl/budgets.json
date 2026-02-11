@@ -13,6 +13,7 @@
   },
   "list": {
     "title": "Lista budżetów",
+    "empty_state": "Brak budżetów",
     "actions": {
       "edit": "Edytuj",
       "delete": "Usuń",
@@ -73,7 +74,7 @@
     },
     "submit": "Utwórz budżet",
     "creating": "Tworzenie...",
-    "success_message": "Budżet został utworzony pomyślnie.",
+    "success_message": "Budżet został utworzony.",
     "validation": {
       "name_required": "Nazwa budżetu jest wymagana.",
       "name_too_long": "Nazwa nie może przekraczać 100 znaków.",

@@ -1,0 +1,37 @@
+{
+  "title": "Ustawienia Konta",
+  "subtitle": "Zarządzaj swoim profilem i bezpieczeństwem",
+  "tabs": {
+    "general": "Ogólne",
+    "security": "Bezpieczeństwo"
+  },
+  "common": {
+    "cancel": "Anuluj"
+  },
+  "validation": {
+    "password_required": "Hasło jest wymagane do potwierdzenia.",
+    "type_email_to_confirm": "Wpisany adres email jest niepoprawny."
+  },
+  "form": {
+    "password": {
+      "label": "Twoje hasło",
+      "placeholder": "Wpisz obecne hasło"
+    },
+    "confirmation": {
+      "label": "Aby potwierdzić, wpisz swój email."
+    },
+    "delete_success_message": "Twoje konto zostało usunięte."
+  },
+  "danger_zone": {
+    "title": "Strefa niebezpieczna",
+    "description": "Poniższe akcje są nieodwracalne i powodują trwałą utratę danych.",
+    "action_title": "Usuń konto",
+    "action_description": "Trwale usuwa konto wraz ze wszystkimi portfelami, historią transakcji i budżetami.",
+    "button": "Usuń konto",
+    "dialog_title": "Czy na pewno chcesz usunąć konto?",
+    "dialog_description": "Tej operacji nie można cofnąć. Wszystkie Twoje dane zostaną bezpowrotnie usunięte.",
+    "warning_title": "Jesteś pewien?",
+    "warning_text": "To działanie jest ostateczne. Stracisz dostęp do wszystkich swoich zasobów finansowych w aplikacji.",
+    "confirm_button": "Tak, usuń trwale"
+  }
+}

@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { useGetCashFlowReport } from './useCashFlowReport';
+import { useCashFlowReport } from './useCashFlowReport';
 import { getLastDaysRange, formatCurrency } from '@/utils';
 
 export const useLast30DaysCashFlow = () => {
   const queryParams = useMemo(() => getLastDaysRange(30), []);
 
-  const { data, isLoading, error } = useGetCashFlowReport(queryParams);
+  const { data, isLoading, error } = useCashFlowReport(queryParams);
 
   const summary = useMemo(() => {
     if (!data) return null;

@@ -1,14 +1,16 @@
-import { Bell, Moon, Sun, User, LogOut, Menu } from "lucide-react";
+import { Moon, Sun, User, LogOut, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { SidebarContent } from "./Sidebar";
+import { useAccount } from "@/features/account/hooks/api/useAccount";
 
 export const TopBar = () => {
   const { t } = useTranslation(["common", "auth"]);
   const navigate = useNavigate();
+  const { data: user } = useAccount();
 
   const toggleTheme = () => document.documentElement.classList.toggle('dark');
 
@@ -16,6 +18,16 @@ export const TopBar = () => {
     localStorage.removeItem("token");
     toast.info(t("auth:login.logged_out", { defaultValue: "Wylogowano pomyślnie" }));
     navigate("/login");
+  };
+
+  const formatUserEmail = (email?: string | null) => {
+    if (!email) return "";
+    const maxLength = 25;
+    return email.length > maxLength ? `${email.substring(0, maxLength)}...` : email;
+  };
+
+  const handleProfileClick = () => {
+    navigate("/settings");
   };
 
   return (
@@ -48,28 +60,29 @@ export const TopBar = () => {
             <Sun className="size-8 dark:hidden" />
             <Moon className="size-8 hidden dark:block" />
           </Button>
-          
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="size-11 text-sidebar-foreground/60 relative hover:text-primary transition-colors rounded-xl"
-          >
-            <Bell className="size-7" />
-            <span className="absolute top-2.5 right-2.5 size-2.5 bg-destructive rounded-full border-2 border-background" />
-          </Button>
         </div>
 
         <div className="h-10 w-px bg-border mx-1 hidden xs:block" />
 
         {/* User Profile Section */}
         <div className="flex items-center gap-3 sm:gap-5 pl-1">
-          <div className="text-right hidden lg:block leading-tight">
-            <p className="text-[15px] font-semibold whitespace-nowrap">Jan Kowalski</p>
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Premium</p>
+          {/* Email Text - Clickable to Settings */}
+          <div 
+            className="text-right hidden lg:block leading-tight cursor-pointer hover:opacity-80 transition-opacity"
+            onClick={handleProfileClick}
+            title={user?.email ?? ""} 
+          >
+            <p className="text-[15px] font-semibold whitespace-nowrap">
+              {formatUserEmail(user?.email)}
+            </p>
           </div>
           
           <div className="flex items-center gap-2 sm:gap-3 bg-muted/40 p-1.5 rounded-full border border-border/60 shadow-sm">
-            <div className="size-8 rounded-full bg-primary flex items-center justify-center shadow-md">
+            {/* User Icon - Clickable to Settings */}
+            <div 
+              onClick={handleProfileClick}
+              className="size-8 rounded-full bg-primary flex items-center justify-center shadow-md cursor-pointer hover:bg-primary/90 transition-colors"
+            >
               <User className="size-5 text-primary-foreground" />
             </div>
             
