@@ -61,6 +61,7 @@ export const useUpdateWalletForm = (walletId: string, onSuccess?: () => void) =>
       description: values.description || null,
       iconKey: values.iconKey,
       colorHex: values.colorHex,
+      initialBalance: values.initialBalance
     };
 
     updateWallet(

@@ -9,7 +9,7 @@ import type { CurrencyResponse } from './currencyResponse';
 /**
  * Represents the aggregated balance across all user wallets in a specific currency.
  */
-export interface WalletTotalBalanceResponse {
+export interface WalletsTotalBalanceResponse {
   /** The sum of all wallet balances, converted to the user's default currency. */
   totalBalance?: number;
   currency?: CurrencyResponse;

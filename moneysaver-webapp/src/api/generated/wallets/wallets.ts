@@ -36,7 +36,7 @@ import type {
   UpdateWalletRequest,
   WalletListResponse,
   WalletResponse,
-  WalletTotalBalanceResponse
+  WalletsTotalBalanceResponse
 } from '.././models';
 
 import { axiosInstance } from '../../axios-instance';
@@ -812,7 +812,7 @@ export const getWalletsTotalBalance = (
 ) => {
       
       
-      return axiosInstance<WalletTotalBalanceResponse>(
+      return axiosInstance<WalletsTotalBalanceResponse>(
       {url: `/api/users/me/wallets/total-balance`, method: 'GET', signal
     },
       options);

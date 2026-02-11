@@ -28,12 +28,6 @@ export interface UpdateBudgetRequest {
    * @minimum 0.01
    */
   limit: number;
-  /**
-   * ISO 4217 three-letter currency code associated with this budget.
-   * @minLength 3
-   * @maxLength 3
-   */
-  currencyCode: string;
   /** The updated inclusive start date of the budget period. */
   startDate: string;
   /** The updated inclusive end date of the budget period. */

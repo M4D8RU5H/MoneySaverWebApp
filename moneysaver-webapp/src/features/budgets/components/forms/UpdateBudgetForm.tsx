@@ -27,6 +27,7 @@ export const UpdateBudgetForm = ({ budgetId, onSuccess }: Props) => {
       isPending={isUpdating}
       t={t}
       submitLabel={t("form.submit_update", "Zapisz zmiany")}
+      isCurrencyDisabled={true} 
     />
   );
 };

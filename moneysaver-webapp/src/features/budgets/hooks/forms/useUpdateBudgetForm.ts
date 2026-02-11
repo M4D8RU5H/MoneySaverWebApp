@@ -70,7 +70,6 @@ export const useUpdateBudgetForm = (budgetId: string, onSuccess?: () => void) =>
   const onSubmit = (values: BudgetFormValues) => {
     const apiData: UpdateBudgetRequest = {
       name: values.name,
-      currencyCode: values.currencyCode,
       description: values.description || null,
       limit: Number(values.limit),
       iconKey: values.iconKey,

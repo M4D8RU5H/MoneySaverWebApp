@@ -22,9 +22,17 @@ interface Props {
   isPending: boolean;
   t: TFunction;
   submitLabel?: string;
+  isCurrencyDisabled?: boolean;
 }
 
-export const BudgetFormInner = ({ form, onSubmit, isPending, t, submitLabel }: Props) => {
+export const BudgetFormInner = ({ 
+  form, 
+  onSubmit, 
+  isPending, 
+  t, 
+  submitLabel, 
+  isCurrencyDisabled
+}: Props) => {
   const globalError = form.formState.errors.root?.message;
 
   const startDate = form.watch("startDate");
@@ -117,6 +125,7 @@ export const BudgetFormInner = ({ form, onSubmit, isPending, t, submitLabel }: P
                     onChange={field.onChange}
                     className="h-12"
                     error={!!form.formState.errors.currencyCode}
+                    disabled={isCurrencyDisabled} // <--- 3. Przekazano do selecta
                   />
                 </FormControl>
                 <FormMessage />

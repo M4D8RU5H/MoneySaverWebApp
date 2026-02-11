@@ -58,4 +58,4 @@ export * from './userResponse';
 export * from './walletListItemResponse';
 export * from './walletListResponse';
 export * from './walletResponse';
-export * from './walletTotalBalanceResponse';
+export * from './walletsTotalBalanceResponse';
