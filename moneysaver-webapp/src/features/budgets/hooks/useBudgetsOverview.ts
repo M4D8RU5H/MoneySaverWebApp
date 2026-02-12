@@ -3,51 +3,32 @@
 import { useState } from "react";
 import { useBudgets } from "./api/useBudgets";
 import { useDeleteBudget } from "./api/useDeleteBudget";
+import { useBudgetFilters } from "../hooks/useBudgetFilters";
 
 export const useBudgetsOverview = () => {
-  // --- UI State ---
+  const { filters } = useBudgetFilters();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingBudgetId, setEditingBudgetId] = useState<string | null>(null);
 
-  // --- Data Fetching ---
-  const { data, isLoading } = useBudgets();
+  const { data, isLoading } = useBudgets({
+    status: filters.status,
+    fromDate: filters.fromDate,
+    toDate: filters.toDate,
+  });
 
-  // --- Mutations ---
   const { mutate: removeBudget, isPending: isDeleting } = useDeleteBudget();
 
-  // --- Handlers ---
-  const handleCreateSuccess = () => {
-    setIsCreateOpen(false);
-  };
-
-  const handleEditSuccess = () => {
-    setEditingBudgetId(null);
-  };
-
-  const handleDelete = (id: string) => {
-    removeBudget({ id });
-  };
-
   return {
-    // Data
     budgets: data?.budgets ?? [],
     totalLimit: data?.totalLimitInCommonCurrency ?? 0,
     totalSpent: data?.totalSpentAmountInCommonCurrency ?? 0,
     commonCurrency: data?.commonCurrency,
     isLoading,
-
-    // Create Modal
     isCreateOpen,
     setIsCreateOpen,
-    handleCreateSuccess,
-
-    // Edit Modal
     editingBudgetId,
     setEditingBudgetId,
-    handleEditSuccess,
-
-    // Actions
-    handleDelete,
+    handleDelete: (id: string) => removeBudget({ id }),
     isDeleting,
   };
 };

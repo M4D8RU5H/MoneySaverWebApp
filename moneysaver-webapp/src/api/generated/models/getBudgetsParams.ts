@@ -7,11 +7,19 @@
 import type { BudgetStatus } from './budgetStatus';
 
 export type GetBudgetsParams = {
+/**
+ * The beginning of the search period.
+Matches budgets whose end date is greater than or equal to this value.
+ */
 fromDate?: string;
+/**
+ * The end of the search period.
+Matches budgets whose start date is less than or equal to this value.
+ */
 toDate?: string;
 /**
- * Defines the possible states of a budget's lifecycle.
-This enum is used in API contracts to indicate the current status of a budget.
+ * Filters budgets by their current lifecycle status
+If not specified, budgets of all statuses are returned.
  */
 status?: BudgetStatus;
 };

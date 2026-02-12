@@ -4,7 +4,7 @@ import {
   getGetWalletsTotalBalanceQueryKey 
 } from "@/api/generated/wallets/wallets";
 import { getGetTransactionsQueryKey } from "@/api/generated/transactions/transactions";
-import { getGetBudgetsQueryKey } from "@/api/generated/budgets/budgets";
+import { getGetBudgetsQueryKey, getGetBudgetsSummaryQueryKey } from "@/api/generated/budgets/budgets";
 
 export const useInvalidateFinancialData = () => {
   const queryClient = useQueryClient();
@@ -15,6 +15,7 @@ export const useInvalidateFinancialData = () => {
         queryClient.invalidateQueries({ queryKey: getGetWalletsQueryKey() }),
         queryClient.invalidateQueries({ queryKey: getGetWalletsTotalBalanceQueryKey() }),
         queryClient.invalidateQueries({ queryKey: getGetBudgetsQueryKey() }),
+        queryClient.invalidateQueries({ queryKey: getGetBudgetsSummaryQueryKey() }),
         
         queryClient.invalidateQueries({ 
         predicate: (query) => 

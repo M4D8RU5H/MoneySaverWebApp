@@ -4,6 +4,7 @@
  * MoneySaver.API
  * OpenAPI spec version: 1.0
  */
+import type { BudgetScopeItemResponse } from './budgetScopeItemResponse';
 import type { BudgetStatus } from './budgetStatus';
 import type { CurrencyResponse } from './currencyResponse';
 
@@ -40,6 +41,12 @@ export interface BudgetResponse {
   /** The expiration date of the budget's validity period. */
   endDate?: string;
   /**
+   * The actual timestamp when the budget was marked as completed or archived.
+This value may differ from the EndDate if the budget was terminated early manually.
+   * @nullable
+   */
+  completedAt?: string | null;
+  /**
    * Unique identifier of the icon representing the budget.
    * @nullable
    */
@@ -60,4 +67,16 @@ export interface BudgetResponse {
    * @nullable
    */
   assignedTransactionCategoryIds?: string[] | null;
+  /**
+   * Detailed snapshot information about assigned wallets, including names and visual metadata.
+Recommended for displaying historical data where original entities might be deleted.
+   * @nullable
+   */
+  assignedWalletDetails?: BudgetScopeItemResponse[] | null;
+  /**
+   * Detailed snapshot information about assigned transaction categories, including names and visual metadata.
+Recommended for displaying historical data where original entities might be deleted.
+   * @nullable
+   */
+  assignedCategoryDetails?: BudgetScopeItemResponse[] | null;
 }

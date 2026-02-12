@@ -45,70 +45,98 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 /**
- * Defines a spending limit for specific wallets and categories over a set period.
- * @summary Creates a new financial budget.
+ * Provides aggregated totals including limits and spent amounts converted to the user's common currency. 
+Use this for dashboard high-level overviews.
+ * @summary Retrieves a financial summary of all budgets for the authenticated user.
  */
-export const createBudget = (
-    createBudgetRequest: CreateBudgetRequest,
+export const getBudgetsSummary = (
+    
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
       
       
-      return axiosInstance<BudgetResponse>(
-      {url: `/api/users/me/budgets`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: createBudgetRequest, signal
+      return axiosInstance<BudgetsSummaryResponse>(
+      {url: `/api/users/me/budgets/summary`, method: 'GET', signal
     },
       options);
     }
   
 
 
-export const getCreateBudgetMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBudget>>, TError,{data: CreateBudgetRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof createBudget>>, TError,{data: CreateBudgetRequest}, TContext> => {
 
-const mutationKey = ['createBudget'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
+export const getGetBudgetsSummaryQueryKey = () => {
+    return [
+    `/api/users/me/budgets/summary`
+    ] as const;
+    }
+
+    
+export const getGetBudgetsSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetBudgetsSummaryQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBudgetsSummary>>> = ({ signal }) => getBudgetsSummary(requestOptions, signal);
 
       
 
+      
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createBudget>>, {data: CreateBudgetRequest}> = (props) => {
-          const {data} = props ?? {};
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
 
-          return  createBudget(data,requestOptions)
-        }
-
-
-
-        
+export type GetBudgetsSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getBudgetsSummary>>>
+export type GetBudgetsSummaryQueryError = ErrorType<ProblemDetails>
 
 
-  return  { mutationFn, ...mutationOptions }}
-
-    export type CreateBudgetMutationResult = NonNullable<Awaited<ReturnType<typeof createBudget>>>
-    export type CreateBudgetMutationBody = CreateBudgetRequest
-    export type CreateBudgetMutationError = ErrorType<ErrorResponse | ProblemDetails>
-
-    /**
- * @summary Creates a new financial budget.
+export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBudgetsSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getBudgetsSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBudgetsSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getBudgetsSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Retrieves a financial summary of all budgets for the authenticated user.
  */
-export const useCreateBudget = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBudget>>, TError,{data: CreateBudgetRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof createBudget>>,
-        TError,
-        {data: CreateBudgetRequest},
-        TContext
-      > => {
-      return useMutation(getCreateBudgetMutationOptions(options), queryClient);
-    }
-    /**
+
+export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetBudgetsSummaryQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+/**
  * @summary Retrieves all budgets for the authenticated user.
  */
 export const getBudgets = (
@@ -200,6 +228,70 @@ export function useGetBudgets<TData = Awaited<ReturnType<typeof getBudgets>>, TE
 
 
 /**
+ * Defines a spending limit for specific wallets and categories over a set period.
+ * @summary Creates a new financial budget.
+ */
+export const createBudget = (
+    createBudgetRequest: CreateBudgetRequest,
+ options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return axiosInstance<BudgetResponse>(
+      {url: `/api/users/me/budgets`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: createBudgetRequest, signal
+    },
+      options);
+    }
+  
+
+
+export const getCreateBudgetMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBudget>>, TError,{data: CreateBudgetRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof createBudget>>, TError,{data: CreateBudgetRequest}, TContext> => {
+
+const mutationKey = ['createBudget'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createBudget>>, {data: CreateBudgetRequest}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createBudget(data,requestOptions)
+        }
+
+
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateBudgetMutationResult = NonNullable<Awaited<ReturnType<typeof createBudget>>>
+    export type CreateBudgetMutationBody = CreateBudgetRequest
+    export type CreateBudgetMutationError = ErrorType<ErrorResponse | ProblemDetails>
+
+    /**
+ * @summary Creates a new financial budget.
+ */
+export const useCreateBudget = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBudget>>, TError,{data: CreateBudgetRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createBudget>>,
+        TError,
+        {data: CreateBudgetRequest},
+        TContext
+      > => {
+      return useMutation(getCreateBudgetMutationOptions(options), queryClient);
+    }
+    /**
  * @summary Retrieves a specific budget by its identifier.
  */
 export const getBudget = (
@@ -415,98 +507,68 @@ export const useDeleteBudget = <TError = ErrorType<ErrorResponse | ProblemDetail
       return useMutation(getDeleteBudgetMutationOptions(options), queryClient);
     }
     /**
- * Provides aggregated totals including limits and spent amounts converted to the user's common currency. 
-Use this for dashboard high-level overviews.
- * @summary Retrieves a financial summary of all budgets for the authenticated user.
+ * Transitions the budget to a completed state and generates historical snapshots.
+ * @summary Completes and archives an active budget.
  */
-export const getBudgetsSummary = (
-    
+export const completeBudget = (
+    id: string,
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
       
       
-      return axiosInstance<BudgetsSummaryResponse>(
-      {url: `/api/users/me/budgets/summary`, method: 'GET', signal
+      return axiosInstance<BudgetResponse>(
+      {url: `/api/users/me/budgets/${id}/complete`, method: 'POST', signal
     },
       options);
     }
   
 
 
+export const getCompleteBudgetMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof completeBudget>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof completeBudget>>, TError,{id: string}, TContext> => {
 
-export const getGetBudgetsSummaryQueryKey = () => {
-    return [
-    `/api/users/me/budgets/summary`
-    ] as const;
-    }
+const mutationKey = ['completeBudget'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof completeBudget>>, {id: string}> = (props) => {
+          const {id} = props ?? {};
+
+          return  completeBudget(id,requestOptions)
+        }
+
+
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CompleteBudgetMutationResult = NonNullable<Awaited<ReturnType<typeof completeBudget>>>
     
-export const getGetBudgetsSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
-) => {
+    export type CompleteBudgetMutationError = ErrorType<ErrorResponse | ProblemDetails>
 
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetBudgetsSummaryQueryKey();
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBudgetsSummary>>> = ({ signal }) => getBudgetsSummary(requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetBudgetsSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getBudgetsSummary>>>
-export type GetBudgetsSummaryQueryError = ErrorType<ProblemDetails>
-
-
-export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBudgetsSummary>>,
-          TError,
-          Awaited<ReturnType<typeof getBudgetsSummary>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBudgetsSummary>>,
-          TError,
-          Awaited<ReturnType<typeof getBudgetsSummary>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Retrieves a financial summary of all budgets for the authenticated user.
+    /**
+ * @summary Completes and archives an active budget.
  */
-
-export function useGetBudgetsSummary<TData = Awaited<ReturnType<typeof getBudgetsSummary>>, TError = ErrorType<ProblemDetails>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBudgetsSummary>>, TError, TData>>, request?: SecondParameter<typeof axiosInstance>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetBudgetsSummaryQueryOptions(options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
-
-
-
-
-/**
+export const useCompleteBudget = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof completeBudget>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof completeBudget>>,
+        TError,
+        {id: string},
+        TContext
+      > => {
+      return useMutation(getCompleteBudgetMutationOptions(options), queryClient);
+    }
+    /**
  * @summary Retrieves transactions (expenses) scoped to a specific budget.
  */
 export const getBudgetTransactions = (

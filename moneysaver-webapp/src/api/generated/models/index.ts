@@ -10,6 +10,7 @@ export * from './authenticationResponse';
 export * from './budgetListItemResponse';
 export * from './budgetListResponse';
 export * from './budgetResponse';
+export * from './budgetScopeItemResponse';
 export * from './budgetsSummaryResponse';
 export * from './budgetStatus';
 export * from './cashFlowReportResponse';

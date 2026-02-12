@@ -11,9 +11,14 @@ import type { CurrencyResponse } from './currencyResponse';
  * Represents a collection of budgets with aggregated financial totals in a common currency.
  */
 export interface BudgetListResponse {
-  /** @nullable */
+  /**
+   * The list of individual budget summaries.
+   * @nullable
+   */
   budgets?: BudgetListItemResponse[] | null;
+  /** The sum of all budget limits converted to the common currency. */
   totalLimitInCommonCurrency?: number;
+  /** The total amount spent across all budgets, converted to the common currency. */
   totalSpentAmountInCommonCurrency?: number;
   commonCurrency?: CurrencyResponse;
 }

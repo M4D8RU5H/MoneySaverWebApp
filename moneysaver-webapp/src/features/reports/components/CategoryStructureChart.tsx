@@ -1,4 +1,3 @@
-// src/features/reports/components/CategoryStructureChart.tsx
 "use client"
 
 import { useMemo, useState, useEffect, useCallback, useRef } from "react";

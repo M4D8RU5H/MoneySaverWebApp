@@ -11,9 +11,25 @@
       "converted_to": "W walucie {{code}}"
     }
   },
+  "filters": {
+    "label": "Filtry",
+    "sections": {
+      "status": "Status budżetu",
+      "date_range": "Okres"
+    },
+    "status": {
+      "all": "Wszystkie",
+      "active": "Aktywne",
+      "completed": "Zakończone"
+    },
+    "actions": {
+      "reset": "Resetuj filtry"
+    }
+  },
   "list": {
     "title": "Lista budżetów",
-    "empty_state": "Brak budżetów",
+    "count": "Znaleziono: {{count}}",
+    "empty_state": "Brak budżetów spełniających kryteria",
     "actions": {
       "edit": "Edytuj",
       "delete": "Usuń",
@@ -37,6 +53,12 @@
     "title": {
       "add": "Nowy budżet",
       "edit": "Edytuj budżet"
+    },
+    "status": {
+      "label": "Status"
+    },
+    "date_range": {
+      "label": "Zakres dat"
     },
     "name": {
       "label": "Nazwa budżetu",
