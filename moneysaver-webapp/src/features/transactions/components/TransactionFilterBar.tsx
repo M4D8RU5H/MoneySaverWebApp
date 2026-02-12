@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useTransactionFilters } from "../hooks/useTransactionFilters";
 import { cn } from "@/lib/utils";
 import { TransactionType } from "@/api/generated/models";
-import { DateRangePreset, resolveDateRange } from "@/utils"; // Added resolveDateRange
+import { DateRangePreset, resolveDateRange } from "@/utils";
 
 // Components
 import { WalletMultiSelect } from "../../../components/common/WalletMultiSelect";

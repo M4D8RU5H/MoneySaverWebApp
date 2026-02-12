@@ -1,14 +1,27 @@
 {
-  "charts": {
-    "structure": {
-      "total_label": "Razem",
-      "expenses_title": "Struktura wydatków",
-      "income_title": "Struktura przychodów",
-      "no_data_description": "Brak danych do wyświetlenia dla wybranego okresu"
-    }
+  "tabs": {
+    "overview": "Przychody i Wydatki",
+    "structure": "Analiza Kategorii"
   },
-  "legend": {
-    "others": "Pozostałe",
-    "percentage_suffix": "% udziału"
+  "overview": {
+    "title": "Centrum Raportów",
+    "subtitle": "Szczegółowa analiza Twoich finansów w czasie i według kategorii."
+  },
+  "summary": {
+    "income": "Przychody",
+    "expense": "Wydatki",
+    "net_flow": "Bilans (Netto)"
+  },
+  "charts": {
+    "trends_title": "Zestawienie przychodów i wydatków",
+    "total_label": "Razem",
+    "structure_income": "Struktura Przychodów",
+    "structure_expense": "Struktura Wydatków",
+    "trends": {
+      "income": "Przychody",
+      "expense": "Wydatki",
+      "total_net": "Bilans całkowity",
+      "no_data_description": "Brak transakcji w wybranym okresie."
+    }
   }
 }

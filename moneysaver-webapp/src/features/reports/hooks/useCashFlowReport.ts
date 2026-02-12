@@ -1,9 +1,15 @@
 import { useGetCashFlow } from '@/api/generated/reports/reports';
-import { type GetCashFlowParams } from '@/api/generated/models';
+import { type CashFlowReportResponse } from '@/api/generated/models';
+import { type UseQueryResult } from '@tanstack/react-query';
 
 /**
- * Generic hook for fetching cash flow summary.
+ * Professional wrapper for GetCashFlow summary.
+ * Provides explicit return types to resolve Orval's generic inference issues.
  */
-export const useCashFlowReport = (params?: GetCashFlowParams) => {
-  return useGetCashFlow(params);
+export type UseCashFlowResult = UseQueryResult<CashFlowReportResponse, Error>;
+
+export const useCashFlowReport = (
+  params?: Parameters<typeof useGetCashFlow>[0]
+): UseCashFlowResult => {
+  return useGetCashFlow(params) as UseCashFlowResult;
 };

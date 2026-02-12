@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus, TrendingUp, Target } from "lucide-react";
+import { Plus, TrendingDown, Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useBudgetsOverview } from "../hooks/useBudgetsOverview";
 import { BudgetFilterBar } from "../components/BudgetFilterBar";
@@ -53,7 +53,7 @@ export const BudgetsOverview = () => {
           title={t("overview.stats.total_spent")} 
           amount={formatCurrency(totalSpent, commonCurrency)} 
           changeDescription={t("overview.stats.converted_to", { code: commonCurrency?.code })}
-          icon={TrendingUp}
+          icon={TrendingDown}
           isLoading={isLoading}
         />
       </div>

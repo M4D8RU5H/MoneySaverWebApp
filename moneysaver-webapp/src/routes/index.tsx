@@ -13,6 +13,8 @@ const TransactionsPage = lazy(() => import("@/pages/transactions/transactionsOve
 const WalletOverviewPage = lazy(() => import("@/pages/wallets/walletsOverviewPage"));
 const BudgetsPage = lazy(() => import("@/pages/budgets/budgetsOverviewPage"));
 const CategoriesPage = lazy(() => import("@/pages/categories/categoriesOverviewPage"));
+const ReportsPage = lazy(() => import("@/pages/reports/reportsOverviewPage"));
+
 const ProfilePage = lazy(() => import("@/pages/settings/profilePage"));
 const SecurityPage = lazy(() => import("@/pages/settings/securityPage"));
 
@@ -80,6 +82,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<PageLoader />}>
             <CategoriesPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "reports",
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <ReportsPage />
           </Suspense>
         ),
       },

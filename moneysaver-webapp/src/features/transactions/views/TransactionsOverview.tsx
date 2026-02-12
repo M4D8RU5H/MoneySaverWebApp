@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus, History, Banknote, Trash2, X } from "lucide-react";
+import { Plus, History, Scale, Trash2, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
@@ -101,7 +101,7 @@ export const TransactionsOverview = () => {
                   {t("transactions:overview.actions.add")}
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[500px]">
+              <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-125">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-bold">{t("transactions:form.title.add")}</DialogTitle>
                 </DialogHeader>
@@ -117,7 +117,7 @@ export const TransactionsOverview = () => {
         <StatsCard 
           title={t("transactions:overview.stats.total_amount")} 
           amount={formatCurrency(totalAmount, commonCurrency)} 
-          icon={Banknote}
+          icon={Scale}
           isLoading={isLoading}
         />
       </div>

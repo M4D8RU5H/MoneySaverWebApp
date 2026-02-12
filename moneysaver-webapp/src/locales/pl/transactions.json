@@ -8,7 +8,7 @@
       "delete": "Usuń zaznaczone"
     },
     "stats": {
-      "total_amount": "Razem",
+      "total_amount": "Bilans transakcji",
       "count": "Znaleziono transakcji",
       "in_currency": "W walucie {{code}}"
     }

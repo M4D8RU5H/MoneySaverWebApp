@@ -88,7 +88,7 @@ export const CategoryStructureChart = ({ type, params, title }: CategoryStructur
                   "text-[11px] uppercase tracking-[0.2em] font-black transition-all duration-500 ease-in-out",
                   activeItem ? "text-primary opacity-100 translate-y-0" : "text-muted-foreground opacity-70 translate-y-1"
                 )}>
-                  {activeItem ? activeItem.name : t("reports:charts.structure.total_label")}
+                  {activeItem ? activeItem.name : t("reports:charts.total_label")}
                 </span>
                 
                 <span className="text-xl sm:text-2xl font-black text-foreground tabular-nums tracking-tighter mt-0.5">
