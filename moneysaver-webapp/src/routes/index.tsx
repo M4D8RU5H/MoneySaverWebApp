@@ -14,6 +14,7 @@ const WalletOverviewPage = lazy(() => import("@/pages/wallets/walletsOverviewPag
 const BudgetsPage = lazy(() => import("@/pages/budgets/budgetsOverviewPage"));
 const CategoriesPage = lazy(() => import("@/pages/categories/categoriesOverviewPage"));
 const ProfilePage = lazy(() => import("@/pages/settings/profilePage"));
+const SecurityPage = lazy(() => import("@/pages/settings/securityPage"));
 
 const PageLoader = () => (
   <div className="h-full w-full flex items-center justify-center min-h-100">
@@ -90,6 +91,14 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
       },
+      {
+        path: "security",
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <SecurityPage />
+          </Suspense>
+        ),
+      }
     ],
   },
   {

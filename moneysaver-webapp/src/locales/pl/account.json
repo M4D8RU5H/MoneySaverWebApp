@@ -7,6 +7,7 @@
   },
   "sections": {
     "profile": "Profil użytkownika",
+    "security": "Bezpieczeństwo konta",
     "danger_zone": "Strefa niebezpieczna"
   },
   "common": {
@@ -18,7 +19,10 @@
     "email_required": "Adres email jest wymagany.",
     "email_invalid": "Niepoprawny format adresu email.",
     "type_email_to_confirm": "Wpisany adres email jest niepoprawny.",
-    "currency_invalid": "Wybrana waluta jest nieprawidłowa (wymagane 3 znaki)."
+    "currency_invalid": "Wybrana waluta jest nieprawidłowa (wymagane 3 znaki).",
+    "password_too_short": "Hasło musi mieć co najmniej 8 znaków.",
+    "confirm_password_required": "Potwierdzenie nowego hasła jest wymagane.",
+    "passwords_must_match": "Hasła nie są identyczne."
   },
   "email_update": {
     "title": "Zmiana adresu email",
@@ -30,6 +34,17 @@
     "button": "Zmień email",
     "success": "Adres email został zaktualizowany."
   },
+  "password_change": {
+    "title": "Zmiana hasła",
+    "description": "Zalecamy używanie silnego hasła, którego nie używasz w innych serwisach.",
+    "label_current": "Obecne hasło",
+    "label_new": "Nowe hasło",
+    "label_confirm": "Potwierdź nowe hasło",
+    "placeholder_current": "Wpisz obecne hasło",
+    "placeholder_new": "Wpisz nowe silne hasło",
+    "placeholder_confirm": "Wpisz ponownie nowe hasło",
+    "button": "Zaktualizuj hasło"
+  },
   "currency_update": {
     "title": "Waluta domyślna",
     "description": "Wybierz główną walutę, w której będą wyświetlane Twoje statystyki i podsumowania.",
@@ -38,7 +53,8 @@
   },
   "messages": {
     "email_update_success": "Adres email został zaktualizowany.",
-    "currency_update_success": "Domyślna waluta została zmieniona."
+    "currency_update_success": "Domyślna waluta została zmieniona.",
+    "password_change_success": "Hasło zostało pomyślnie zmienione."
   },
   "form": {
     "password": {
@@ -71,6 +87,9 @@
       "email": {
         "duplicate": "Ten adres email jest już zajęty.",
         "same_as_old": "Nowy adres email musi różnić się od obecnego."
+      },
+      "password": {
+        "same_as_old": "Nowe hasło musi być inne niż obecne."
       }
     }
   }

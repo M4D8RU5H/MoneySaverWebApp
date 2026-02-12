@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader2, Mail, Lock } from "lucide-react";
+import { useState } from "react";
+import { Loader2, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -16,6 +17,7 @@ import { useChageEmailForm } from "../../hooks/forms/useChangeEmailForm";
 
 export const ChangeEmailForm = () => {
   const { form, submit, isPending, isValid, t } = useChageEmailForm();
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <Card>
@@ -61,12 +63,19 @@ export const ChangeEmailForm = () => {
                     <div className="relative">
                       <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                       <Input 
-                        type="password" 
+                        type={showPassword ? "text" : "password"} 
                         placeholder={t("email_update.placeholder_password")} 
-                        className="pl-9"
+                        className="pl-9 pr-10"
                         autoComplete="new-password" 
                         {...field} 
                       />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-2.5 text-muted-foreground hover:text-foreground focus:outline-none"
+                      >
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
                     </div>
                   </FormControl>
                   <FormMessage />
