@@ -25,11 +25,12 @@ import type {
 
 import type {
   AuthenticationResponse,
+  ChangeDefaultCurrencyRequest,
+  ChangeEmailRequest,
+  ChangePasswordRequest,
   DeleteUserRequest,
   ErrorResponse,
   ProblemDetails,
-  UpdateEmailRequest,
-  UpdatePasswordRequest,
   UserResponse
 } from '.././models';
 
@@ -200,10 +201,10 @@ export const useDeleteAccount = <TError = ErrorType<ErrorResponse | ProblemDetai
     /**
  * Requires the current password for security verification. 
 Returns a new JWT token reflecting the updated identity.
- * @summary Updates the authenticated user's email address.
+ * @summary Changes the authenticated user's email address.
  */
-export const updateEmail = (
-    updateEmailRequest: UpdateEmailRequest,
+export const changeEmail = (
+    changeEmailRequest: ChangeEmailRequest,
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
       
@@ -211,18 +212,18 @@ export const updateEmail = (
       return axiosInstance<AuthenticationResponse>(
       {url: `/api/users/me/email`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
-      data: updateEmailRequest, signal
+      data: changeEmailRequest, signal
     },
       options);
     }
   
 
 
-export const getUpdateEmailMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateEmail>>, TError,{data: UpdateEmailRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateEmail>>, TError,{data: UpdateEmailRequest}, TContext> => {
+export const getChangeEmailMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeEmail>>, TError,{data: ChangeEmailRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof changeEmail>>, TError,{data: ChangeEmailRequest}, TContext> => {
 
-const mutationKey = ['updateEmail'];
+const mutationKey = ['changeEmail'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -232,10 +233,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateEmail>>, {data: UpdateEmailRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof changeEmail>>, {data: ChangeEmailRequest}> = (props) => {
           const {data} = props ?? {};
 
-          return  updateEmail(data,requestOptions)
+          return  changeEmail(data,requestOptions)
         }
 
 
@@ -245,28 +246,29 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type UpdateEmailMutationResult = NonNullable<Awaited<ReturnType<typeof updateEmail>>>
-    export type UpdateEmailMutationBody = UpdateEmailRequest
-    export type UpdateEmailMutationError = ErrorType<ErrorResponse | ProblemDetails>
+    export type ChangeEmailMutationResult = NonNullable<Awaited<ReturnType<typeof changeEmail>>>
+    export type ChangeEmailMutationBody = ChangeEmailRequest
+    export type ChangeEmailMutationError = ErrorType<ErrorResponse | ProblemDetails>
 
     /**
- * @summary Updates the authenticated user's email address.
+ * @summary Changes the authenticated user's email address.
  */
-export const useUpdateEmail = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateEmail>>, TError,{data: UpdateEmailRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+export const useChangeEmail = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeEmail>>, TError,{data: ChangeEmailRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof updateEmail>>,
+        Awaited<ReturnType<typeof changeEmail>>,
         TError,
-        {data: UpdateEmailRequest},
+        {data: ChangeEmailRequest},
         TContext
       > => {
-      return useMutation(getUpdateEmailMutationOptions(options), queryClient);
+      return useMutation(getChangeEmailMutationOptions(options), queryClient);
     }
     /**
+ * Requires the current password for verification. The new password must be confirmed.
  * @summary Changes the authenticated user's password.
  */
-export const updatePassword = (
-    updatePasswordRequest: UpdatePasswordRequest,
+export const changePassword = (
+    changePasswordRequest: ChangePasswordRequest,
  options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
 ) => {
       
@@ -274,18 +276,18 @@ export const updatePassword = (
       return axiosInstance<void>(
       {url: `/api/users/me/password`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
-      data: updatePasswordRequest, signal
+      data: changePasswordRequest, signal
     },
       options);
     }
   
 
 
-export const getUpdatePasswordMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePassword>>, TError,{data: UpdatePasswordRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof updatePassword>>, TError,{data: UpdatePasswordRequest}, TContext> => {
+export const getChangePasswordMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,{data: ChangePasswordRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,{data: ChangePasswordRequest}, TContext> => {
 
-const mutationKey = ['updatePassword'];
+const mutationKey = ['changePassword'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -295,10 +297,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updatePassword>>, {data: UpdatePasswordRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof changePassword>>, {data: ChangePasswordRequest}> = (props) => {
           const {data} = props ?? {};
 
-          return  updatePassword(data,requestOptions)
+          return  changePassword(data,requestOptions)
         }
 
 
@@ -308,21 +310,86 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type UpdatePasswordMutationResult = NonNullable<Awaited<ReturnType<typeof updatePassword>>>
-    export type UpdatePasswordMutationBody = UpdatePasswordRequest
-    export type UpdatePasswordMutationError = ErrorType<ErrorResponse | ProblemDetails>
+    export type ChangePasswordMutationResult = NonNullable<Awaited<ReturnType<typeof changePassword>>>
+    export type ChangePasswordMutationBody = ChangePasswordRequest
+    export type ChangePasswordMutationError = ErrorType<ErrorResponse | ProblemDetails>
 
     /**
  * @summary Changes the authenticated user's password.
  */
-export const useUpdatePassword = <TError = ErrorType<ErrorResponse | ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePassword>>, TError,{data: UpdatePasswordRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+export const useChangePassword = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,{data: ChangePasswordRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof updatePassword>>,
+        Awaited<ReturnType<typeof changePassword>>,
         TError,
-        {data: UpdatePasswordRequest},
+        {data: ChangePasswordRequest},
         TContext
       > => {
-      return useMutation(getUpdatePasswordMutationOptions(options), queryClient);
+      return useMutation(getChangePasswordMutationOptions(options), queryClient);
+    }
+    /**
+ * Changes the preferred currency used for aggregations and default views.
+The currency code must be a valid 3-letter ISO code (e.g., "USD", "PLN").
+ * @summary Changes the authenticated user's default currency.
+ */
+export const changeDefaultCurrency = (
+    changeDefaultCurrencyRequest: ChangeDefaultCurrencyRequest,
+ options?: SecondParameter<typeof axiosInstance>,signal?: AbortSignal
+) => {
+      
+      
+      return axiosInstance<void>(
+      {url: `/api/users/me/currency`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: changeDefaultCurrencyRequest, signal
+    },
+      options);
+    }
+  
+
+
+export const getChangeDefaultCurrencyMutationOptions = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeDefaultCurrency>>, TError,{data: ChangeDefaultCurrencyRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof changeDefaultCurrency>>, TError,{data: ChangeDefaultCurrencyRequest}, TContext> => {
+
+const mutationKey = ['changeDefaultCurrency'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof changeDefaultCurrency>>, {data: ChangeDefaultCurrencyRequest}> = (props) => {
+          const {data} = props ?? {};
+
+          return  changeDefaultCurrency(data,requestOptions)
+        }
+
+
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ChangeDefaultCurrencyMutationResult = NonNullable<Awaited<ReturnType<typeof changeDefaultCurrency>>>
+    export type ChangeDefaultCurrencyMutationBody = ChangeDefaultCurrencyRequest
+    export type ChangeDefaultCurrencyMutationError = ErrorType<ErrorResponse | ProblemDetails>
+
+    /**
+ * @summary Changes the authenticated user's default currency.
+ */
+export const useChangeDefaultCurrency = <TError = ErrorType<ErrorResponse | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changeDefaultCurrency>>, TError,{data: ChangeDefaultCurrencyRequest}, TContext>, request?: SecondParameter<typeof axiosInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof changeDefaultCurrency>>,
+        TError,
+        {data: ChangeDefaultCurrencyRequest},
+        TContext
+      > => {
+      return useMutation(getChangeDefaultCurrencyMutationOptions(options), queryClient);
     }
     

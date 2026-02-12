@@ -13,7 +13,7 @@ const TransactionsPage = lazy(() => import("@/pages/transactions/transactionsOve
 const WalletOverviewPage = lazy(() => import("@/pages/wallets/walletsOverviewPage"));
 const BudgetsPage = lazy(() => import("@/pages/budgets/budgetsOverviewPage"));
 const CategoriesPage = lazy(() => import("@/pages/categories/categoriesOverviewPage"));
-const SettingsPage = lazy(() => import("@/pages/settings/settingsPage"));
+const ProfilePage = lazy(() => import("@/pages/settings/profilePage"));
 
 const PageLoader = () => (
   <div className="h-full w-full flex items-center justify-center min-h-100">
@@ -83,10 +83,10 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "settings", // Dodano trasę ustawień
+        path: "profile", 
         element: (
           <Suspense fallback={<PageLoader />}>
-            <SettingsPage />
+            <ProfilePage />
           </Suspense>
         ),
       },

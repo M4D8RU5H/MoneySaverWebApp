@@ -2,9 +2,11 @@
 
 import { useTranslation } from "react-i18next";
 import { DangerZone } from "@/features/account/components/DangerZone";
-// import { UpdateEmailForm } from "@/features/account/components/forms/UpdateEmailForm";
+import { ChangeEmailForm } from "@/features/account/components/forms/ChangeEmailForm";
+import { ChangeDefaultCurrencyForm } from "../components/forms/ChangeDefaultCurrency";
 
-export const Settings = () => {
+
+export const Profile = () => {
   const { t } = useTranslation("account");
 
   return (
@@ -21,18 +23,19 @@ export const Settings = () => {
         {/* Section: Account Profile */}
         <section className="space-y-4">
           <h2 className="text-xl font-semibold tracking-tight">
-            {t("sections.profile", "Profil użytkownika")}
+            {t("sections.profile", "User Profile")}
           </h2>
-          {/* Placeholder na formularz zmiany maila i danych podstawowych */}
-          <div className="p-12 border rounded-xl border-dashed bg-muted/30 text-center text-muted-foreground">
-             {t("placeholders.email_form", "Formularz zmiany maila i preferencji (TODO)")}
+          
+          <div className="grid gap-6">
+            <ChangeEmailForm />
+            <ChangeDefaultCurrencyForm />
           </div>
         </section>
 
         {/* Section: Danger Zone */}
         <section className="space-y-4">
           <h2 className="text-xl font-semibold tracking-tight text-destructive">
-            {t("sections.danger_zone", "Strefa niebezpieczna")}
+            {t("sections.danger_zone", "Danger Zone")}
           </h2>
           <DangerZone />
         </section>

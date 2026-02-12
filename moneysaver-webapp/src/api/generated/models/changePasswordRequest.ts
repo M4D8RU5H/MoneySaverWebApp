@@ -9,7 +9,7 @@
  * Represents a request to update the user's account password.
 Requires current password confirmation and dual-entry of the new password.
  */
-export interface UpdatePasswordRequest {
+export interface ChangePasswordRequest {
   /**
    * The user's existing password for identity verification.
 Used as a security factor before allowing credential changes.
@@ -23,7 +23,7 @@ Used as a security factor before allowing credential changes.
   newPassword: string;
   /**
    * A confirmation field to ensure the new password was typed correctly.
-Must match MoneySaver.Contracts.Users.UpdatePasswordRequest.NewPassword.
+Must match MoneySaver.Contracts.Users.ChangePasswordRequest.NewPassword.
    * @minLength 1
    */
   confirmNewPassword: string;

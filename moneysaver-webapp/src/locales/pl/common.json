@@ -54,7 +54,7 @@
   "nav": {
     "groups": {
       "menu": "Menu",
-      "settings": "Ustawienia"
+      "profile": "Profil użytkownika"
     },
     "items": {
       "dashboard": "Panel główny",
@@ -62,7 +62,7 @@
       "wallets": "Portfele",
       "budgets": "Budżety",
       "categories": "Kategorie",
-      "settings": "Preferencje",
+      "profile": "Profil użytkownika",
       "security": "Bezpieczeństwo"
     }
   }

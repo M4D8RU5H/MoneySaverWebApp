@@ -61,6 +61,7 @@
     "Expense": "Wydatek"
   },
   "errors": {
+    "default": "Wystąpił błąd. Spróbuj ponownie później.",
     "transaction_category": {
       "id": {
         "invalid_format": "Nieprawidłowy format identyfikatora kategorii.",

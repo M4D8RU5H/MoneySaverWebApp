@@ -9,7 +9,7 @@
  * Represents a request to change the user's account email address.
 Requires current password confirmation for security purposes.
  */
-export interface UpdateEmailRequest {
+export interface ChangeEmailRequest {
   /**
    * The new email address to be associated with the account.
 Must be a valid email format.

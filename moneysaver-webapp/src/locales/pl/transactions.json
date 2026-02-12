@@ -76,6 +76,7 @@
     }
   },
   "errors": {
+    "default": "Wystąpił błąd. Spróbuj ponownie później.",
     "transaction": {
       "id": {
         "invalid_format": "Nieprawidłowy format identyfikatora transakcji.",

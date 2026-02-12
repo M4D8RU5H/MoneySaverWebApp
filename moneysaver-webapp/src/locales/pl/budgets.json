@@ -94,6 +94,7 @@
     }
   },
   "errors": {
+    "default": "Wystąpił błąd. Spróbuj ponownie później.",
     "budget": {
       "id": {
         "invalid_format": "Identyfikator budżetu ma nieprawidłowy format.",

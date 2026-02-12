@@ -18,7 +18,7 @@ const NAVIGATION_GROUPS = [
   {
     id: "settings",
     items: [
-      { icon: Settings, id: "settings", path: "/settings" },
+      { icon: Settings, id: "profile", path: "/profile" },
       { icon: ShieldCheck, id: "security", path: "/security" },
     ]
   }

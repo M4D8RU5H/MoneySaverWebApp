@@ -75,6 +75,7 @@
     }
   },
   "errors": {
+    "default": "Wystąpił błąd. Spróbuj ponownie później.",
     "wallet": {
       "id": {
         "invalid_format": "Identyfikator portfela ma nieprawidłowy format.",

@@ -1,30 +1,27 @@
 import { type TFunction, type i18n } from 'i18next';
-// DODANO: ErrorResponse do importów
-import type { ProblemDetails, ErrorItem, ErrorResponse } from '@/api/generated/models';
+import type { ErrorResponse } from '@/api/generated/models';
 import { resolveErrorNamespace } from './errorMapping';
 
 export const resolveApiErrorDescription = (
-  errorItem: ProblemDetails | ErrorItem | undefined,
+  errorCode: string | undefined | null,
+  description: string | undefined | null,
   t: TFunction,
-  i18nInstance: i18n,
-  fallbackDetail?: string
+  i18nInstance: i18n
 ): string => {
-  const rawCode = errorItem?.code as string | undefined;
-  const description = (errorItem?.description as string) || fallbackDetail;
+  if (errorCode) {
+    const code = errorCode.toLowerCase();
+    const errorKey = `errors.${code}`;
 
-  if (rawCode) {
-    const errorCode = rawCode.toLowerCase();
-    const ns = resolveErrorNamespace(errorCode);
-    const translationKey = `${ns}:errors.${errorCode}`;
+    const localTranslation = t(errorKey);
+    if (localTranslation && localTranslation !== errorKey) {
+      return localTranslation;
+    }
 
-    if (i18nInstance.exists(translationKey)) {
-      const match = description?.match(/'([^']+)'/);
-      const details = match ? match[1] : description;
+    const ns = resolveErrorNamespace(code);
+    const globalKey = `${ns}:${errorKey}`;
 
-      return t(translationKey, { 
-        details: details, 
-        defaultValue: description 
-      });
+    if (i18nInstance.exists(globalKey)) {
+      return i18nInstance.t(globalKey, { defaultValue: description ?? undefined });
     }
   }
 
@@ -37,11 +34,16 @@ export const getErrorMessage = (
   i18nInstance: i18n
 ): string => {
   const apiData = (error as any)?.response?.data as ErrorResponse | undefined;
-  
-  return resolveApiErrorDescription(
-    apiData?.errors?.[0], 
-    t, 
-    i18nInstance, 
-    apiData?.detail ?? undefined
-  );
+
+  if (apiData?.errors && apiData.errors.length > 0) {
+    const firstError = apiData.errors[0];
+    return resolveApiErrorDescription(
+      firstError.code,
+      firstError.description,
+      t,
+      i18nInstance
+    );
+  }
+
+  return apiData?.detail || t('common:errors.unknown');
 };

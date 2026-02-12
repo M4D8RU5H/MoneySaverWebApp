@@ -21,9 +21,9 @@ Must be a valid email format.
    */
   password: string;
   /**
-   * The ISO 4217 three-letter currency code associated 
-with the user's primary wallet.
-   * @minLength 1
+   * The 3-letter ISO 4217 currency code to be set as default.
+   * @minLength 3
+   * @maxLength 3
    * @pattern ^[A-Z]{3}$
    */
   currencyCode: string;

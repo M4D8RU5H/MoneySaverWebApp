@@ -5,12 +5,40 @@
     "general": "Ogólne",
     "security": "Bezpieczeństwo"
   },
+  "sections": {
+    "profile": "Profil użytkownika",
+    "danger_zone": "Strefa niebezpieczna"
+  },
   "common": {
-    "cancel": "Anuluj"
+    "cancel": "Anuluj",
+    "save": "Zapisz zmiany"
   },
   "validation": {
     "password_required": "Hasło jest wymagane do potwierdzenia.",
-    "type_email_to_confirm": "Wpisany adres email jest niepoprawny."
+    "email_required": "Adres email jest wymagany.",
+    "email_invalid": "Niepoprawny format adresu email.",
+    "type_email_to_confirm": "Wpisany adres email jest niepoprawny.",
+    "currency_invalid": "Wybrana waluta jest nieprawidłowa (wymagane 3 znaki)."
+  },
+  "email_update": {
+    "title": "Zmiana adresu email",
+    "description": "Zaktualizuj swój adres email. Ze względów bezpieczeństwa wymagane jest podanie obecnego hasła.",
+    "label_new_email": "Nowy adres email",
+    "label_password": "Obecne hasło",
+    "placeholder_email": "nowy@email.com",
+    "placeholder_password": "Twoje obecne hasło",
+    "button": "Zmień email",
+    "success": "Adres email został zaktualizowany."
+  },
+  "currency_update": {
+    "title": "Waluta domyślna",
+    "description": "Wybierz główną walutę, w której będą wyświetlane Twoje statystyki i podsumowania.",
+    "label_currency": "Wybierz walutę",
+    "current_hint": "Obecnie używasz"
+  },
+  "messages": {
+    "email_update_success": "Adres email został zaktualizowany.",
+    "currency_update_success": "Domyślna waluta została zmieniona."
   },
   "form": {
     "password": {
@@ -33,5 +61,17 @@
     "warning_title": "Jesteś pewien?",
     "warning_text": "To działanie jest ostateczne. Stracisz dostęp do wszystkich swoich zasobów finansowych w aplikacji.",
     "confirm_button": "Tak, usuń trwale"
+  },
+  "errors": {
+    "default": "Wystąpił błąd. Spróbuj ponownie później.",
+    "user": {
+      "auth": {
+        "invalid_credentials": "Podane hasło jest nieprawidłowe."
+      },
+      "email": {
+        "duplicate": "Ten adres email jest już zajęty.",
+        "same_as_old": "Nowy adres email musi różnić się od obecnego."
+      }
+    }
   }
 }

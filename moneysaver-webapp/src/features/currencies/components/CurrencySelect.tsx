@@ -35,7 +35,6 @@ export const CurrencySelect = ({
 
   useEffect(() => {
     if (!isLoading && currencies.length > 0 && !value) {
-      // Find PLN or fallback to the first available currency
       const defaultCurrency = currencies.find(c => c.code === "PLN") || currencies[0];
       
       if (defaultCurrency?.code) {
@@ -45,7 +44,6 @@ export const CurrencySelect = ({
   }, [isLoading, currencies, value, onChange]);
 
   if (isLoading) {
-    // Match the skeleton height to the trigger via className if provided
     return <Skeleton className={cn("h-16 w-full rounded-md", className)} />;
   }
 
@@ -53,9 +51,9 @@ export const CurrencySelect = ({
     <Select value={value} onValueChange={onChange} disabled={disabled}>
       <SelectTrigger 
         className={cn(
-          "h-16", // Default height
+          "h-16", 
           error && "border-destructive ring-destructive",
-          className // Allow overrides from props
+          className 
         )}
       >
         <SelectValue placeholder={placeholder || "Select currency"} />
