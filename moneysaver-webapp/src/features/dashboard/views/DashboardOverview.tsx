@@ -10,45 +10,48 @@ import {
   Settings2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
+// UI Components
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { StatsCard } from "@/components/ui/statscard";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
+// Feature Components
 import { AddTransactionForm } from "@/features/transactions/components/forms/AddTransactionForm";
 import { UpdateTransactionForm } from "@/features/transactions/components/forms/UpdateTransactionForm"; 
 import { TransactionList } from "@/features/transactions/components/list/TransactionList";
 import { TransactionFilterBar } from "@/features/transactions/components/TransactionFilterBar";
-import { useDashboardOverview } from "../hooks/useDashboardOverview";
 import { CategoryStructureChart } from "@/features/reports/components/CategoryStructureChart";
+
+// Hooks
+import { useDashboardOverview } from "../hooks/useDashboardOverview";
 
 export const DashboardOverview = () => {
   const { t } = useTranslation(["dashboard", "transactions", "common", "reports"]);
+  
   const {
+    // Data
     balance,
     cashFlow,
     budget,
     transactions,
-    isDialogOpen,
-    setIsDialogOpen,
     isLoading,
     isTransactionsLoading,
+    
+    // Charts & Labels
     chartType,
     chartTitle,
+    chartParams,
     reportDateLabel,
     recentDateLabel,
-    chartParams,
+    
+    // UI State & Actions
+    isDialogOpen,
+    setIsDialogOpen,
+    handleAddSuccess, // Teraz TypeScript nie powinien zgłaszać błędu
+    
     editingParams,
     setEditingParams,
     handleEdit,
@@ -83,7 +86,7 @@ export const DashboardOverview = () => {
                   {t("transactions:form.title.add")}
                 </DialogTitle>
               </DialogHeader>
-              <AddTransactionForm onSuccess={() => setIsDialogOpen(false)} />
+              <AddTransactionForm onSuccess={handleAddSuccess} />
             </DialogContent>
           </Dialog>
         </div>
@@ -131,7 +134,7 @@ export const DashboardOverview = () => {
 
       <div className="grid flex-1 gap-6 px-1 pb-4 min-h-0 lg:grid-cols-7">
         
-        {/* --- CHART --- */}
+        {/* --- CHART SECTION --- */}
         <Card className="col-span-1 flex flex-col overflow-hidden border-none bg-card/50 shadow-sm min-h-0 lg:col-span-4">
           <CardHeader className="flex shrink-0 flex-row items-center justify-between py-3">
             <div className="space-y-0.5">
@@ -162,8 +165,8 @@ export const DashboardOverview = () => {
                 />
               </PopoverContent>
             </Popover>
-
           </CardHeader>
+          
           <CardContent className="flex-1 min-h-0">
             <CategoryStructureChart
               key={`chart-${chartType}-${chartParams.fromDate}-${chartParams.toDate}`}
@@ -207,16 +210,16 @@ export const DashboardOverview = () => {
                 />
               </PopoverContent>
             </Popover>
-
           </CardHeader>
+
           <CardContent className="flex-none overflow-y-visible px-4 pb-4 min-h-0 scrollbar-thin lg:flex-1 lg:overflow-y-auto">
             <div className="flex flex-col">
-              {/* Passing onEdit handler */}
               <TransactionList 
                 transactions={transactions} 
                 isLoading={isTransactionsLoading} 
                 onEdit={handleEdit} 
               />
+              
               {!isTransactionsLoading && transactions.length > 0 && (
                 <Button
                   variant="ghost"
@@ -231,7 +234,7 @@ export const DashboardOverview = () => {
         </Card>
       </div>
 
-      {/* --- EDIT TRANSACTION DIALOG --- */}
+      {/* --- EDIT DIALOG --- */}
       <Dialog 
         open={!!editingParams} 
         onOpenChange={(open) => !open && setEditingParams(null)}

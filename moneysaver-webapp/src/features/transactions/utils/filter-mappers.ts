@@ -18,9 +18,16 @@ const clean = <T extends Record<string, any>>(obj: T): T => {
 /* Mapper for /transactions */
 export const mapToGlobalParams = (f: UnifiedTransactionFilters): GetTransactionsParams => 
   clean({
-    ...f,
+    walletIds: f.walletIds, 
+    budgetIds: f.budgetIds,
+    categoryIds: f.categoryIds,
+    transactionType: f.transactionType,
+    minAmount: f.minAmount,
+    maxAmount: f.maxAmount,
     fromDate: f.fromDate,
-    toDate: f.toDate
+    toDate: f.toDate,
+    pageNumber: f.pageNumber,
+    pageSize: f.pageSize
   });
 
 /* Mapper for /wallets/{id}/transactions */
