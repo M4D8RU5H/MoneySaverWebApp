@@ -11,9 +11,16 @@ interface WalletListProps {
   isLoading: boolean;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
+  onView: (id: string) => void; // Dodany prop dla nawigacji do szczegółów
 }
 
-export const WalletList = ({ wallets, isLoading, onEdit, onDelete }: WalletListProps) => {
+export const WalletList = ({ 
+  wallets, 
+  isLoading, 
+  onEdit, 
+  onDelete, 
+  onView 
+}: WalletListProps) => {
   const { t } = useTranslation("wallets");
 
   if (isLoading) return <WalletsListSkeleton />;
@@ -32,6 +39,9 @@ export const WalletList = ({ wallets, isLoading, onEdit, onDelete }: WalletListP
         <WalletItem 
           key={wallet.walletId} 
           wallet={wallet} 
+          // Przekazujemy funkcję onView, którą WalletItem powinien 
+          // wywołać np. przy kliknięciu w kontener karty
+          onView={() => onView(wallet.walletId!)}
           onEdit={() => onEdit(wallet.walletId!)}
           onDelete={() => onDelete(wallet.walletId!)}
         />

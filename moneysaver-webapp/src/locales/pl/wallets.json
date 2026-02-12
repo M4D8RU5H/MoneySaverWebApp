@@ -15,6 +15,13 @@
       "total_visibility": "Widoczność całkowita"
     }
   },
+  "details": {
+    "back_to_list": "Powrót do listy",
+    "sub_title": "Szczegóły i historia operacji",
+    "balance_label": "Saldo",
+    "initial_balance": "Saldo początkowe",
+    "current_balance": "Saldo obecne"
+  },
   "list": {
     "title": "Lista portfeli",
     "add_new": "Dodaj portfel",
@@ -22,14 +29,14 @@
     "error_loading": "Wystąpił błąd podczas ładowania listy portfeli.",
     "actions": {
       "edit": "Edytuj portfel",
-      "delete": "Usuń",
-      "delete_confirm": {
-        "title": "Czy na pewno chcesz usunąć ten portfel?",
-        "description": "Tej operacji nie możesz cofnąć. Portfel zostanie trwale usunięty wraz z całą historią transakcji.",
-        "confirm": "Usuń",
-        "cancel": "Anuluj"
-      }
+      "delete": "Usuń"
     }
+  },
+  "delete_confirm": {
+    "title": "Czy na pewno chcesz usunąć ten portfel?",
+    "description": "Tej operacji nie możesz cofnąć. Portfel \"{{name}}\" zostanie trwale usunięty wraz z całą historią transakcji.",
+    "confirm": "Usuń",
+    "cancel": "Anuluj"
   },
   "messages": {
     "delete_success": "Portfel został usunięty.",

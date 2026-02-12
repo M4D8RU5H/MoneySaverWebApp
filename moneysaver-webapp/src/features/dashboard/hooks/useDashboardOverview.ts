@@ -33,6 +33,7 @@ export const useDashboardOverview = () => {
 
   // 1. Initialize default filters
   useEffect(() => {
+    // Default for Report Chart
     if (!reportFilters.range && !reportFilters.dateMode && !reportFilters.fromDate) {
       setReportFilters({
         dateMode: "presets",
@@ -43,6 +44,7 @@ export const useDashboardOverview = () => {
       });
     }
 
+    // Default for Recent Transactions List
     if (!recentFilters.range && !recentFilters.dateMode && !recentFilters.fromDate) {
       setRecentFilters({
         dateMode: "presets",
@@ -53,13 +55,13 @@ export const useDashboardOverview = () => {
     }
   }, [reportFilters, recentFilters, defaultDates, setReportFilters, setRecentFilters]);
 
-  // 2. Prepare API Params
+  // 2. Prepare API Params (Memoized)
   const recentTransactionsParams = useMemo(() => {
     const mapped = mapToGlobalParams(recentFilters);
     return {
       ...mapped,
       pageNumber: 1,
-      pageSize: 50,
+      pageSize: 50, 
       fromDate: mapped.fromDate || defaultDates.fromDate,
       toDate: mapped.toDate || defaultDates.toDate,
     };
@@ -68,7 +70,7 @@ export const useDashboardOverview = () => {
   const chartParams = useMemo(() => ({
     fromDate: reportFilters.fromDate || defaultDates.fromDate,
     toDate: reportFilters.toDate || defaultDates.toDate,
-    walletIds: reportFilters.walletIds,
+    walletIds: reportFilters.walletIds, 
   }), [reportFilters, defaultDates]);
 
   // 3. Data Fetching
@@ -76,11 +78,7 @@ export const useDashboardOverview = () => {
   const { stats: cashFlow, isLoading: isCashFlowLoading } = useCurrentMonthCashFlowStats();
   const { stats: budget, isLoading: isBudgetsLoading } = useActiveBudgetStats();
 
-  const { 
-    data: transactionsData, 
-    isLoading: isTransactionsLoading, 
-    refetch: refetchTransactions 
-  } = useTransactions(recentTransactionsParams);
+  const { data: transactionsData, isLoading: isTransactionsLoading, refetch: refetchTransactions } = useTransactions(recentTransactionsParams);
 
   // --- Helpers ---
   const getDateLabel = useCallback((f: typeof reportFilters) => {
@@ -90,6 +88,7 @@ export const useDashboardOverview = () => {
     if (f.range) {
       const translationKey = f.range.toLowerCase();
       const translation = t(`common:date_ranges.${translationKey}`);
+      // Fallback if translation key is missing or same as key
       return translation.includes("date_ranges.") ? f.range : translation;
     }
     return f.fromDate && f.toDate
@@ -111,10 +110,8 @@ export const useDashboardOverview = () => {
   const handleEditSuccess = () => {
     setEditingParams(null);
     refetchTransactions();
-    // Tutaj można dodać odświeżanie statystyk (balance/cashflow) jeśli React Query nie zrobi tego automatycznie
   };
 
-  // NAPRAWA BŁĘDU: Funkcja musi być zdefiniowana i zwrócona
   const handleAddSuccess = () => {
     setIsDialogOpen(false);
     refetchTransactions();
@@ -141,7 +138,7 @@ export const useDashboardOverview = () => {
     // UI Actions
     isDialogOpen,
     setIsDialogOpen,
-    handleAddSuccess, // <-- Teraz jest poprawnie zwracana
+    handleAddSuccess,
     
     // Edit Actions
     editingParams,

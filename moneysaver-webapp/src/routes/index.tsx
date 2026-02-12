@@ -11,6 +11,7 @@ const RegisterPage = lazy(() => import("@/pages/auth/registerPage"));
 const DashboardOverviewPage = lazy(() => import("@/pages/dashboard/dashboardOverviewPage"));
 const TransactionsPage = lazy(() => import("@/pages/transactions/transactionsOverviewPage"));
 const WalletOverviewPage = lazy(() => import("@/pages/wallets/walletsOverviewPage"));
+const WalletDetailsPage = lazy(() => import("@/pages/wallets/walletDetailsPage")); 
 const BudgetsPage = lazy(() => import("@/pages/budgets/budgetsOverviewPage"));
 const CategoriesPage = lazy(() => import("@/pages/categories/categoriesOverviewPage"));
 const ReportsPage = lazy(() => import("@/pages/reports/reportsOverviewPage"));
@@ -63,11 +64,25 @@ export const router = createBrowserRouter([
       },
       {
         path: "wallets",
-        element: (
-          <Suspense fallback={<PageLoader />}>
-            <WalletOverviewPage />
-          </Suspense>
-        ),
+        children: [
+          {
+            index: true,
+            element: (
+              <Suspense fallback={<PageLoader />}>
+                <WalletOverviewPage />
+              </Suspense>
+            ),
+          },
+          // Ścieżka dla szczegółów portfela: /wallets/some-id
+          {
+            path: ":walletId",
+            element: (
+              <Suspense fallback={<PageLoader />}>
+                <WalletDetailsPage />
+              </Suspense>
+            ),
+          },
+        ]
       },
       {
         path: "budgets",

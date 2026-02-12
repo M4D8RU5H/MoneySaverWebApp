@@ -2,6 +2,7 @@
 
 import { Plus, Wallet, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom"; // 1. Import useNavigate
 
 import { useWalletsOverview } from "../hooks/useWalletsOverview";
 import { WalletList } from "../components/list/WalletList";
@@ -14,6 +15,7 @@ import { formatCurrency } from "@/utils";
 
 export const WalletsOverview = () => {
   const { t } = useTranslation("wallets");
+  const navigate = useNavigate(); // 2. Inicjalizacja hooka nawigacji
   
   const {
     // Data
@@ -28,6 +30,11 @@ export const WalletsOverview = () => {
     // Actions
     handleDelete
   } = useWalletsOverview();
+
+  // 3. Funkcja przekierowująca
+  const handleWalletClick = (walletId: string) => {
+    navigate(`/wallets/${walletId}`);
+  };
 
   return (
     <div className="space-y-6 lg:space-y-8">
@@ -93,6 +100,7 @@ export const WalletsOverview = () => {
           isLoading={isLoading}
           onEdit={(id) => setEditingWalletId(id)}
           onDelete={(id) => handleDelete(id)}
+          onView={handleWalletClick} // 4. Przekazanie funkcji do listy
         />
       </div>
 

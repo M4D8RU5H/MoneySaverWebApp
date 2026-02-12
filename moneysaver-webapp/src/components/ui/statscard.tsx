@@ -11,6 +11,7 @@ interface StatsCardProps {
   trend?: 'up' | 'down' | 'neutral';
   icon: LucideIcon;
   isLoading?: boolean;
+  className?: string; // DODAŁEM TEN PROP
 }
 
 export const StatsCard = ({ 
@@ -21,11 +22,12 @@ export const StatsCard = ({
   icon: Icon, 
   trend, 
   isLoading,
+  className, // ODBIERAMY GO
 }: StatsCardProps) => {
-  if (isLoading) return <StatsCardSkeleton />;
+  if (isLoading) return <StatsCardSkeleton className={className} />;
 
   return (
-    <Card className="border-none shadow-sm bg-card/50 overflow-hidden">
+    <Card className={cn("border-none shadow-sm bg-card/50 overflow-hidden", className)}> {/* ŁĄCZYMY KLASY */}
       <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
         <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
         <div className="p-2 bg-primary/10 rounded-lg">
@@ -60,8 +62,9 @@ export const StatsCard = ({
   );
 };
 
-const StatsCardSkeleton = () => (
-  <Card className="border-none shadow-sm bg-card/50">
+// Dodajemy className również do skeletona, żeby layout się nie rozjeżdżał przy ładowaniu
+const StatsCardSkeleton = ({ className }: { className?: string }) => (
+  <Card className={cn("border-none shadow-sm bg-card/50", className)}>
     <CardHeader className="flex flex-row items-center justify-between pb-2">
       <Skeleton className="h-4 w-24" />
       <Skeleton className="size-8 rounded-lg" />

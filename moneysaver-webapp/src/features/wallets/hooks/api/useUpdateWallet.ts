@@ -2,17 +2,27 @@
 
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { useUpdateWallet as useOrvalUpdateWallet } from "@/api/generated/wallets/wallets";
+import { useQueryClient } from "@tanstack/react-query";
+import { 
+  useUpdateWallet as useOrvalUpdateWallet, 
+  getGetWalletQueryKey 
+} from "@/api/generated/wallets/wallets";
 import { useInvalidateFinancialData } from "@/features/common/hooks/useInvalidateFinancialData";
 
 export const useUpdateWallet = () => {
   const { t } = useTranslation("wallets");
-  const invalidate = useInvalidateFinancialData();
+  const queryClient = useQueryClient();
+  const invalidateFinancialData = useInvalidateFinancialData();
 
   return useOrvalUpdateWallet({
     mutation: {
-      onSuccess: async () => {
-        await invalidate();
+      onSuccess: async (data, variables) => {
+        await invalidateFinancialData();
+
+        await queryClient.invalidateQueries({
+          queryKey: getGetWalletQueryKey(variables.id),
+        });
+
         toast.success(t("messages.update_success"));
       },
       onError: () => {

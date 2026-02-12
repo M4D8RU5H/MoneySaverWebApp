@@ -1,149 +1,140 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from "react";
-import { useTranslation } from "react-i18next";
-
-// Hooks
-import { useTotalBalanceStats } from "@/features/wallets/hooks/api/useTotalBalanceStats";
-import { useCurrentMonthCashFlowStats } from "@/features/reports/hooks/useCurrentMonthCashFlowStats";
-import { useActiveBudgetStats } from "@/features/budgets/hooks/api/useActiveBudgetStats";
-import { useTransactions } from "@/features/transactions/hooks/api/useTransactions";
-import { useTransactionFilters } from "@/features/transactions/hooks/useTransactionFilters";
-
-// Utils & Types
+import { useState, useMemo, useEffect } from "react";
+import { useTransactions } from "./api/useTransactions"; // Używamy globalnego hooka
+import { useTransactionFilters } from "./useTransactionFilters";
 import { resolveDateRange, DateRangePreset } from "@/utils";
-import { mapToGlobalParams } from "@/features/transactions/utils/filter-mappers";
-import { TransactionType } from "@/api/generated/models";
+import { useRemoveTransactions } from "./api/useRemoveTransactions"; // Zakładam, że ten hook istnieje
+import { mapToGlobalParams } from "../utils/filter-mappers"; // IMPORTUJEMY MAPER
 
-export const useDashboardOverview = () => {
-  const { t } = useTranslation(["common", "dashboard"]);
-  
-  // --- UI State ---
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+export const useTransactionsOverview = () => {
+  // --- UI State (Modals) ---
+  const [isAddOpen, setIsAddOpen] = useState(false);
   const [editingParams, setEditingParams] = useState<{ 
     transactionId: string; 
     walletId: string 
   } | null>(null);
 
-  // --- Filters ---
-  const { filters: reportFilters, setFilters: setReportFilters } = useTransactionFilters("report");
-  const { filters: recentFilters, setFilters: setRecentFilters } = useTransactionFilters("recent");
+  // --- Filtering & Selection ---
+  const { filters, setFilters } = useTransactionFilters("overview");
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  
+  const handleClearSelection = () => {
+    setSelectedIds([]);
+  };
+
+  const { mutate: removeTransactions, isPending: isDeleting } = useRemoveTransactions({
+    onSuccess: handleClearSelection
+  });
 
   const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
 
-  // 1. Initialize default filters
+  // 1. Set default filters in URL if none exist (UX: User sees defaults in URL)
   useEffect(() => {
-    // Default for Report Chart
-    if (!reportFilters.range && !reportFilters.dateMode && !reportFilters.fromDate) {
-      setReportFilters({
-        dateMode: "presets",
-        range: DateRangePreset.Last30Days,
-        fromDate: defaultDates.fromDate,
-        toDate: defaultDates.toDate,
-        transactionType: TransactionType.Expense,
-      });
+    if (!filters.fromDate && !filters.toDate && !filters.range) {
+        setFilters({
+            dateMode: 'presets',
+            range: DateRangePreset.Last30Days.toLowerCase(),
+            fromDate: defaultDates.fromDate,
+            toDate: defaultDates.toDate,
+            pageNumber: 1,
+            pageSize: 50
+        });
     }
+  }, [filters.fromDate, filters.toDate, filters.range, defaultDates, setFilters]);
 
-    // Default for Recent Transactions List
-    if (!recentFilters.range && !recentFilters.dateMode && !recentFilters.fromDate) {
-      setRecentFilters({
-        dateMode: "presets",
-        range: DateRangePreset.Last30Days,
-        fromDate: defaultDates.fromDate,
-        toDate: defaultDates.toDate,
-      });
-    }
-  }, [reportFilters, recentFilters, defaultDates, setReportFilters, setRecentFilters]);
+  // 2. Prepare API Params using Mapper (BEST PRACTICE)
+  const apiParams = useMemo(() => {
+    const mapped = mapToGlobalParams(filters);
 
-  // 2. Prepare API Params (Memoized)
-  const recentTransactionsParams = useMemo(() => {
-    const mapped = mapToGlobalParams(recentFilters);
     return {
       ...mapped,
-      pageNumber: 1,
-      pageSize: 50, 
+      pageNumber: mapped.pageNumber || 1,
+      pageSize: mapped.pageSize || 50,
       fromDate: mapped.fromDate || defaultDates.fromDate,
       toDate: mapped.toDate || defaultDates.toDate,
     };
-  }, [recentFilters, defaultDates]);
+  }, [filters, defaultDates]);
 
-  const chartParams = useMemo(() => ({
-    fromDate: reportFilters.fromDate || defaultDates.fromDate,
-    toDate: reportFilters.toDate || defaultDates.toDate,
-    walletIds: reportFilters.walletIds, 
-  }), [reportFilters, defaultDates]);
+  // 3. Fetch Transactions Data
+  const { data, isLoading, isPlaceholderData, refetch } = useTransactions(apiParams);
 
-  // 3. Data Fetching
-  const { stats: balance, isLoading: isBalanceLoading } = useTotalBalanceStats();
-  const { stats: cashFlow, isLoading: isCashFlowLoading } = useCurrentMonthCashFlowStats();
-  const { stats: budget, isLoading: isBudgetsLoading } = useActiveBudgetStats();
+  const transactions = data?.transactions?? [];
 
-  const { data: transactionsData, isLoading: isTransactionsLoading, refetch: refetchTransactions } = useTransactions(recentTransactionsParams);
+  // --- Action Handlers ---
 
-  // --- Helpers ---
-  const getDateLabel = useCallback((f: typeof reportFilters) => {
-    if (f.dateMode === "month" && f.fromDate) {
-      return new Date(f.fromDate).toLocaleDateString(undefined, { month: "long", year: "numeric" });
-    }
-    if (f.range) {
-      const translationKey = f.range.toLowerCase();
-      const translation = t(`common:date_ranges.${translationKey}`);
-      // Fallback if translation key is missing or same as key
-      return translation.includes("date_ranges.") ? f.range : translation;
-    }
-    return f.fromDate && f.toDate
-      ? `${f.fromDate} - ${f.toDate}`
-      : t("common:date_ranges.last30days");
-  }, [t]);
+  const handleToggleSelection = (transactionId: string) => {
+    setSelectedIds((prev) => 
+      prev.includes(transactionId) 
+        ? prev.filter(id => id !== transactionId) 
+        : [...prev, transactionId]
+    );
+  };
 
-  const chartTitle = useMemo(() => {
-    return reportFilters.transactionType === TransactionType.Income
-      ? t("dashboard:charts.structure.income_title")
-      : t("dashboard:charts.structure.expense_title");
-  }, [reportFilters.transactionType, t]);
+  const handleBulkDelete = () => {
+    if (selectedIds.length === 0) return;
 
-  // --- Actions ---
+    const transactionsToDelete = transactions
+      .filter((t) => t.transactionId && t.walletId && selectedIds.includes(t.transactionId))
+      .map((t) => ({
+        transactionId: t.transactionId as string,
+        walletId: t.walletId as string
+      }));
+
+    if (transactionsToDelete.length === 0) return;
+    removeTransactions(transactionsToDelete);
+  };
+
+  const handlePageChange = (newPage: number) => {
+    setFilters({ pageNumber: newPage });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleEdit = (params: { transactionId: string; walletId: string }) => {
     setEditingParams(params);
   };
 
-  const handleEditSuccess = () => {
-    setEditingParams(null);
-    refetchTransactions();
+  const handleAddSuccess = () => {
+    setIsAddOpen(false);
+    refetch(); 
   };
 
-  const handleAddSuccess = () => {
-    setIsDialogOpen(false);
-    refetchTransactions();
+  const handleEditSuccess = () => {
+    setEditingParams(null);
+    refetch();
   };
 
   return {
-    // Data
-    balance,
-    cashFlow,
-    budget,
-    transactions: transactionsData?.transactions ?? [],
+    // List & Data
+    transactions,
+    totalAmount: data?.totalAmountInCommonCurrency ?? 0, // Dostosuj do nazwy pola z API
+    commonCurrency: data?.commonCurrency,
     
-    // Loading States
-    isLoading: isBalanceLoading || isCashFlowLoading || isBudgetsLoading,
-    isTransactionsLoading,
+    // Pagination & Meta
+    isLoading,
+    isPlaceholderData, 
+    pageNumber: data?.pageNumber ?? 1,
+    totalPages: data?.totalPages ?? 1,
+    totalCount: data?.totalCount ?? 0,
+    hasNextPage: data?.hasNextPage ?? false,
+    hasPreviousPage: data?.hasPreviousPage ?? false,
 
-    // Chart Props
-    chartType: reportFilters.transactionType ?? TransactionType.Expense,
-    chartTitle,
-    chartParams,
-    reportDateLabel: getDateLabel(reportFilters),
-    recentDateLabel: getDateLabel(recentFilters),
-    
     // UI Actions
-    isDialogOpen,
-    setIsDialogOpen,
-    handleAddSuccess,
-    
-    // Edit Actions
+    isAddOpen,
+    setIsAddOpen,
     editingParams,
     setEditingParams,
     handleEdit,
+    handleAddSuccess,
     handleEditSuccess,
+    onPageChange: handlePageChange,
+
+    // Selection Actions
+    selectedIds,
+    isSelectionMode: selectedIds.length > 0,
+    handleToggleSelection,
+    handleClearSelection,
+    handleBulkDelete,
+    isDeleting, 
   };
 };
