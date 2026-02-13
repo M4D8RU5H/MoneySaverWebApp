@@ -2,7 +2,7 @@
 
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import LoginPage from "@/pages/auth/loginPage"; 
+import LoginPage from "@/pages/auth/loginPage";
 import { lazy, Suspense } from "react";
 import { Loader2 } from "lucide-react";
 
@@ -11,8 +11,9 @@ const RegisterPage = lazy(() => import("@/pages/auth/registerPage"));
 const DashboardOverviewPage = lazy(() => import("@/pages/dashboard/dashboardOverviewPage"));
 const TransactionsPage = lazy(() => import("@/pages/transactions/transactionsOverviewPage"));
 const WalletOverviewPage = lazy(() => import("@/pages/wallets/walletsOverviewPage"));
-const WalletDetailsPage = lazy(() => import("@/pages/wallets/walletDetailsPage")); 
+const WalletDetailsPage = lazy(() => import("@/pages/wallets/walletDetailsPage"));
 const BudgetsPage = lazy(() => import("@/pages/budgets/budgetsOverviewPage"));
+const BudgetDetailsPage = lazy(() => import("@/pages/budgets/budgetDetailsPage"));
 const CategoriesPage = lazy(() => import("@/pages/categories/categoriesOverviewPage"));
 const ReportsPage = lazy(() => import("@/pages/reports/reportsOverviewPage"));
 
@@ -73,7 +74,6 @@ export const router = createBrowserRouter([
               </Suspense>
             ),
           },
-          // Ścieżka dla szczegółów portfela: /wallets/some-id
           {
             path: ":walletId",
             element: (
@@ -86,11 +86,24 @@ export const router = createBrowserRouter([
       },
       {
         path: "budgets",
-        element: (
-          <Suspense fallback={<PageLoader />}>
-            <BudgetsPage />
-          </Suspense>
-        ),
+        children: [
+          {
+            index: true,
+            element: (
+              <Suspense fallback={<PageLoader />}>
+                <BudgetsPage />
+              </Suspense>
+            ),
+          },
+          {
+            path: ":budgetId", 
+            element: (
+              <Suspense fallback={<PageLoader />}>
+                <BudgetDetailsPage />
+              </Suspense>
+            ),
+          },
+        ]
       },
       {
         path: "categories",
@@ -109,7 +122,7 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "profile", 
+        path: "profile",
         element: (
           <Suspense fallback={<PageLoader />}>
             <ProfilePage />

@@ -11,6 +11,23 @@
       "converted_to": "W walucie {{code}}"
     }
   },
+  "details": {
+    "back_to_list": "Powrót do listy",
+    "sub_title": "Monitorowanie realizacji limitu",
+    "spent": "Wydano",
+    "remaining": "Pozostało",
+    "limit": "Limit",
+    "progress": "Wykorzystanie",
+    "period": "Okres",
+    "wallets_scope": "Obejmuje portfele",
+    "categories_scope": "Obejmuje kategorie"
+  },
+  "delete_confirm": {
+    "title": "Usuwanie budżetu",
+    "description": "Czy na pewno chcesz usunąć budżet \"{{name}}\"? Operacja ta nie usunie transakcji, a jedynie ramy budżetowe.",
+    "confirm": "Tak, usuń",
+    "cancel": "Anuluj"
+  },
   "filters": {
     "label": "Filtry",
     "sections": {

@@ -11,9 +11,16 @@ interface BudgetListProps {
   isLoading: boolean;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
+  onView: (id: string) => void; // 1. Dodano do interfejsu
 }
 
-export const BudgetList = ({ budgets, isLoading, onEdit, onDelete }: BudgetListProps) => {
+export const BudgetList = ({ 
+  budgets, 
+  isLoading, 
+  onEdit, 
+  onDelete, 
+  onView // 2. Dodano do destrukturyzacji
+}: BudgetListProps) => {
   const { t } = useTranslation("budgets");
   
   if (isLoading) return <BudgetsListSkeleton />;
@@ -32,6 +39,7 @@ export const BudgetList = ({ budgets, isLoading, onEdit, onDelete }: BudgetListP
         <BudgetItem 
           key={budget.budgetId} 
           budget={budget} 
+          onView={() => onView(budget.budgetId!)} // Teraz zadziała
           onEdit={() => onEdit(budget.budgetId!)}
           onDelete={() => onDelete(budget.budgetId!)}
         />

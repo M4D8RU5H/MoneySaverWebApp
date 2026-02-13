@@ -2,7 +2,11 @@
 
 import { Plus, TrendingDown, Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
+// Hooks & Logic
 import { useBudgetsOverview } from "../hooks/useBudgetsOverview";
+
+// Components
 import { BudgetFilterBar } from "../components/BudgetFilterBar";
 import { BudgetList } from "../components/list/BudgetList";
 import { CreateBudgetForm } from "../components/forms/CreateBudgetForm";
@@ -10,37 +14,60 @@ import { UpdateBudgetForm } from "../components/forms/UpdateBudgetForm";
 import { StatsCard } from "@/components/ui/statscard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
+// Utils
 import { formatCurrency } from "@/utils";
 
 export const BudgetsOverview = () => {
   const { t } = useTranslation("budgets");
+  
   const {
-    budgets, totalLimit, totalSpent, commonCurrency, isLoading,
-    isCreateOpen, setIsCreateOpen, editingBudgetId, setEditingBudgetId, handleDelete
+    budgets, 
+    totalLimit, 
+    totalSpent, 
+    commonCurrency, 
+    isLoading,
+    isCreateOpen, 
+    setIsCreateOpen, 
+    editingBudgetId, 
+    setEditingBudgetId, 
+    handleDelete,
+    handleView // Funkcja nawigacji przekazana do listy
   } = useBudgetsOverview();
 
   return (
     <div className="space-y-6 lg:space-y-8">
+      
+      {/* --- HEADER --- */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">{t("overview.title")}</h1>
-          <p className="text-sm lg:text-base text-muted-foreground">{t("overview.description")}</p>
+          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
+            {t("overview.title")}
+          </h1>
+          <p className="text-sm lg:text-base text-muted-foreground">
+            {t("overview.description")}
+          </p>
         </div>
 
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
-            <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
+            <Button className="gap-2 shadow-lg shadow-primary/20 h-11 px-5">
               <Plus className="size-5 stroke-3" />
               {t("overview.actions.add")}
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
-            <DialogHeader><DialogTitle className="text-2xl font-bold">{t("form.title.add")}</DialogTitle></DialogHeader>
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold">
+                {t("form.title.add")}
+              </DialogTitle>
+            </DialogHeader>
             <CreateBudgetForm onSuccess={() => setIsCreateOpen(false)} />
           </DialogContent>
         </Dialog>
       </div>
 
+      {/* --- STATS --- */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard 
           title={t("overview.stats.total_limit")} 
@@ -58,21 +85,38 @@ export const BudgetsOverview = () => {
         />
       </div>
 
+      {/* --- FILTERS --- */}
       <BudgetFilterBar className="p-4 border rounded-xl bg-card/50 backdrop-blur-sm shadow-sm" />
 
+      {/* --- LIST --- */}
       <div className="pt-2">
         <BudgetList 
           budgets={budgets}
           isLoading={isLoading}
           onEdit={(id) => setEditingBudgetId(id)}
           onDelete={(id) => handleDelete(id)}
+          onView={handleView} // To aktywuje klikalność kart
         />
       </div>
 
-      <Dialog open={!!editingBudgetId} onOpenChange={(open) => !open && setEditingBudgetId(null)}>
+      {/* --- EDIT DIALOG --- */}
+      <Dialog 
+        open={!!editingBudgetId} 
+        onOpenChange={(open) => !open && setEditingBudgetId(null)}
+      >
         <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
-          <DialogHeader><DialogTitle className="text-2xl font-bold">{t("form.title.edit")}</DialogTitle></DialogHeader>
-          {editingBudgetId && <UpdateBudgetForm budgetId={editingBudgetId} key={editingBudgetId} onSuccess={() => setEditingBudgetId(null)} />}
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">
+              {t("form.title.edit")}
+            </DialogTitle>
+          </DialogHeader>
+          {editingBudgetId && (
+            <UpdateBudgetForm 
+              budgetId={editingBudgetId} 
+              key={editingBudgetId} 
+              onSuccess={() => setEditingBudgetId(null)} 
+            />
+          )}
         </DialogContent>
       </Dialog>
     </div>
