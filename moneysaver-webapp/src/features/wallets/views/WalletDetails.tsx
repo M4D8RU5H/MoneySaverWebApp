@@ -28,7 +28,6 @@ import {
   AlertDialogTitle, 
   AlertDialogTrigger 
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { StatsCard } from "@/components/ui/statscard";
 
 // Feature Components
@@ -91,7 +90,7 @@ export const WalletDetails = ({ walletId }: { walletId: string }) => {
               <WalletIcon className="size-6" />
             </div>
             
-            <div className="flex flex-col gap-1.5"> {/* Kontener pionowy z małym odstępem */}
+            <div className="flex flex-col gap-1.5"> 
               <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
                 {walletName}
               </h1>

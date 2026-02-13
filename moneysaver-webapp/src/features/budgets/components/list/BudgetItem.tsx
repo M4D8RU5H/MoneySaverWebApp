@@ -9,10 +9,21 @@ interface BudgetItemProps {
   budget: BudgetListItemResponse;
   onEdit: () => void;
   onDelete: () => void;
+  onComplete: () => void; // Dodano onComplete
+  onView: () => void;
 }
 
-export const BudgetItem = ({ budget, onEdit, onDelete, onView }: BudgetItemProps & { onView: () => void }) => {
+export const BudgetItem = ({ 
+  budget, 
+  onEdit, 
+  onDelete, 
+  onComplete, // Destrukturyzacja nowej akcji
+  onView 
+}: BudgetItemProps) => {
   const themeColor = budget.colorHex ?? "var(--primary)";
+  
+  // Logika identyfikacji statusu (zgodna z tą w szczegółach)
+  const isCompleted = budget.status?.toString() === "2" || budget.status === "Completed";
 
   return (
     <Card 
@@ -28,7 +39,12 @@ export const BudgetItem = ({ budget, onEdit, onDelete, onView }: BudgetItemProps
         className="absolute top-2 right-2 z-30 transition-opacity duration-200 opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
         onClick={(e) => e.stopPropagation()} 
       >
-         <BudgetActions onEdit={onEdit} onDelete={onDelete} />
+         <BudgetActions 
+            onEdit={onEdit} 
+            onDelete={onDelete} 
+            onComplete={onComplete} // Przekazanie akcji
+            isCompleted={isCompleted} // Przekazanie statusu
+         />
       </div>
 
       <CardContent className="p-6 pl-9 relative z-20">

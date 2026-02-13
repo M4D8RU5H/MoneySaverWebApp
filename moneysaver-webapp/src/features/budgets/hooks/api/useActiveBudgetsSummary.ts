@@ -6,10 +6,10 @@ import { type UseQueryResult } from "@tanstack/react-query";
  * Professional wrapper for GetBudgetsSummary.
  * Provides explicit return types to resolve Orval's generic inference issues.
  */
-export type UseBudgetsSummaryResult = UseQueryResult<BudgetsSummaryResponse, Error>;
+export type UseActiveBudgetsSummaryResult = UseQueryResult<BudgetsSummaryResponse, Error>;
 
-export const useBudgetsSummary = (
+export const useActiveBudgetsSummary = (
   options?: Parameters<typeof useGetBudgetsSummary>[0]
-): UseBudgetsSummaryResult => {
-  return useGetBudgetsSummary(options) as UseBudgetsSummaryResult;
+): UseActiveBudgetsSummaryResult => {
+  return useGetBudgetsSummary(options) as UseActiveBudgetsSummaryResult;
 };

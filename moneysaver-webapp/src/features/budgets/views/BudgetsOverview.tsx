@@ -32,7 +32,8 @@ export const BudgetsOverview = () => {
     editingBudgetId, 
     setEditingBudgetId, 
     handleDelete,
-    handleView // Funkcja nawigacji przekazana do listy
+    handleView,
+    handleComplete // Odbieramy z hooka
   } = useBudgetsOverview();
 
   return (
@@ -95,7 +96,8 @@ export const BudgetsOverview = () => {
           isLoading={isLoading}
           onEdit={(id) => setEditingBudgetId(id)}
           onDelete={(id) => handleDelete(id)}
-          onView={handleView} // To aktywuje klikalność kart
+          onView={handleView}
+          onComplete={handleComplete} // PRZEKAZUJEMY AKCJĘ ZAKOŃCZENIA
         />
       </div>
 

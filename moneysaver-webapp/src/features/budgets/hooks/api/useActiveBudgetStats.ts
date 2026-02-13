@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useBudgetsSummary } from './useBudgetsSummary';
+import { useActiveBudgetsSummary } from './useActiveBudgetsSummary';
 import { formatCurrency } from '@/utils';
 import { type StatMetric, type TrendDirection } from '@/features/common';
 
@@ -8,7 +8,7 @@ import { type StatMetric, type TrendDirection } from '@/features/common';
  * Formats data as "spent / limit" ratio for dashboard visualization.
  */
 export const useActiveBudgetStats = () => {
-  const { data, isLoading } = useBudgetsSummary();
+  const { data, isLoading } = useActiveBudgetsSummary();
 
   const stats = useMemo((): StatMetric | null => {
     if (!data) return null;

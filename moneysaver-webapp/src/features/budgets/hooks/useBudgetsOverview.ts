@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // Musisz to dodać
+import { useNavigate } from "react-router-dom";
 import { useBudgets } from "./api/useBudgets";
 import { useDeleteBudget } from "./api/useDeleteBudget";
+import { useCompleteBudget } from "./api/useCompleteBudget"; // Import nowego hooka
 import { useBudgetFilters } from "../hooks/useBudgetFilters";
 
 export const useBudgetsOverview = () => {
@@ -12,17 +13,28 @@ export const useBudgetsOverview = () => {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingBudgetId, setEditingBudgetId] = useState<string | null>(null);
 
+  // Dane z API
   const { data, isLoading } = useBudgets({
     status: filters.status,
     fromDate: filters.fromDate,
     toDate: filters.toDate,
   });
 
-  const { mutate: removeBudget, isPending: isDeleting } = useDeleteBudget();
+  // Mutacje
+  const { mutate: removeBudget } = useDeleteBudget();
+  const { mutate: completeBudget } = useCompleteBudget();
 
-  // Funkcja nawigacji
+  // Handlers
   const handleView = (id: string) => {
     navigate(`/budgets/${id}`);
+  };
+
+  const handleDelete = (id: string) => {
+    removeBudget({ id });
+  };
+
+  const handleComplete = (id: string) => {
+    completeBudget({ id });
   };
 
   return {
@@ -35,8 +47,8 @@ export const useBudgetsOverview = () => {
     setIsCreateOpen,
     editingBudgetId,
     setEditingBudgetId,
-    handleDelete: (id: string) => removeBudget({ id }),
-    handleView, // <--- PAMIĘTAJ O TYM
-    isDeleting,
+    handleDelete,
+    handleView,
+    handleComplete, // Przekazujemy nową funkcję
   };
 };

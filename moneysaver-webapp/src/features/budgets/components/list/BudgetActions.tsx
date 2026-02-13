@@ -1,45 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import { MoreHorizontal, Edit, Trash2 } from "lucide-react";
+import { MoreHorizontal, Edit, Trash2, CheckCircle2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+
+import { CompleteBudgetDialog } from "../dialogs/CompleteBudgetDialog";
+import { DeleteBudgetDialog } from "../dialogs/DeleteBudgetDialog";
 
 interface BudgetActionsProps {
   onEdit: () => void;
   onDelete: () => void;
+  onComplete: () => void;
+  isCompleted?: boolean;
+  budgetName?: string;
 }
 
-export const BudgetActions = ({ onEdit, onDelete }: BudgetActionsProps) => {
+export const BudgetActions = ({ onEdit, onDelete, onComplete, isCompleted, budgetName }: BudgetActionsProps) => {
   const { t } = useTranslation("budgets");
-  const [isAlertOpen, setIsAlertOpen] = useState(false);
-
-  const handleDeleteClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsAlertOpen(true);
-  };
-
-  const handleConfirmDelete = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onDelete();
-    setIsAlertOpen(false);
-  };
+  const [isDeleteAlertOpen, setIsDeleteAlertOpen] = useState(false);
+  const [isCompleteAlertOpen, setIsCompleteAlertOpen] = useState(false);
 
   return (
     <>
@@ -53,16 +40,31 @@ export const BudgetActions = ({ onEdit, onDelete }: BudgetActionsProps) => {
             <span className="sr-only">Open menu</span>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-44">
-          <DropdownMenuItem 
-            onClick={(e) => { e.stopPropagation(); onEdit(); }} 
-            className="cursor-pointer font-medium gap-2"
-          >
-            <Edit className="size-4 text-muted-foreground/70" />
-            {t("list.actions.edit")}
-          </DropdownMenuItem>
+        <DropdownMenuContent align="end" className="w-52">
+          {!isCompleted && (
+            <>
+              <DropdownMenuItem 
+                onClick={(e) => { e.stopPropagation(); onEdit(); }} 
+                className="cursor-pointer font-medium gap-2"
+              >
+                <Edit className="size-4 text-muted-foreground/70" />
+                {t("list.actions.edit")}
+              </DropdownMenuItem>
+
+              <DropdownMenuItem 
+                onClick={(e) => { e.stopPropagation(); setIsCompleteAlertOpen(true); }}
+                className="cursor-pointer font-medium gap-2"
+              >
+                <CheckCircle2 className="size-4" />
+                {t("list.actions.complete")}
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+            </>
+          )}
+
           <DropdownMenuItem
-            onClick={handleDeleteClick}
+            onClick={(e) => { e.stopPropagation(); setIsDeleteAlertOpen(true); }}
             className="text-destructive focus:text-destructive cursor-pointer font-bold gap-2"
           >
             <Trash2 className="size-4" />
@@ -71,29 +73,18 @@ export const BudgetActions = ({ onEdit, onDelete }: BudgetActionsProps) => {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t("list.actions.delete_confirm.title")}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("list.actions.delete_confirm.description")}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel onClick={(e) => e.stopPropagation()}>
-              {t("list.actions.delete_confirm.cancel")}
-            </AlertDialogCancel>
-            <AlertDialogAction 
-              onClick={handleConfirmDelete} 
-              className="bg-destructive hover:bg-destructive/90 text-white"
-            >
-              {t("list.actions.delete_confirm.confirm")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <DeleteBudgetDialog 
+        open={isDeleteAlertOpen} 
+        onOpenChange={setIsDeleteAlertOpen} 
+        onConfirm={onDelete} 
+        budgetName={budgetName}
+      />
+
+      <CompleteBudgetDialog 
+        open={isCompleteAlertOpen} 
+        onOpenChange={setIsCompleteAlertOpen} 
+        onConfirm={onComplete} 
+      />
     </>
   );
 };

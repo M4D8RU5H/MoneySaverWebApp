@@ -2,7 +2,7 @@ import { format, isToday, isYesterday, parseISO } from "date-fns";
 import { pl } from "date-fns/locale";
 import type { TransactionListItemResponse } from "@/api/generated/models";
 import { TransactionItem } from "./TransactionItem";
-import { SearchX, Plus } from "lucide-react";
+import { SearchX, Plus, Lock } from "lucide-react"; // Ikona Lock
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRemoveTransaction } from "../../hooks/api/useRemoveTransaction"; 
@@ -14,6 +14,7 @@ interface TransactionListProps {
   onAddClick?: () => void;
   selectedIds?: string[];
   onToggleSelection?: (id: string) => void;
+  readOnly?: boolean; // Nowy prop
 }
 
 export const TransactionList = ({ 
@@ -22,12 +23,17 @@ export const TransactionList = ({
   onEdit, 
   onAddClick,
   selectedIds = [],
-  onToggleSelection
+  onToggleSelection,
+  readOnly = false // Domyślnie false
 }: TransactionListProps) => {
   const { mutate: removeTransaction } = useRemoveTransaction();
 
   if (isLoading) return <TransactionListSkeleton />;
-  if (!transactions || transactions.length === 0) return <EmptyState onAddClick={onAddClick} />;
+  
+  // Jeśli brak transakcji, przekazujemy readOnly do EmptyState
+  if (!transactions || transactions.length === 0) {
+    return <EmptyState onAddClick={onAddClick} readOnly={readOnly} />;
+  }
 
   const groupedTransactions = transactions.reduce((groups, transaction) => {
     const date = transaction.date ? transaction.date.split('T')[0] : 'unknown';
@@ -69,24 +75,33 @@ export const TransactionList = ({
                 <TransactionItem 
                   key={transactionId}
                   data={transaction} 
-                  isSelected={selectedIds.includes(transactionId)}
+                  
+                  // Jeśli readOnly, nie zaznaczamy
+                  isSelected={!readOnly && selectedIds.includes(transactionId)}
 
+                  // Jeśli readOnly, wyłączamy togglowanie
                   onToggleSelection={
-                    onToggleSelection 
+                    !readOnly && onToggleSelection 
                       ? () => onToggleSelection(transactionId) 
                       : undefined
                   }
                   
-                  onEdit={() => {
-                    if (walletId) {
-                      onEdit?.({ transactionId, walletId });
-                    }
-                  }}
-                  onDelete={() => {
-                     if (walletId) {
-                        removeTransaction({ transactionId, walletId });
-                     }
-                  }}
+                  // Jeśli readOnly, wyłączamy edycję
+                  onEdit={
+                    !readOnly && walletId
+                      ? () => onEdit?.({ transactionId, walletId })
+                      : undefined
+                  }
+                  
+                  // Jeśli readOnly, wyłączamy usuwanie
+                  onDelete={
+                    !readOnly && walletId
+                      ? () => removeTransaction({ transactionId, walletId })
+                      : undefined
+                  }
+
+                  // Przekazujemy flagę do komponentu itemu (stylizacja)
+                  readOnly={readOnly}
                 />
               );
             })}
@@ -126,22 +141,33 @@ interface EmptyStateProps {
   onAddClick?: () => void;
   title?: string;
   description?: string;
+  readOnly?: boolean;
 }
 
 const EmptyState = ({ 
   onAddClick, 
   title = "Brak transakcji", 
-  description = "Nie znaleźliśmy żadnych operacji w wybranym okresie." 
+  description = "Nie znaleźliśmy żadnych operacji w wybranym okresie.",
+  readOnly
 }: EmptyStateProps) => (
   <div className="flex flex-col items-center justify-center py-16 px-4 text-center border border-dashed rounded-xl bg-muted/5">
     <div className="flex items-center justify-center w-16 h-16 rounded-full bg-muted/30 mb-4">
-      <SearchX className="w-8 h-8 text-muted-foreground/60" />
+      {/* Zmiana ikony w zależności od trybu */}
+      {readOnly ? (
+        <Lock className="w-8 h-8 text-muted-foreground/60" />
+      ) : (
+        <SearchX className="w-8 h-8 text-muted-foreground/60" />
+      )}
     </div>
     <h3 className="text-lg font-semibold text-foreground">{title}</h3>
     <p className="mt-2 text-sm text-muted-foreground max-w-sm leading-relaxed mb-6">
-      {description}
+      {readOnly 
+        ? "Ten budżet jest zakończony. Lista transakcji jest zamrożona." 
+        : description
+      }
     </p>
-    {onAddClick && (
+    {/* Ukrycie przycisku dodawania w trybie readOnly */}
+    {onAddClick && !readOnly && (
       <Button onClick={onAddClick} className="gap-2 font-semibold">
         <Plus className="w-4 h-4" />
         Dodaj transakcję

@@ -24,12 +24,31 @@
     "status": {
       "active": "Aktywny",
       "completed": "Zakończony"
+    },
+    "expired": {
+      "title": "Okres trwania tego budżetu minął",
+      "description": "Data końcowa tego budżetu minęła. Zaleca się jego zamknięcie, aby zachować historię, lub przedłużenie jego okresu trwania."
+    },
+    "historical_data": {
+      "title": "Archiwalny widok transakcji",
+      "description": "Widoczne dane są kopią historyczną. Portfele i kategorie odzwierciedlają stan z dnia zamknięcia budżetu i mogą różnić się od ich obecnej formy lub już nie istnieć."
     }
+  },
+  "actions": {
+    "complete_now": "Zakończ teraz",
+    "complete_confirm": "Zakończ"
   },
   "delete_confirm": {
     "title": "Usuwanie budżetu",
     "description": "Czy na pewno chcesz usunąć budżet \"{{name}}\"? Operacja ta nie usunie transakcji, a jedynie ramy budżetowe.",
     "confirm": "Tak, usuń",
+    "cancel": "Anuluj"
+  },
+  "complete_confirm": {
+    "title": "Zamykanie budżetu",
+    "description": "Czy na pewno chcesz zakończyć i zarchiwizować budżet?",
+    "info": "Operacja jest nieodwracalna. Wszystkie dane i historia zostaną zapisane, a edycja budżetu zostanie zablokowana. Budżet nie będzie uwzględniał nowych transakcji ani zmian w istniejących wpisach (edycji i usuwania).",
+    "confirm": "Zakończ i archiwizuj",
     "cancel": "Anuluj"
   },
   "filters": {
@@ -54,6 +73,7 @@
     "actions": {
       "edit": "Edytuj",
       "delete": "Usuń",
+      "complete": "Zakończ",
       "delete_confirm": {
         "title": "Czy na pewno chcesz usunąć ten budżet?",
         "description": "Tej operacji nie możesz cofnąć. Budżet zostanie trwale usunięty.",
@@ -68,7 +88,8 @@
   },
   "messages": {
     "delete_success": "Budżet został usunięty.",
-    "update_success": "Budżet został zaktualizowany."
+    "update_success": "Budżet został zaktualizowany.",
+    "complete_success": "Budżet został zakończony i zarchiwizowany."
   },
   "form": {
     "title": {
@@ -160,8 +181,7 @@
       },
       "end_date": {
         "empty": "Data zakończenia jest wymagana.",
-        "before_start": "Data zakończenia musi być późniejsza lub równa dacie rozpoczęcia.",
-        "in_past": "Data rozpoczęcia nie może być w przeszłości."
+        "before_start": "Data zakończenia musi być późniejsza lub równa dacie rozpoczęcia."
       },
       "status": {
         "unsupported": "Podany status budżetu nie jest obsługiwany."

@@ -5,6 +5,7 @@ import { useBudgets } from "@/features/budgets/hooks/api/useBudgets";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
+import { BudgetStatus } from "@/api/generated/models/budgetStatus";
 
 interface Props {
   value: string[];
@@ -14,7 +15,8 @@ interface Props {
 
 export const BudgetMultiSelect = ({ value, onChange, disabled }: Props) => {
   const { t } = useTranslation("common");
-  const { data, isLoading } = useBudgets();
+  
+  const { data, isLoading } = useBudgets({ status: BudgetStatus.Active });
 
   const options = useMemo(() => 
     data?.budgets?.map((budget) => ({
