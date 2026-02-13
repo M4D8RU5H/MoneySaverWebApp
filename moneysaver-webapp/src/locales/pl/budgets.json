@@ -20,7 +20,11 @@
     "progress": "Wykorzystanie",
     "period": "Okres",
     "wallets_scope": "Obejmuje portfele",
-    "categories_scope": "Obejmuje kategorie"
+    "categories_scope": "Obejmuje kategorie",
+    "status": {
+      "active": "Aktywny",
+      "completed": "Zakończony"
+    }
   },
   "delete_confirm": {
     "title": "Usuwanie budżetu",

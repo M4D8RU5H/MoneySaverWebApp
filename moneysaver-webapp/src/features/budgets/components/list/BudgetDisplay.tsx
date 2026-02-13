@@ -23,14 +23,21 @@ export const BudgetDisplay = ({ budget, variant = "default", className }: Budget
   const barPercentage = Math.min(actualPercentage, 100);
   const isOverBudget = actualPercentage > 100;
 
-  const getProgressColor = (percent: number) => {
+  // Twoja logika dla badge'a i tła (z dodaną klasą border dla widoczności)
+  const getProgressColorClasses = (percent: number) => {
+    if (percent > 100) return "text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20";
+    if (percent > 80) return "text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-500/10 border-orange-200 dark:border-orange-500/20";
+    if (percent > 50) return "text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-500/10 border-yellow-200 dark:border-yellow-500/20";
+    return "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20";
+  };
+
+  // Uproszczona logika dla samego wypełnienia paska Progress
+  const getProgressBarColor = (percent: number) => {
     if (percent > 100) return "bg-red-500";
     if (percent > 80) return "bg-orange-500";
     if (percent > 50) return "bg-yellow-500";
-    return "bg-green-500";
+    return "bg-emerald-500";
   };
-
-  const progressColor = getProgressColor(actualPercentage);
 
   const formatDate = (dateString?: string) => {
     if (!dateString) return "-";
@@ -45,7 +52,7 @@ export const BudgetDisplay = ({ budget, variant = "default", className }: Budget
     return (
       <div className={cn("flex items-center gap-3 min-w-0", className)}>
         <div 
-          className="flex items-center justify-center size-8 rounded-md bg-opacity-20 shrink-0"
+          className="flex items-center justify-center size-8 rounded-md shrink-0"
           style={{ backgroundColor: `${themeColor}20`, color: themeColor }}
         >
           <BudgetIcon className="size-4" />
@@ -53,7 +60,9 @@ export const BudgetDisplay = ({ budget, variant = "default", className }: Budget
         <div className="flex flex-col items-start text-sm leading-tight min-w-0">
           <span className="font-medium truncate w-full">{budget.name}</span>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap">
-            <span>{formatCurrency(budget.spentAmount ?? 0, budget.currency)}</span>
+            <span className={isOverBudget ? "text-red-500 font-semibold" : ""}>
+              {formatCurrency(budget.spentAmount ?? 0, budget.currency)}
+            </span>
             <span className="opacity-30">/</span>
             <span>{formatCurrency(budget.limit ?? 0, budget.currency)}</span>
           </div>
@@ -64,6 +73,7 @@ export const BudgetDisplay = ({ budget, variant = "default", className }: Budget
 
   return (
     <div className={cn("flex flex-col gap-4 w-full min-w-0", className)}>
+      {/* HEADER: Nazwa i Ikona */}
       <div className="flex justify-between items-start gap-2">
           <div className="space-y-1 min-w-0 flex-1">
             <h3 className="text-[11px] sm:text-[13px] font-black text-muted-foreground/60 tracking-[0.15em] uppercase truncate">
@@ -87,17 +97,23 @@ export const BudgetDisplay = ({ budget, variant = "default", className }: Budget
           </div>
       </div>
 
+      {/* PROGRESS SECTION */}
       <div className="space-y-2.5">
-          <div className="flex justify-between items-end text-[11px] font-semibold">
+          <div className="flex justify-between items-end text-[11px] font-bold uppercase tracking-tight">
+            {/* Użycie Twojej logiki kolorystycznej dla Badge'a */}
             <span className={cn(
-              "px-1.5 py-0.5 rounded-md",
-              actualPercentage > 100 ? "bg-red-500/10 text-red-600" : "text-muted-foreground/80"
+              "px-2 py-0.5 rounded border transition-colors duration-300",
+              getProgressColorClasses(actualPercentage)
             )}>
               {actualPercentage.toFixed(0)}%
             </span>
-            <span className="text-muted-foreground/80 text-right leading-tight">
+            
+            <span className="text-muted-foreground/80 text-right leading-tight lowercase font-medium">
                 {isOverBudget ? t("list.status.over_budget") : t("list.status.remaining")}: 
-                <span className="block sm:inline ml-1">
+                <span className={cn(
+                  "block sm:inline ml-1 font-bold",
+                  isOverBudget ? "text-red-500" : "text-foreground"
+                )}>
                   {formatCurrency(Math.abs(budget.remainingAmount ?? 0), budget.currency)}
                 </span>
             </span>
@@ -106,7 +122,7 @@ export const BudgetDisplay = ({ budget, variant = "default", className }: Budget
           <Progress 
             value={barPercentage} 
             className="h-2 bg-muted/40 overflow-hidden" 
-            indicatorClassName={cn(progressColor, "transition-all duration-500")} 
+            indicatorClassName={cn(getProgressBarColor(actualPercentage), "transition-all duration-500")} 
           />
 
           <div className="flex justify-between items-center text-[10px] sm:text-xs text-muted-foreground font-medium pt-0.5">
@@ -117,4 +133,3 @@ export const BudgetDisplay = ({ budget, variant = "default", className }: Budget
     </div>
   );
 };
-

@@ -26,7 +26,7 @@ export const BudgetItem = ({ budget, onEdit, onDelete, onView }: BudgetItemProps
 
       <div 
         className="absolute top-2 right-2 z-30 transition-opacity duration-200 opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
-        onClick={(e) => e.stopPropagation()} // Zapobiega nawigacji przy klikaniu w menu
+        onClick={(e) => e.stopPropagation()} 
       >
          <BudgetActions onEdit={onEdit} onDelete={onDelete} />
       </div>

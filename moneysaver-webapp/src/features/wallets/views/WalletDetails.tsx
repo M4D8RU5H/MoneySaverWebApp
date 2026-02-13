@@ -2,7 +2,8 @@
 
 import { 
   ArrowLeft, MoreVertical, Pencil, Trash2, Plus, 
-  Wallet as WalletIcon, X, History, Scale, Coins 
+  Wallet as WalletIcon, X, History, Scale, Coins, 
+  FileText
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -90,16 +91,17 @@ export const WalletDetails = ({ walletId }: { walletId: string }) => {
               <WalletIcon className="size-6" />
             </div>
             
-            <div>
-              <h1 className="text-2xl lg:text-3xl font-bold tracking-tight flex items-center gap-3">
+            <div className="flex flex-col gap-1.5"> {/* Kontener pionowy z małym odstępem */}
+              <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
                 {walletName}
-                {wallet?.description && (
-                  <Badge variant="outline" className="font-normal text-xs text-muted-foreground hidden sm:inline-flex">
-                    {wallet.description}
-                  </Badge>
-                )}
               </h1>
-              <p className="text-sm text-muted-foreground">{t("wallets:details.sub_title")}</p>
+              
+              {wallet?.description && (
+                <p className="text-sm text-muted-foreground flex items-start gap-2 max-w-2xl leading-relaxed">
+                  <FileText className="size-4 mt-0.5 shrink-0 opacity-50" />
+                  {wallet.description}
+                </p>
+              )}
             </div>
           </div>
 
