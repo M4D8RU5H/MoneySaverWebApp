@@ -7,8 +7,8 @@
 import type { CurrencyResponse } from './currencyResponse';
 
 /**
- * Represents a successful authentication response containing the authenticated user's identity,
-access credentials, and preferences.
+ * Represents a successful authentication response containing the authenticated user's identity
+and preferences.
  */
 export interface AuthenticationResponse {
   /**
@@ -22,10 +22,4 @@ export interface AuthenticationResponse {
    */
   email?: string | null;
   defaultCurrency?: CurrencyResponse;
-  /**
-   * The bearer access token (JWT) to be used for authorized requests.
-Include this token in the 'Authorization' header using the 'Bearer' scheme.
-   * @nullable
-   */
-  token?: string | null;
 }

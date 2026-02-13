@@ -40,7 +40,9 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 /**
- * @summary Retrieves a paginated and filtered list of transactions across all user assets.
+ * Aggregates **Live Data** from all wallets. Provides a real-time overview of financial activity.
+Does not include historical snapshots unless specifically queried via budget context.
+ * @summary Retrieves a paginated and filtered list of transactions across all user assets (Global View).
  */
 export const getTransactions = (
     params?: GetTransactionsParams,
@@ -112,7 +114,7 @@ export function useGetTransactions<TData = Awaited<ReturnType<typeof getTransact
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary Retrieves a paginated and filtered list of transactions across all user assets.
+ * @summary Retrieves a paginated and filtered list of transactions across all user assets (Global View).
  */
 
 export function useGetTransactions<TData = Awaited<ReturnType<typeof getTransactions>>, TError = ErrorType<ProblemDetails>>(
@@ -131,6 +133,7 @@ export function useGetTransactions<TData = Awaited<ReturnType<typeof getTransact
 
 
 /**
+ * Batch operation on the **Live Ledger**. Affects multiple wallet balances simultaneously.
  * @summary Performs a bulk deletion of multiple transactions across wallets.
  */
 export const removeTransactions = (

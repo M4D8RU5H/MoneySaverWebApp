@@ -48,7 +48,7 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 /**
- * @summary Retrieves a specific transaction.
+ * @summary Retrieves detailed information for a specific transaction from the live ledger.
  */
 export const getTransaction = (
     walletId: string,
@@ -125,7 +125,7 @@ export function useGetTransaction<TData = Awaited<ReturnType<typeof getTransacti
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary Retrieves a specific transaction.
+ * @summary Retrieves detailed information for a specific transaction from the live ledger.
  */
 
 export function useGetTransaction<TData = Awaited<ReturnType<typeof getTransaction>>, TError = ErrorType<ProblemDetails | ErrorResponse>>(
@@ -145,6 +145,9 @@ export function useGetTransaction<TData = Awaited<ReturnType<typeof getTransacti
 
 
 /**
+ * Modifies an existing entry in the **Live Ledger**.
+
+<strong>Note:</strong> Updating a transaction does <strong>not</strong> retroactively alter <em>Historical Snapshots</em> stored in completed budgets. This preserves the audit trail of closed financial periods.
  * @summary Updates transaction details.
  */
 export const updateTransaction = (
@@ -210,6 +213,9 @@ export const useUpdateTransaction = <TError = ErrorType<ErrorResponse | ProblemD
       return useMutation(getUpdateTransactionMutationOptions(options), queryClient);
     }
     /**
+ * Permanently removes the entry from the **Live Ledger**, adjusting current wallet balances.
+
+<strong>Impact:</strong> Does not remove the transaction's record from <em>Completed Budgets</em> (Snapshots), ensuring historical reports remain unchanged.
  * @summary Deletes a transaction from a specific wallet.
  */
 export const removeTransaction = (
@@ -272,6 +278,7 @@ export const useRemoveTransaction = <TError = ErrorType<ProblemDetails | ErrorRe
       return useMutation(getRemoveTransactionMutationOptions(options), queryClient);
     }
     /**
+ * Accesses the **Live Ledger** for the specified wallet. Reflects current operational state.
  * @summary Retrieves transactions scoped to a specific wallet.
  */
 export const getWalletTransactions = (
@@ -370,6 +377,7 @@ export function useGetWalletTransactions<TData = Awaited<ReturnType<typeof getWa
 
 
 /**
+ * Adds an entry to the **Live Ledger**. This immediately impacts wallet balances and consumption of any currently Active budgets.
  * @summary Creates a new transaction within a specific wallet.
  */
 export const addTransaction = (

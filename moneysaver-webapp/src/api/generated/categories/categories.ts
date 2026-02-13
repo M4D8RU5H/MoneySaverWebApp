@@ -420,6 +420,7 @@ export const useDeleteCategory = <TError = ErrorType<ErrorResponse | ProblemDeta
       return useMutation(getDeleteCategoryMutationOptions(options), queryClient);
     }
     /**
+ * Aggregates **Live Data** across all wallets filtered by the specified category.
  * @summary Retrieves transactions scoped to a specific category.
  */
 export const getCategoryTransactions = (

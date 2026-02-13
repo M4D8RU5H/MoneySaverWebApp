@@ -569,6 +569,13 @@ export const useCompleteBudget = <TError = ErrorType<ErrorResponse | ProblemDeta
       return useMutation(getCompleteBudgetMutationOptions(options), queryClient);
     }
     /**
+ * <strong>Hybrid Data Access:</strong>
+<ul>
+  <li>
+    <strong>Active Budgets:</strong> Returns <em>Live Transactions</em> directly from the wallet ledger. Changes to transactions are immediately reflected.</li>
+  <li>
+    <strong>Completed Budgets:</strong> Returns <em>Historical Snapshots</em>. These records are immutable copies preserved at the time of budget closure to ensure reporting integrity.</li>
+</ul>
  * @summary Retrieves transactions (expenses) scoped to a specific budget.
  */
 export const getBudgetTransactions = (
