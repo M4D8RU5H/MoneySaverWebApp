@@ -1,23 +1,22 @@
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { useRegister as useApiRegister } from "@/api/generated/auth/auth";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRegister as useOrvalRegister } from "@/api/generated/auth/auth";
+import { getGetMeQueryKey } from "@/api/generated/user/user";
 
 export const useRegister = () => {
   const navigate = useNavigate();
   const { t } = useTranslation(["auth", "common"]);
+  const queryClient = useQueryClient();
 
-  return useApiRegister({
+  return useOrvalRegister({
     mutation: {
-      onSuccess: (response) => {
-        if (response.token) {
-          localStorage.setItem("token", response.token);
-          toast.success(t("auth:register.success"));
-          navigate("/dashboard");
-        } else {
-          toast.success(t("auth:register.success_verify_email"));
-          navigate("/login");
-        }
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: getGetMeQueryKey() });
+
+        toast.success(t("auth:register.success"));
+        navigate("/dashboard");
       },
     },
   });

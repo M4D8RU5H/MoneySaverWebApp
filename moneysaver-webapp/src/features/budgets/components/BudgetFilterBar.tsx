@@ -88,7 +88,7 @@ export const BudgetFilterBar = ({ className, keyPrefix }: Props) => {
             <TooltipTrigger asChild>
               <HelpCircle className="size-3 text-muted-foreground/40 cursor-help transition-colors hover:text-muted-foreground" />
             </TooltipTrigger>
-            <TooltipContent side="top" className="max-w-[260px] text-[11px] leading-relaxed p-3">
+            <TooltipContent side="top" className="max-w-65 text-[11px] leading-relaxed p-3">
               {tooltip}
             </TooltipContent>
           </Tooltip>

@@ -272,7 +272,7 @@ export const BudgetDetails = ({ budgetId }: { budgetId: string }) => {
         open={!!editingTransactionParams} 
         onOpenChange={(open) => !open && setEditingTransactionParams(null)}
       >
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[500px]">
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-125">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold">
               {t("transactions:form.title.edit")}

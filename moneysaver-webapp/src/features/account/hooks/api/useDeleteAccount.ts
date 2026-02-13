@@ -16,7 +16,6 @@ export const useDeleteAccount = () => {
     mutation: {
       onSuccess: async () => {
         queryClient.clear();
-        localStorage.removeItem("token");
         
         toast.success(t("form.delete_success_message"));
         navigate("/login", { replace: true });
