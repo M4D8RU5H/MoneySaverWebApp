@@ -45,10 +45,10 @@ export const TransactionsOverview = () => {
   } = useTransactionsOverview();
 
   return (
-    <div className="space-y-8 pb-10">
+    <div className="space-y-6 lg:space-y-8 pb-10">
       
-      {/* 1. HEADER & ADD DIALOG */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between h-14 transition-all duration-300">
+      {/* 1. HEADER & ADD DIALOG - Design identyczny jak w WalletsOverview */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         
         {isSelectionMode ? (
           /* DELETE MODE */
@@ -89,19 +89,23 @@ export const TransactionsOverview = () => {
           /* DEFAULT MODE */
           <>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{t("transactions:overview.title")}</h1>
-              <p className="flex items-center gap-2 text-sm text-muted-foreground"><History className="size-4" /> {t("transactions:overview.subtitle")}</p>
+              <h1 className="text-2xl lg:text-3xl font-bold tracking-tight">
+                {t("transactions:overview.title")}
+              </h1>
+              <p className="text-sm lg:text-base text-muted-foreground">
+                {t("transactions:overview.subtitle")}
+              </p>
             </div>
 
             {/* ADD TRANSACTION DIALOG */}
             <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
               <DialogTrigger asChild>
-                <Button className="h-11 gap-2 px-5 shadow-lg shadow-primary/20">
+                <Button className="gap-2 self-start sm:self-center shadow-lg shadow-primary/20 h-11 px-5">
                   <Plus className="size-5 stroke-3" />
                   {t("transactions:overview.actions.add")}
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-125">
+              <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-bold">{t("transactions:form.title.add")}</DialogTitle>
                 </DialogHeader>
@@ -117,6 +121,7 @@ export const TransactionsOverview = () => {
         <StatsCard 
           title={t("transactions:overview.stats.total_amount")} 
           amount={formatCurrency(totalAmount, commonCurrency)} 
+          changeDescription={t("transactions:overview.stats.converted_to", { code: commonCurrency?.code })}
           icon={Scale}
           isLoading={isLoading}
         />
@@ -137,11 +142,13 @@ export const TransactionsOverview = () => {
           onToggleSelection={handleToggleSelection}
         />
 
-        <PaginationBar 
-          currentPage={pageNumber} totalPages={totalPages}
-          hasNextPage={hasNextPage} hasPreviousPage={hasPreviousPage}
-          onPageChange={onPageChange} isLoading={isLoading}
-        />
+        <div className="pt-6">
+          <PaginationBar 
+            currentPage={pageNumber} totalPages={totalPages}
+            hasNextPage={hasNextPage} hasPreviousPage={hasPreviousPage}
+            onPageChange={onPageChange} isLoading={isLoading}
+          />
+        </div>
       </div>
 
       {/* --- EDIT TRANSACTION DIALOG --- */}
@@ -149,7 +156,7 @@ export const TransactionsOverview = () => {
         open={!!editingParams} 
         onOpenChange={(open) => !open && setEditingParams(null)}
       >
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[500px]">
+        <DialogContent className="sm:max-w-125 p-6 gap-6 overflow-y-auto max-h-[90vh]">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold">
               {t("transactions:form.title.edit")}
