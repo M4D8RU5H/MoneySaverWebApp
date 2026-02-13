@@ -8,12 +8,14 @@ import {
 } from "nuqs";
 import { useMemo } from "react";
 import { BudgetStatus } from "@/api/generated/models";
+import { DateRangePreset } from "@/utils";
 
 const filterParsers = {
   fromDate: parseAsString,
   toDate: parseAsString,
-  // USUNIĘTO .withDefault tutaj, aby nuqs nie nadpisywało wartości 'all'
-  status: parseAsString, 
+  status: parseAsString,
+  range: parseAsString.withDefault(DateRangePreset.Last30Days.toLowerCase()), 
+  dateMode: parseAsString.withDefault('presets'),
   pageNumber: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(20),
 };
@@ -47,20 +49,14 @@ export const useBudgetFilters = (keyPrefix: string = '') => {
     return {
       fromDate: queryState[keys.fromDate] ?? undefined,
       toDate: queryState[keys.toDate] ?? undefined,
-      // LOGIKA MAPOWANIA:
-      // 1. Jeśli w URL jest "all" -> zwracamy undefined (API pobierze wszystko)
-      // 2. Jeśli w URL nie ma nic (null) -> zwracamy domyślnie Active (pierwsze wejście)
-      // 3. W innym przypadku zwracamy to co w URL (np. "Completed")
+      range: queryState[keys.range],
+      dateMode: queryState[keys.dateMode],
       status: rawStatus === 'all' 
         ? undefined 
         : (rawStatus as BudgetStatus) ?? BudgetStatus.Active,
-      
       pageNumber: queryState[keys.pageNumber],
       pageSize: queryState[keys.pageSize],
-      
-      // DODATKOWE POLE DLA UI: informuje komponenty (np. Select), co jest faktycznie w URL
-      // Jeśli URL jest pusty, traktujemy to jako 'Active'
-      activeFilterTab: rawStatus ?? BudgetStatus.Active
+      rawStatus: rawStatus ?? BudgetStatus.Active
     };
   }, [queryState, keys]);
 
@@ -68,7 +64,6 @@ export const useBudgetFilters = (keyPrefix: string = '') => {
     const namespacedValues = Object.entries(values).reduce((acc, [key, val]) => {
       const namespacedKey = keys[key as FilterKeys];
       if (namespacedKey) {
-        // Jeśli ustawiamy status na undefined (opcja Wszystkie), wpisujemy 'all' do URL
         if (key === 'status' && val === undefined) {
           acc[namespacedKey] = 'all';
         } else {
@@ -95,3 +90,4 @@ export const useBudgetFilters = (keyPrefix: string = '') => {
 
   return { filters, setFilters, resetFilters };
 };
+

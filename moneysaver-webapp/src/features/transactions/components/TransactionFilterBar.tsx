@@ -7,6 +7,7 @@ import { useTransactionFilters } from "../hooks/useTransactionFilters";
 import { cn } from "@/lib/utils";
 import { TransactionType } from "@/api/generated/models";
 import { DateRangePreset, resolveDateRange } from "@/utils";
+import { format } from "date-fns"; // Dodany import do poprawnej obsługi dat
 
 // Components
 import { WalletMultiSelect } from "../../../components/common/WalletMultiSelect";
@@ -79,7 +80,6 @@ export const TransactionFilterBar = ({
     }
   }, [filters.dateMode, allowedDateModes, filters.transactionType, typeMode, setFilters]);
 
-  // --- CHANGED LOGIC HERE ---
   const handleDateModeChange = (newMode: DateMode) => {
     if (newMode === "range") {
       setFilters({
@@ -87,25 +87,23 @@ export const TransactionFilterBar = ({
         range: undefined 
       });
     } else if (newMode === "presets") {
-      // Calculate dates for the default preset immediately
       const defaultPreset = DateRangePreset.Last30Days;
       const { fromDate, toDate } = resolveDateRange(defaultPreset);
 
       setFilters({
         dateMode: newMode,
         range: defaultPreset,
-        fromDate: fromDate, // Set calculated date immediately
-        toDate: toDate      // Set calculated date immediately
+        fromDate: fromDate, 
+        toDate: toDate      
       });
     } else { // month
-      // Calculate dates for the current month immediately
       const { fromDate, toDate } = resolveDateRange(DateRangePreset.ThisMonth);
 
       setFilters({
         dateMode: newMode,
         range: undefined,
-        fromDate: fromDate, // Set calculated date immediately
-        toDate: toDate      // Set calculated date immediately
+        fromDate: fromDate, 
+        toDate: toDate      
       });
     }
   };
@@ -128,8 +126,9 @@ export const TransactionFilterBar = ({
             from={filters.fromDate ?? undefined}
             to={filters.toDate ?? undefined}
             onUpdate={(r) => setFilters({
-              fromDate: r?.from?.toISOString().split("T")[0],
-              toDate: r?.to?.toISOString().split("T")[0],
+              // POPRAWKA: Użycie format() zamiast toISOString() zapobiega przesunięciu o jeden dzień
+              fromDate: r?.from ? format(r.from, "yyyy-MM-dd") : undefined,
+              toDate: r?.to ? format(r.to, "yyyy-MM-dd") : undefined,
               range: undefined,
             })}
           />
@@ -142,7 +141,6 @@ export const TransactionFilterBar = ({
   return (
     <div className={cn("flex flex-col gap-3 w-full", className)}>
       
-      {/* --- MOBILE HEADER --- */}
       <div className="flex items-center justify-between md:hidden pb-2">
         <Button 
           variant="outline" 
@@ -163,13 +161,11 @@ export const TransactionFilterBar = ({
         </Button>
       </div>
 
-      {/* --- FILTERS CONTAINER --- */}
       <div className={cn(
         "flex-wrap items-end gap-3",
         isExpanded ? "flex" : "hidden md:flex"
       )}>
 
-        {/* --- 1. DATE --- */}
         {isAllowed("date") && allowedDateModes.length > 0 && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.date")}</Label>
@@ -199,7 +195,6 @@ export const TransactionFilterBar = ({
                   <Separator orientation="vertical" className="h-5 mx-0.5 shrink-0" />
                 </>
               )}
-              {/* Force flex-1 and center alignment on mobile if needed */}
               <div className="flex-1 min-w-0 flex items-center justify-center sm:justify-start w-full">
                 {renderActivePicker()}
               </div>
@@ -207,7 +202,6 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 2. AMOUNT --- */}
         {isAllowed("amount") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.amount")}</Label>
@@ -219,7 +213,6 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 3. TYPE --- */}
         {isAllowed("type") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.type")}</Label>
@@ -233,7 +226,6 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 4. WALLETS --- */}
         {isAllowed("wallet") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.wallets")}</Label>
@@ -246,7 +238,6 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 5. BUDGETS --- */}
         {isAllowed("budget") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.budgets")}</Label>
@@ -260,7 +251,6 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- 6. CATEGORIES --- */}
         {isAllowed("category") && (
           <div className="flex flex-col w-full sm:w-auto">
             <Label>{t("filters.sections.categories")}</Label>
@@ -274,7 +264,6 @@ export const TransactionFilterBar = ({
           </div>
         )}
 
-        {/* --- RESET --- */}
         <Button
           variant="ghost"
           size="sm"

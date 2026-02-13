@@ -52,10 +52,11 @@
     "cancel": "Anuluj"
   },
   "filters": {
-    "label": "Filtry",
+   "label": "Filtry",
     "sections": {
       "status": "Status budżetu",
-      "date_range": "Okres"
+      "date_range": "Okres",
+      "date_range_tooltip": "Budżet pojawi się na liście, jeśli zazębia się z wybranym przez Ciebie okresem. Przykładowo: jeśli budżet kończy się dokładnie w dniu, w którym zaczyna się wybrany okres, to ten budżet będzie widoczny."
     },
     "status": {
       "all": "Wszystkie",
