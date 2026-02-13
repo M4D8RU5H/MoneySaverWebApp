@@ -12,7 +12,8 @@ import { BudgetStatus } from "@/api/generated/models";
 const filterParsers = {
   fromDate: parseAsString,
   toDate: parseAsString,
-  status: parseAsString,
+  // USUNIĘTO .withDefault tutaj, aby nuqs nie nadpisywało wartości 'all'
+  status: parseAsString, 
   pageNumber: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(20),
 };
@@ -41,12 +42,25 @@ export const useBudgetFilters = (keyPrefix: string = '') => {
   });
 
   const filters = useMemo(() => {
+    const rawStatus = queryState[keys.status];
+
     return {
       fromDate: queryState[keys.fromDate] ?? undefined,
       toDate: queryState[keys.toDate] ?? undefined,
-      status: (queryState[keys.status] as BudgetStatus) ?? undefined,
+      // LOGIKA MAPOWANIA:
+      // 1. Jeśli w URL jest "all" -> zwracamy undefined (API pobierze wszystko)
+      // 2. Jeśli w URL nie ma nic (null) -> zwracamy domyślnie Active (pierwsze wejście)
+      // 3. W innym przypadku zwracamy to co w URL (np. "Completed")
+      status: rawStatus === 'all' 
+        ? undefined 
+        : (rawStatus as BudgetStatus) ?? BudgetStatus.Active,
+      
       pageNumber: queryState[keys.pageNumber],
       pageSize: queryState[keys.pageSize],
+      
+      // DODATKOWE POLE DLA UI: informuje komponenty (np. Select), co jest faktycznie w URL
+      // Jeśli URL jest pusty, traktujemy to jako 'Active'
+      activeFilterTab: rawStatus ?? BudgetStatus.Active
     };
   }, [queryState, keys]);
 
@@ -54,7 +68,12 @@ export const useBudgetFilters = (keyPrefix: string = '') => {
     const namespacedValues = Object.entries(values).reduce((acc, [key, val]) => {
       const namespacedKey = keys[key as FilterKeys];
       if (namespacedKey) {
-        acc[namespacedKey] = val === undefined ? null : val;
+        // Jeśli ustawiamy status na undefined (opcja Wszystkie), wpisujemy 'all' do URL
+        if (key === 'status' && val === undefined) {
+          acc[namespacedKey] = 'all';
+        } else {
+          acc[namespacedKey] = val === undefined ? null : val;
+        }
       }
       return acc;
     }, {} as Record<string, any>);

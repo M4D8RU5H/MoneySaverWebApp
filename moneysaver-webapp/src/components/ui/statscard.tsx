@@ -1,3 +1,5 @@
+"use client";
+
 import { type LucideIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -11,7 +13,9 @@ interface StatsCardProps {
   trend?: 'up' | 'down' | 'neutral';
   icon: LucideIcon;
   isLoading?: boolean;
-  className?: string; // DODAŁEM TEN PROP
+  className?: string;
+  // DODAŁEM VARIANT
+  variant?: 'default' | 'destructive'; 
 }
 
 export const StatsCard = ({ 
@@ -22,16 +26,22 @@ export const StatsCard = ({
   icon: Icon, 
   trend, 
   isLoading,
-  className, // ODBIERAMY GO
+  className,
+  variant = 'default', // Domyślna wartość
 }: StatsCardProps) => {
   if (isLoading) return <StatsCardSkeleton className={className} />;
 
+  // Dynamiczne klasy dla ikony w zależności od wariantu
+  const iconWrapperStyles = variant === 'destructive' 
+    ? "bg-destructive/10 text-destructive" 
+    : "bg-primary/10 text-primary";
+
   return (
-    <Card className={cn("border-none shadow-sm bg-card/50 overflow-hidden", className)}> {/* ŁĄCZYMY KLASY */}
+    <Card className={cn("border-none shadow-sm bg-card/50 overflow-hidden", className)}>
       <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
         <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
-        <div className="p-2 bg-primary/10 rounded-lg">
-          <Icon className="size-4 text-primary" />
+        <div className={cn("p-2 rounded-lg transition-colors", iconWrapperStyles)}>
+          <Icon className="size-4" />
         </div>
       </CardHeader>
       <CardContent>
@@ -62,7 +72,6 @@ export const StatsCard = ({
   );
 };
 
-// Dodajemy className również do skeletona, żeby layout się nie rozjeżdżał przy ładowaniu
 const StatsCardSkeleton = ({ className }: { className?: string }) => (
   <Card className={cn("border-none shadow-sm bg-card/50", className)}>
     <CardHeader className="flex flex-row items-center justify-between pb-2">

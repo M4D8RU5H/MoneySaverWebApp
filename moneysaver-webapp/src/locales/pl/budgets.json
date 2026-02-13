@@ -31,7 +31,7 @@
     },
     "historical_data": {
       "title": "Archiwalny widok transakcji",
-      "description": "Widoczne dane są kopią historyczną. Portfele i kategorie odzwierciedlają stan z dnia zamknięcia budżetu i mogą różnić się od ich obecnej formy lub już nie istnieć."
+      "description": "Widoczne dane są kopią historyczną. Transakcje, portfele i kategorie odzwierciedlają stan z dnia zakończenia budżetu i mogą różnić się od ich obecnej formy lub już nie istnieć."
     }
   },
   "actions": {

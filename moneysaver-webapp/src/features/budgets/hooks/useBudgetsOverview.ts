@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useBudgets } from "./api/useBudgets";
 import { useDeleteBudget } from "./api/useDeleteBudget";
-import { useCompleteBudget } from "./api/useCompleteBudget"; // Import nowego hooka
+import { useCompleteBudget } from "./api/useCompleteBudget";
 import { useBudgetFilters } from "../hooks/useBudgetFilters";
 
 export const useBudgetsOverview = () => {
@@ -13,18 +13,19 @@ export const useBudgetsOverview = () => {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingBudgetId, setEditingBudgetId] = useState<string | null>(null);
 
-  // Dane z API
+  // filters.status zwraca teraz poprawnie:
+  // - undefined (gdy w URL jest 'all')
+  // - BudgetStatus.Active (gdy URL jest pusty)
+  // - konkretną wartość (gdy wybrano filtr)
   const { data, isLoading } = useBudgets({
-    status: filters.status,
+    status: filters.status, 
     fromDate: filters.fromDate,
     toDate: filters.toDate,
   });
 
-  // Mutacje
   const { mutate: removeBudget } = useDeleteBudget();
   const { mutate: completeBudget } = useCompleteBudget();
 
-  // Handlers
   const handleView = (id: string) => {
     navigate(`/budgets/${id}`);
   };
@@ -49,6 +50,6 @@ export const useBudgetsOverview = () => {
     setEditingBudgetId,
     handleDelete,
     handleView,
-    handleComplete, // Przekazujemy nową funkcję
+    handleComplete,
   };
 };

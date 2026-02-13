@@ -99,4 +99,3 @@ export const useTransactionFilters = (keyPrefix: string = '') => {
 
   return { filters, setFilters, resetFilters };
 };
-
