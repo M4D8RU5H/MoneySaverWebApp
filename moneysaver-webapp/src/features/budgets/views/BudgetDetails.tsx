@@ -27,6 +27,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { TransactionFilterBar } from "@/features/transactions/components/TransactionFilterBar";
 import { TransactionList } from "@/features/transactions/components/list/TransactionList";
 import { UpdateBudgetForm } from "../components/forms/UpdateBudgetForm"; 
+import { UpdateTransactionForm } from "@/features/transactions/components/forms/UpdateTransactionForm"; // Dodany import
 import { PaginationBar } from "@/components/common/PaginationBar";
 import { CompleteBudgetDialog } from "../components/dialogs/CompleteBudgetDialog";
 import { DeleteBudgetDialog } from "../components/dialogs/DeleteBudgetDialog";
@@ -41,8 +42,10 @@ import { getIconByKey } from "@/features/visuals/utils/icon-mapper";
 export const BudgetDetails = ({ budgetId }: { budgetId: string }) => {
   const {
     t, budget, transactions, currency, pagination, isLoading, 
-    isDeletingBudget, isEditBudgetOpen, setIsEditBudgetOpen,
-    onPageChange, handleDeleteBudget, refreshAll
+    isEditBudgetOpen, setIsEditBudgetOpen,
+    editingTransactionParams, setEditingTransactionParams, // Odbieramy parametry edycji
+    onPageChange, handleDeleteBudget, refreshAll,
+    isDeletingBudget, handleToggleSelection, selectedIds, isSelectionMode 
   } = useBudgetDetails(budgetId);
 
   const { mutate: updateStatus, isPending: isUpdatingStatus } = useCompleteBudget();
@@ -83,7 +86,7 @@ export const BudgetDetails = ({ budgetId }: { budgetId: string }) => {
 
   return (
     <div className="space-y-6 lg:space-y-8 pb-10">
-      {/* HEADER */}
+      {/* HEADER - bez zmian */}
       <div className="flex flex-col gap-4">
         <Link 
           to="/budgets" 
@@ -195,7 +198,7 @@ export const BudgetDetails = ({ budgetId }: { budgetId: string }) => {
         </div>
       </div>
 
-      {/* STATS GRID */}
+      {/* STATS GRID - bez zmian */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
         <StatsCard title={t("budgets:details.limit")} amount={formatCurrency(budget?.limit ?? 0, currency)} icon={Scale} isLoading={isLoading} />
         <StatsCard title={t("budgets:details.spent")} amount={formatCurrency(budget?.spentAmount ?? 0, currency)} icon={PieChart} isLoading={isLoading} />
@@ -218,7 +221,6 @@ export const BudgetDetails = ({ budgetId }: { budgetId: string }) => {
 
       {/* TRANSACTIONS SECTION */}
       <div className="space-y-4 pt-4">
-        {/* NOWOŚĆ: Informacja o danych historycznych */}
         {isCompleted && (
           <Alert className="bg-blue-50/50 border-blue-200 dark:bg-blue-900/10 dark:border-blue-900/30">
             <Info className="h-4 w-4 text-blue-600 dark:text-blue-400" />
@@ -243,7 +245,9 @@ export const BudgetDetails = ({ budgetId }: { budgetId: string }) => {
              transactions={transactions} 
              isLoading={isLoading}
              readOnly={isCompleted} 
-             onAddClick={isCompleted ? undefined : () => {}} 
+             onEdit={(params) => setEditingTransactionParams(params)} // POPRAWKA: Przekazanie onEdit
+             onToggleSelection={handleToggleSelection}
+             selectedIds={selectedIds}
            />
            <PaginationBar 
              currentPage={pagination.pageNumber} totalPages={pagination.totalPages} 
@@ -253,7 +257,7 @@ export const BudgetDetails = ({ budgetId }: { budgetId: string }) => {
         </div>
       </div>
 
-      {/* DIALOGS */}
+      {/* EDIT BUDGET DIALOG */}
       {!isCompleted && (
         <Dialog open={isEditBudgetOpen} onOpenChange={setIsEditBudgetOpen}>
           <DialogContent className="sm:max-w-125 p-6 overflow-y-auto max-h-[90vh]">
@@ -263,6 +267,32 @@ export const BudgetDetails = ({ budgetId }: { budgetId: string }) => {
         </Dialog>
       )}
 
+      {/* POPRAWKA: Dialog edycji transakcji */}
+      <Dialog 
+        open={!!editingTransactionParams} 
+        onOpenChange={(open) => !open && setEditingTransactionParams(null)}
+      >
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">
+              {t("transactions:form.title.edit")}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {editingTransactionParams && (
+            <UpdateTransactionForm 
+              walletId={editingTransactionParams.walletId}
+              transactionId={editingTransactionParams.transactionId}
+              onSuccess={() => {
+                setEditingTransactionParams(null);
+                refreshAll();
+              }}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* INNE DIALOGI - bez zmian */}
       <CompleteBudgetDialog 
         open={isCompleteDialogOpen}
         onOpenChange={setIsCompleteDialogOpen}
