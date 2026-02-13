@@ -10,7 +10,7 @@ import { useBudgetFilters } from "../hooks/useBudgetFilters";
 import { cn } from "@/lib/utils";
 import { BudgetStatus } from "@/api/generated/models";
 import { DateRangePreset, resolveDateRange } from "@/utils";
-import { format } from "date-fns"; // Dodany import
+import { format } from "date-fns";
 
 // Shared Components
 import { DateRangePicker } from "@/components/common/DateRangePicker";
@@ -37,6 +37,7 @@ export const BudgetFilterBar = ({ className, keyPrefix }: Props) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
 
   const handleDateModeChange = (newMode: DateMode) => {
+    // TERAZ TS NIE BĘDZIE ZGŁASZAŁ BŁĘDU
     if (newMode === "range") {
       setFilters({ dateMode: newMode, range: undefined });
     } else if (newMode === "presets") {
@@ -61,7 +62,6 @@ export const BudgetFilterBar = ({ className, keyPrefix }: Props) => {
             from={filters.fromDate ?? undefined}
             to={filters.toDate ?? undefined}
             onUpdate={(r) => {
-              // Kluczowa zmiana: używamy format() zamiast toISOString()
               const start = r?.from ? format(r.from, "yyyy-MM-dd") : undefined;
               const end = r?.to ? format(r.to, "yyyy-MM-dd") : undefined;
               

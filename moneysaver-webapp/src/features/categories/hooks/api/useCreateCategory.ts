@@ -7,7 +7,6 @@ import {
   useCreateCategory as useCreateCategoryOrval, 
   getGetCategoriesQueryKey 
 } from "@/api/generated/categories/categories"; 
-import { getErrorMessage } from "@/lib/i18n/getErrorMessage";
 
 export const useCreateCategory = () => {
   const { t, i18n } = useTranslation("categories"); 
@@ -21,10 +20,6 @@ export const useCreateCategory = () => {
         });
         
         toast.success(t("form.success_message"));
-      },
-      onError: (error) => {
-        const message = getErrorMessage(error, t, i18n);
-        toast.error(message);
       },
     },
   });

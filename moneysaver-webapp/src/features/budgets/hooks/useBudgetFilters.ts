@@ -8,7 +8,21 @@ import {
 } from "nuqs";
 import { useMemo } from "react";
 import { BudgetStatus } from "@/api/generated/models";
-import { DateRangePreset } from "@/utils";
+import { DateRangePreset, resolveDateRange } from "@/utils";
+
+// Definiujemy interfejs, aby setFilters wiedziało o wszystkich polach
+export interface BudgetFilters {
+  fromDate: string | undefined;
+  toDate: string | undefined;
+  status: BudgetStatus | undefined;
+  range: string;
+  dateMode: DateMode;
+  pageNumber: number;
+  pageSize: number;
+  rawStatus: string;
+}
+
+type DateMode = "month" | "presets" | "range";
 
 const filterParsers = {
   fromDate: parseAsString,
@@ -44,23 +58,36 @@ export const useBudgetFilters = (keyPrefix: string = '') => {
   });
 
   const filters = useMemo(() => {
-    const rawStatus = queryState[keys.status];
+    // result zbiera wszystkie wartości z parserów (nuqs)
+    const result = {} as any;
+    (Object.keys(filterParsers) as FilterKeys[]).forEach((key) => {
+      const namespacedKey = keys[key];
+      result[key] = queryState[namespacedKey] ?? (filterParsers[key] as any).defaultValue;
+    });
 
+    // Logika naprawcza dla dat
+    if (!result.fromDate || !result.toDate) {
+      const presetValue = Object.values(DateRangePreset).find(
+        (v) => v.toLowerCase() === String(result.range).toLowerCase()
+      );
+      const resolved = resolveDateRange((presetValue as any) || DateRangePreset.Last30Days);
+      result.fromDate = resolved.fromDate;
+      result.toDate = resolved.toDate;
+    }
+
+    const rawStatus = result.status;
+
+    // Zwracamy pełny obiekt rzutowany na nasz interfejs
     return {
-      fromDate: queryState[keys.fromDate] ?? undefined,
-      toDate: queryState[keys.toDate] ?? undefined,
-      range: queryState[keys.range],
-      dateMode: queryState[keys.dateMode],
+      ...result,
       status: rawStatus === 'all' 
         ? undefined 
         : (rawStatus as BudgetStatus) ?? BudgetStatus.Active,
-      pageNumber: queryState[keys.pageNumber],
-      pageSize: queryState[keys.pageSize],
       rawStatus: rawStatus ?? BudgetStatus.Active
-    };
+    } as BudgetFilters;
   }, [queryState, keys]);
 
-  const setFilters = (values: Partial<typeof filters>, options?: Options) => {
+  const setFilters = (values: Partial<BudgetFilters>, options?: Options) => {
     const namespacedValues = Object.entries(values).reduce((acc, [key, val]) => {
       const namespacedKey = keys[key as FilterKeys];
       if (namespacedKey) {
@@ -90,4 +117,3 @@ export const useBudgetFilters = (keyPrefix: string = '') => {
 
   return { filters, setFilters, resetFilters };
 };
-

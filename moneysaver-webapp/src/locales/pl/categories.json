@@ -24,6 +24,9 @@
       }
     }
   },
+  "messages": {
+    "delete_success": "Kategoria została usunięta."
+  },
   "form": {
     "title": {
       "add": "Dodaj nową kategorię",

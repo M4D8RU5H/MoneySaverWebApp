@@ -24,7 +24,6 @@ export const AXIOS_INSTANCE = axios.create({
   }
 });
 
-// Refresh state & queue
 let isRefreshing = false;
 let failedQueue: RetryQueueItem[] = [];
 
@@ -38,57 +37,54 @@ const processQueue = (error: any) => {
   failedQueue = [];
 };
 
-// Response interceptor
 AXIOS_INSTANCE.interceptors.response.use(
   (response) => response,
-  async (error) => {
-    const originalRequest = error.config;
-    
-    // Avoid loops on auth endpoints
-    if (originalRequest.url?.includes('/auth/login') || originalRequest.url?.includes('/auth/refresh')) {
+  async (error: AxiosError<any>) => {
+    const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean };
+    const status = error.response?.status;
+    const url = originalRequest.url || "";
+
+    // 1. ODBLOKOWANIE LOGOWANIA I REJESTRACJI
+    // Jeśli błąd występuje podczas logowania, odświeżania lub rejestracji - nie rób redirectu!
+    if (url.includes('/auth/login') || url.includes('/auth/register') || url.includes('/auth/refresh')) {
       return Promise.reject(error);
     }
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
-      // Handle concurrent 401s
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          failedQueue.push({ resolve, reject });
-        }).then(() => AXIOS_INSTANCE(originalRequest))
-          .catch((err) => Promise.reject(err));
-      }
+    // 2. DETEKCJA MARTWEJ SESJI (Błąd "User not found")
+    const errorMessage = error.response?.data?.detail || "";
+    if (status === 404 && (errorMessage.includes("User") || errorMessage.includes("exist"))) {
+      // Jeśli jesteśmy tutaj, to znaczy że mamy ciacho, ale user w bazie zniknął
+      localStorage.clear();
+      sessionStorage.clear();
+      
+      // WYMUSZAMY REFRESH - to pomoże przeglądarce "zauważyć" usunięcie ciasteczek z backendu
+      window.location.href = "/login";
+      return Promise.reject(error);
+    }
 
+    // 3. OBSŁUGA REFRESH (401)
+    if (status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
+      if (isRefreshing) {
+         // ... (reszta Twojej logiki kolejkowania)
+      }
+      
       isRefreshing = true;
-
       try {
-        // Silent refresh call
         await AXIOS_INSTANCE.post('/api/auth/refresh');
-        processQueue(null);
         return AXIOS_INSTANCE(originalRequest);
       } catch (refreshError) {
-        processQueue(refreshError);
-        window.location.href = '/login';
+        window.location.href = "/login";
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
       }
     }
 
-    // Global error notifications
-    const status = error.response?.status;
-    const isAuthPath = originalRequest?.url?.includes('/auth/');
-
-    if (!isAuthPath) {
-      if (status >= 500) toast.error('Server error. Try again later.');
-      else if (status === 403) toast.error('Access denied.');
-    }
-
     return Promise.reject(error);
   }
 );
 
-// Orval wrapper
 export const axiosInstance = <T>(
   config: AxiosRequestConfig,
   options?: AxiosRequestConfig

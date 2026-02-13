@@ -13,7 +13,6 @@ import { useRemoveTransactions } from "@/features/transactions/hooks/api/useRemo
 // Filters & Utils
 import { useTransactionFilters } from "@/features/transactions/hooks/useTransactionFilters";
 import { mapToBudgetParams } from "@/features/transactions/utils/filter-mappers";
-import { resolveDateRange, DateRangePreset } from "@/utils";
 
 export const useBudgetDetails = (budgetId: string) => {
   const { t } = useTranslation(["budgets", "transactions", "common"]);
@@ -28,35 +27,34 @@ export const useBudgetDetails = (budgetId: string) => {
   } | null>(null);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
+  // --- Data Fetching (Budget) ---
+  const { data: budget, isLoading: isBudgetLoading, refetch: refetchBudget } = useGetBudget(budgetId);
+
   // --- Filter Logic ---
   const { filters, setFilters } = useTransactionFilters(`budget_${budgetId}`);
-  const defaultDates = useMemo(() => resolveDateRange(DateRangePreset.Last30Days), []);
 
   useEffect(() => {
-    if (!filters.fromDate && !filters.toDate && !filters.range) {
+    if (!budget) return;
+
+    const shouldSyncFilters = filters.range !== "custom" || !filters.fromDate || !filters.toDate;
+
+    if (shouldSyncFilters) {
       setFilters({
-        dateMode: "presets",
-        range: DateRangePreset.Last30Days,
-        fromDate: defaultDates.fromDate,
-        toDate: defaultDates.toDate,
+        dateMode: "range",
+        range: "custom",  
+        fromDate: budget.startDate,
+        toDate: budget.endDate,
         pageNumber: 1,
         pageSize: 50,
       });
     }
-  }, [filters, defaultDates, setFilters]);
+  }, [budget, setFilters]);
 
   const transactionParams = useMemo(() => {
-    const mapped = mapToBudgetParams(filters);
-    return {
-      ...mapped,
-      fromDate: mapped.fromDate || defaultDates.fromDate,
-      toDate: mapped.toDate || defaultDates.toDate,
-    };
-  }, [filters, defaultDates]);
+    return mapToBudgetParams(filters);
+  }, [filters]);
 
-  // --- Data Fetching ---
-  const { data: budget, isLoading: isBudgetLoading, refetch: refetchBudget } = useGetBudget(budgetId);
-  
+  // --- Data Fetching (Transactions) ---
   const { 
     data: transactionsData, 
     isLoading: isTransactionsLoading, 
@@ -69,7 +67,7 @@ export const useBudgetDetails = (budgetId: string) => {
     onSuccess: () => {
       setSelectedIds([]);
       refetchTransactions();
-      refetchBudget(); // Odświeżamy budżet, bo spentAmount się zmieniło
+      refetchBudget(); 
     }
   });
 
