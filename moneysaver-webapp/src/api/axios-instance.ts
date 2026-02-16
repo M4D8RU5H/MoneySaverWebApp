@@ -24,16 +24,19 @@ export const AXIOS_INSTANCE = axios.create({
   }
 });
 
+// --- LOGIKA KOLEJKI (Naprawa Race Condition) ---
 let isRefreshing = false;
-let failedQueue: RetryQueueItem[] = [];
+let failedQueue: any[] = [];
 
-interface RetryQueueItem {
-  resolve: (value?: any) => void;
-  reject: (error?: any) => void;
-}
-
-const processQueue = (error: any) => {
-  failedQueue.forEach((prom) => error ? prom.reject(error) : prom.resolve());
+const processQueue = (error: any, token: any = null) => {
+  failedQueue.forEach((prom) => {
+    if (error) {
+      prom.reject(error);
+    } else {
+      prom.resolve(token);
+    }
+  });
+  
   failedQueue = [];
 };
 
@@ -45,7 +48,7 @@ AXIOS_INSTANCE.interceptors.response.use(
     const url = originalRequest.url || "";
 
     // 1. ODBLOKOWANIE LOGOWANIA I REJESTRACJI
-    // Jeśli błąd występuje podczas logowania, odświeżania lub rejestracji - nie rób redirectu!
+    // Ignoruj błędy na endpointach auth, żeby nie zapętlić
     if (url.includes('/auth/login') || url.includes('/auth/register') || url.includes('/auth/refresh')) {
       return Promise.reject(error);
     }
@@ -53,28 +56,57 @@ AXIOS_INSTANCE.interceptors.response.use(
     // 2. DETEKCJA MARTWEJ SESJI (Błąd "User not found")
     const errorMessage = error.response?.data?.detail || "";
     if (status === 404 && (errorMessage.includes("User") || errorMessage.includes("exist"))) {
-      // Jeśli jesteśmy tutaj, to znaczy że mamy ciacho, ale user w bazie zniknął
       localStorage.clear();
       sessionStorage.clear();
-      
-      // WYMUSZAMY REFRESH - to pomoże przeglądarce "zauważyć" usunięcie ciasteczek z backendu
       window.location.href = "/login";
       return Promise.reject(error);
     }
 
     // 3. OBSŁUGA REFRESH (401)
     if (status === 401 && !originalRequest._retry) {
-      originalRequest._retry = true;
-      if (isRefreshing) {
-         // ... (reszta Twojej logiki kolejkowania)
-      }
       
+      // A. JEŚLI REFRESH JUŻ TRWA -> DODAJ DO KOLEJKI
+      if (isRefreshing) {
+        return new Promise(function(resolve, reject) {
+          failedQueue.push({ resolve, reject });
+        })
+        .then(() => {
+          // Kiedy refresh się uda, ponów to zapytanie
+          return AXIOS_INSTANCE(originalRequest);
+        })
+        .catch((err) => {
+          return Promise.reject(err);
+        });
+      }
+
+      // B. JEŚLI JESTEŚMY PIERWSI -> ROZPOCZNIJ REFRESH
+      originalRequest._retry = true;
       isRefreshing = true;
+
       try {
+        // Wyślij TYLKO JEDEN request o refresh
         await AXIOS_INSTANCE.post('/api/auth/refresh');
+        
+        // Sukces: Przetwórz kolejkę oczekujących zapytań (odblokuj je)
+        processQueue(null);
+        
+        // I ponów to zapytanie, które wywołało proces
         return AXIOS_INSTANCE(originalRequest);
-      } catch (refreshError) {
-        window.location.href = "/login";
+
+      } catch (refreshError: any) {
+        // Porażka: Odrzuć wszystkie oczekujące zapytania
+        processQueue(refreshError, null);
+        
+        // --- NAPRAWA WYLOGOWYWANIA PRZY BŁĘDZIE 500 ---
+        // Wyloguj TYLKO jeśli refresh token jest nieważny (401/403).
+        // Jeśli to błąd serwera (500, timeout, SQL Exception), NIE wylogowuj.
+        if (refreshError.response?.status === 401 || refreshError.response?.status === 403) {
+            window.location.href = "/login";
+        } else {
+            // Opcjonalnie: Wyświetl toast z błędem technicznym
+            toast.error("Wystąpił błąd odświeżania sesji. Spróbuj odświeżyć stronę.");
+        }
+        
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

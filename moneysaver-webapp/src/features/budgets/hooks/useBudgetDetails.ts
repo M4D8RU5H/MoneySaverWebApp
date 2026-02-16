@@ -27,6 +27,11 @@ export const useBudgetDetails = (budgetId: string) => {
   } | null>(null);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
+  // --- State do kontroli inicjalizacji filtrów ---
+  // Przechowujemy ID budżetu, dla którego ostatnio ustawiliśmy filtry.
+  // Dzięki temu zrobimy to tylko raz na wejście.
+  const [initializedBudgetId, setInitializedBudgetId] = useState<string | null>(null);
+
   // --- Data Fetching (Budget) ---
   const { data: budget, isLoading: isBudgetLoading, refetch: refetchBudget } = useGetBudget(budgetId);
 
@@ -34,21 +39,27 @@ export const useBudgetDetails = (budgetId: string) => {
   const { filters, setFilters } = useTransactionFilters(`budget_${budgetId}`);
 
   useEffect(() => {
+    // 1. Jeśli budżet się nie załadował, czekamy.
     if (!budget) return;
 
-    const shouldSyncFilters = filters.range !== "custom" || !filters.fromDate || !filters.toDate;
+    // 2. Jeśli już ustawiliśmy filtry dla TEGO budżetu, nie rób tego ponownie.
+    // To pozwala użytkownikowi zmieniać daty do woli.
+    if (initializedBudgetId === budgetId) return;
 
-    if (shouldSyncFilters) {
-      setFilters({
-        dateMode: "range",
-        range: "custom",  
-        fromDate: budget.startDate,
-        toDate: budget.endDate,
-        pageNumber: 1,
-        pageSize: 50,
-      });
-    }
-  }, [budget, setFilters]);
+    // 3. Ustawiamy filtry startowe (tylko raz)
+    setFilters({
+      dateMode: "range",
+      range: "custom",   
+      fromDate: budget.startDate,
+      toDate: budget.endDate,
+      pageNumber: 1,
+      pageSize: 50,
+    });
+
+    // 4. Oznaczamy ten budżet jako "zainicjowany"
+    setInitializedBudgetId(budgetId);
+
+  }, [budget, budgetId, initializedBudgetId, setFilters]);
 
   const transactionParams = useMemo(() => {
     return mapToBudgetParams(filters);

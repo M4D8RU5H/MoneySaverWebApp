@@ -16,7 +16,7 @@ export const TopBar = () => {
   const toggleTheme = () => document.documentElement.classList.toggle('dark');
 
   const handleProfileClick = () => {
-    navigate("/settings");
+    navigate("/profile");
   };
 
   const formatUserEmail = (email?: string | null) => {
