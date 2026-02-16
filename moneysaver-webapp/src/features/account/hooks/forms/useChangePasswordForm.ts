@@ -5,27 +5,27 @@ import * as z from "zod";
 import { useChangePassword } from "@/features/account/hooks/api/useChangePassword";
 import { setServerErrors } from "@/utils";
 import type { ChangePasswordRequest } from "@/api/generated/models";
+import { getStrongPasswordSchema } from "@/utils/passwordSchema";
 
-const getPasswordSchema = (t: (key: string) => string) => z.object({
+const getChangePasswordSchema = (t: (key: string) => string) => z.object({
   currentPassword: z.string()
-    .min(1, { message: t("validation.password_required") }),
-  newPassword: z.string()
-    .min(8, { message: t("validation.password_too_short") }),
+    .min(1, { message: t("errors.user.password.required") }),
+  newPassword: getStrongPasswordSchema(t),
   confirmNewPassword: z.string()
     .min(1, { message: t("validation.confirm_password_required") }),
 }).refine((data) => data.newPassword === data.confirmNewPassword, {
-  message: t("validation.passwords_must_match"),
+  message: t("errors.user.password.mismatch"),
   path: ["confirmNewPassword"],
 });
 
-type PasswordFormValues = z.infer<ReturnType<typeof getPasswordSchema>>;
+type PasswordFormValues = z.infer<ReturnType<typeof getChangePasswordSchema>>;
 
 export const useChangePasswordForm = () => {
   const { t, i18n } = useTranslation("account");
   const { mutate: changePassword, isPending } = useChangePassword();
 
   const form = useForm<PasswordFormValues>({
-    resolver: zodResolver(getPasswordSchema(t)),
+    resolver: zodResolver(getChangePasswordSchema(t)),
     mode: "onChange",
     defaultValues: {
       currentPassword: "",

@@ -18,7 +18,6 @@ import { useChangePasswordForm } from "../../hooks/forms/useChangePasswordForm";
 export const ChangePasswordForm = () => {
   const { form, submit, isPending, isValid, t } = useChangePasswordForm();
   
-  // Only two states needed now
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
 
@@ -34,7 +33,7 @@ export const ChangePasswordForm = () => {
         <Form {...form}>
           <form onSubmit={submit} className="space-y-4 max-w-md" autoComplete="off">
             
-            {/* Current Password - Independent toggle */}
+            {/* Current Password */}
             <FormField
               control={form.control}
               name="currentPassword"
@@ -64,7 +63,7 @@ export const ChangePasswordForm = () => {
               )}
             />
 
-            {/* New Password - Toggle controls this AND the confirm field */}
+            {/* New Password */}
             <FormField
               control={form.control}
               name="newPassword"
@@ -94,7 +93,7 @@ export const ChangePasswordForm = () => {
               )}
             />
 
-            {/* Confirm New Password - Type depends on showNew state, no icon here */}
+            {/* Confirm New Password */}
             <FormField
               control={form.control}
               name="confirmNewPassword"
