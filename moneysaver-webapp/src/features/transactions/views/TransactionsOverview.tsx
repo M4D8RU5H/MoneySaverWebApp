@@ -77,7 +77,7 @@ export const TransactionsOverview = () => {
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>{t("common:actions.cancel")}</AlertDialogCancel>
+                  <AlertDialogCancel>{t("transactions:list.actions.delete_confirm.cancel")}</AlertDialogCancel>
                   <AlertDialogAction onClick={handleBulkDelete} className="bg-destructive hover:bg-destructive/90 text-white">
                     {t("common:actions.confirm_delete")}
                   </AlertDialogAction>

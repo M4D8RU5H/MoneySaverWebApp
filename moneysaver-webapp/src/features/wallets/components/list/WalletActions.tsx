@@ -76,21 +76,21 @@ export const WalletActions = ({ onEdit, onDelete }: WalletActionsProps) => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {t("list.actions.delete_confirm.title")}
+              {t("delete_confirm.title")}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t("list.actions.delete_confirm.description")}
+              {t("delete_confirm.description")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={(e) => e.stopPropagation()}>
-              {t("list.actions.delete_confirm.cancel")}
+              {t("delete_confirm.cancel")}
             </AlertDialogCancel>
             <AlertDialogAction 
               onClick={handleConfirmDelete} 
               className="bg-destructive hover:bg-destructive/90 text-white"
             >
-              {t("list.actions.delete_confirm.confirm")}
+              {t("delete_confirm.confirm")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

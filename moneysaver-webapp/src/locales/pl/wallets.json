@@ -34,7 +34,7 @@
   },
   "delete_confirm": {
     "title": "Czy na pewno chcesz usunąć ten portfel?",
-    "description": "Tej operacji nie możesz cofnąć. Portfel \"{{name}}\" zostanie trwale usunięty wraz z całą historią transakcji.",
+    "description": "Tej operacji nie możesz cofnąć. Portfel zostanie trwale usunięty wraz z całą historią transakcji.",
     "confirm": "Usuń",
     "cancel": "Anuluj"
   },

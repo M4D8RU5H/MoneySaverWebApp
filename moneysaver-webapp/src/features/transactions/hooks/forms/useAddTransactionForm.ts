@@ -16,13 +16,13 @@ export const useAddTransactionForm = (onSuccess?: () => void, defaultWalletId?: 
   const { mutate, isPending } = useAddTransaction();
   const schema = useMemo(() => getTransactionFormSchema(t), [t]);
 
-  const form = useForm<TransactionFormValues>({
+const form = useForm<TransactionFormValues>({
     resolver: zodResolver(schema) as any,
     defaultValues: {
       walletId: defaultWalletId || "",
       categoryId: "",
       type: TransactionType.Expense,
-      amount: undefined as unknown as number, 
+      amount: "" as unknown as number, 
       description: "",
       date: new Date(),
     },
