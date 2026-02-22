@@ -116,17 +116,6 @@ export const TransactionsOverview = () => {
         )}
       </div>
 
-      {/* 2. STATS */}
-      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        <StatsCard 
-          title={t("transactions:overview.stats.total_amount")} 
-          amount={formatCurrency(totalAmount, commonCurrency)} 
-          changeDescription={t("transactions:overview.stats.converted_to", { code: commonCurrency?.code })}
-          icon={Scale}
-          isLoading={isLoading}
-        />
-      </div>
-
       {/* 3. FILTERS */}
       <div className="rounded-xl border bg-card/50 p-4 shadow-sm">
         <TransactionFilterBar keyPrefix="overview" typeMode="optional" />
