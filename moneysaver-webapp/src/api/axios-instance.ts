@@ -1,8 +1,11 @@
 import axios, { type AxiosRequestConfig, AxiosError } from 'axios';
 import { toast } from 'sonner';
 
+// prioritize docker environment variable, fallback to local https
+const API_URL = import.meta.env.VITE_API_URL || 'https://localhost:7101';
+
 export const AXIOS_INSTANCE = axios.create({
-  baseURL: 'https://localhost:7101',
+  baseURL: API_URL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -24,7 +27,6 @@ export const AXIOS_INSTANCE = axios.create({
   }
 });
 
-// --- LOGIKA KOLEJKI (Naprawa Race Condition) ---
 let isRefreshing = false;
 let failedQueue: any[] = [];
 
@@ -47,13 +49,10 @@ AXIOS_INSTANCE.interceptors.response.use(
     const status = error.response?.status;
     const url = originalRequest.url || "";
 
-    // 1. ODBLOKOWANIE LOGOWANIA I REJESTRACJI
-    // Ignoruj błędy na endpointach auth, żeby nie zapętlić
     if (url.includes('/auth/login') || url.includes('/auth/register') || url.includes('/auth/refresh')) {
       return Promise.reject(error);
     }
 
-    // 2. DETEKCJA MARTWEJ SESJI (Błąd "User not found")
     const errorMessage = error.response?.data?.detail || "";
     if (status === 404 && (errorMessage.includes("User") || errorMessage.includes("exist"))) {
       localStorage.clear();
@@ -62,16 +61,13 @@ AXIOS_INSTANCE.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    // 3. OBSŁUGA REFRESH (401)
     if (status === 401 && !originalRequest._retry) {
       
-      // A. JEŚLI REFRESH JUŻ TRWA -> DODAJ DO KOLEJKI
       if (isRefreshing) {
         return new Promise(function(resolve, reject) {
           failedQueue.push({ resolve, reject });
         })
         .then(() => {
-          // Kiedy refresh się uda, ponów to zapytanie
           return AXIOS_INSTANCE(originalRequest);
         })
         .catch((err) => {
@@ -79,31 +75,23 @@ AXIOS_INSTANCE.interceptors.response.use(
         });
       }
 
-      // B. JEŚLI JESTEŚMY PIERWSI -> ROZPOCZNIJ REFRESH
       originalRequest._retry = true;
       isRefreshing = true;
 
       try {
-        // Wyślij TYLKO JEDEN request o refresh
         await AXIOS_INSTANCE.post('/api/auth/refresh');
         
-        // Sukces: Przetwórz kolejkę oczekujących zapytań (odblokuj je)
         processQueue(null);
         
-        // I ponów to zapytanie, które wywołało proces
         return AXIOS_INSTANCE(originalRequest);
 
       } catch (refreshError: any) {
-        // Porażka: Odrzuć wszystkie oczekujące zapytania
+
         processQueue(refreshError, null);
         
-        // --- NAPRAWA WYLOGOWYWANIA PRZY BŁĘDZIE 500 ---
-        // Wyloguj TYLKO jeśli refresh token jest nieważny (401/403).
-        // Jeśli to błąd serwera (500, timeout, SQL Exception), NIE wylogowuj.
         if (refreshError.response?.status === 401 || refreshError.response?.status === 403) {
             window.location.href = "/login";
         } else {
-            // Opcjonalnie: Wyświetl toast z błędem technicznym
             toast.error("Wystąpił błąd odświeżania sesji. Spróbuj odświeżyć stronę.");
         }
         
