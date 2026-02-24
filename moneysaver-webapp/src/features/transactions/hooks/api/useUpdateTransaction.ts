@@ -17,14 +17,22 @@ export const useUpdateTransaction = () => {
   return useOrvalUpdateTransaction({
     mutation: {
       onSuccess: async (_data, variables) => {
+        // 1. Invalidate general lists (Transactions, Wallets, Budgets)
         await invalidateFinancialData();
 
+        // 2. Invalidate the specific transaction at the SOURCE wallet path
         await queryClient.invalidateQueries({
-          queryKey: getGetTransactionQueryKey(
-            variables.walletId, 
-            variables.transactionId
-          ),
+          queryKey: getGetTransactionQueryKey(variables.walletId, variables.transactionId),
         });
+
+        // 3. Invalidate the specific transaction at the DESTINATION wallet path
+        // This is crucial if the walletId was changed during update
+        const nextWalletId = variables.data.destinationWalletId;
+        if (nextWalletId && nextWalletId !== variables.walletId) {
+          await queryClient.invalidateQueries({
+            queryKey: getGetTransactionQueryKey(nextWalletId, variables.transactionId),
+          });
+        }
 
         toast.success(t("messages.update_success"));
       },

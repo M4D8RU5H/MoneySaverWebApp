@@ -14,25 +14,30 @@ import type { TransactionFormValues } from "./useTransactionFormSchema";
 export const useUpdateTransactionForm = (walletId: string, transactionId: string, onSuccess?: () => void) => {
   const { t, i18n } = useTranslation("transactions");
   const { mutate, isPending: isUpdating } = useUpdateTransaction();
-  
-  // Fetch existing transaction data
   const { data: transaction, isLoading: isFetching } = useTransaction(walletId, transactionId);
-  
   const schema = useMemo(() => getTransactionFormSchema(t), [t]);
 
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(schema) as any,
+    defaultValues: {
+      walletId: walletId,
+      categoryId: "",
+      type: "Expense",
+      amount: 0,
+      description: "",
+      date: new Date(),
+    }
   });
 
-  // Sync form with fetched data
+  // Manual reset when data arrives - more stable for subsequent opens
   useEffect(() => {
     if (transaction) {
       form.reset({
-        walletId: transaction.walletId || walletId,
-        categoryId: transaction.category?.categoryId || "",
-        type: transaction.type!,
-        amount: transaction.amount,
-        description: transaction.description || "",
+        walletId: transaction.walletId ? String(transaction.walletId) : walletId,
+        categoryId: transaction.category?.categoryId ? String(transaction.category.categoryId) : "",
+        type: transaction.type as any,
+        amount: transaction.amount ?? 0,
+        description: transaction.description ?? "",
         date: transaction.date ? parseISO(transaction.date) : new Date(),
       });
     }
@@ -55,5 +60,5 @@ export const useUpdateTransactionForm = (walletId: string, transactionId: string
     });
   };
 
-  return { form, onSubmit: form.handleSubmit(onSubmit), isFetching, isUpdating, t };
+  return { form, onSubmit: form.handleSubmit(onSubmit), isFetching, isUpdating, t, hasData: !!transaction };
 };

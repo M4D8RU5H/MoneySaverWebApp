@@ -140,7 +140,7 @@ export const TransactionsOverview = () => {
         </div>
       </div>
 
-      {/* --- EDIT TRANSACTION DIALOG --- */}
+{/* --- EDIT TRANSACTION DIALOG --- */}
       <Dialog 
         open={!!editingParams} 
         onOpenChange={(open) => !open && setEditingParams(null)}
@@ -154,6 +154,8 @@ export const TransactionsOverview = () => {
           
           {editingParams && (
             <UpdateTransactionForm 
+              // DODAJ TĘ LINIJKĘ - wymusi całkowity reset hooków i formularza
+              key={`${editingParams.transactionId}-${editingParams.walletId}`} 
               walletId={editingParams.walletId}
               transactionId={editingParams.transactionId}
               onSuccess={handleEditSuccess}
