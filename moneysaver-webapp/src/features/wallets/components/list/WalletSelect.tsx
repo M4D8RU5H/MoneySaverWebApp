@@ -18,7 +18,7 @@ interface WalletSelectProps {
   onChange: (value: string) => void;
   placeholder?: string;
   error?: boolean;
-  autoSelect?: boolean; // <--- 1. DODANY PROP
+  autoSelect?: boolean;
 }
 
 export const WalletSelect = ({ value, onChange, placeholder, error, autoSelect = true }: WalletSelectProps) => {
@@ -26,7 +26,6 @@ export const WalletSelect = ({ value, onChange, placeholder, error, autoSelect =
   const wallets = data?.wallets ?? [];
 
   React.useEffect(() => {
-    // 2. BLOKADA DLA EDYCJI
     if (!autoSelect) return;
 
     if (!isLoading && wallets.length > 0) {
@@ -45,7 +44,7 @@ export const WalletSelect = ({ value, onChange, placeholder, error, autoSelect =
 
   return (
     <Select 
-      key={wallets.length ? "loaded" : "loading"} 
+      key={`${value}-${wallets.length}`} 
       value={value ? String(value) : undefined} 
       onValueChange={onChange}
     >

@@ -20,7 +20,7 @@ interface CategorySelectProps {
   onChange: (value: string) => void;
   placeholder?: string;
   error?: boolean;
-  autoSelect?: boolean; // Prop blokujący nadpisywanie w trybie edycji
+  autoSelect?: boolean; 
 }
 
 export const CategorySelect = ({
@@ -35,7 +35,7 @@ export const CategorySelect = ({
   const categories = data?.categories ?? [];
 
   React.useEffect(() => {
-    if (!autoSelect) return; // W trybie edycji komponent jest głuchy na auto-wybór
+    if (!autoSelect) return; 
 
     if (!isLoading && categories.length > 0) {
       const stringValue = value ? String(value) : undefined;
@@ -53,7 +53,6 @@ export const CategorySelect = ({
 
   return (
     <Select 
-      // TO JEST TEN BRAKUJĄCY KLUCZ: Wymusza odświeżenie wizualne Radixa, gdy wpadnie ID z bazy!
       key={`${type}-${value}-${categories.length}`} 
       value={value ? String(value) : undefined} 
       onValueChange={onChange}
