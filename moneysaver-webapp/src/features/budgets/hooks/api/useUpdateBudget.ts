@@ -2,17 +2,27 @@
 
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { useUpdateBudget as useOrvalUpdateBudget } from "@/api/generated/budgets/budgets";
+import { useQueryClient } from "@tanstack/react-query";
+import { 
+  useUpdateBudget as useOrvalUpdateBudget,
+  getGetBudgetQueryKey 
+} from "@/api/generated/budgets/budgets";
 import { useInvalidateFinancialData } from "@/features/common/hooks/useInvalidateFinancialData";
 
 export const useUpdateBudget = () => {
   const { t } = useTranslation("budgets");
-  const invalidate = useInvalidateFinancialData();
+  const queryClient = useQueryClient();
+  const invalidateFinancialData = useInvalidateFinancialData();
 
   return useOrvalUpdateBudget({
     mutation: {
-      onSuccess: async () => {
-        await invalidate();
+      onSuccess: async (_data, variables) => {
+        await invalidateFinancialData();
+
+        await queryClient.invalidateQueries({
+          queryKey: getGetBudgetQueryKey(variables.id),
+        });
+
         toast.success(t("messages.update_success"));
       },
       onError: () => {
