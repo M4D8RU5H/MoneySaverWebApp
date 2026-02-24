@@ -7,7 +7,6 @@ import { TransactionFormInner } from "./TransactionFormInner";
 export const UpdateTransactionForm = ({ walletId, transactionId, onSuccess }: { walletId: string, transactionId: string, onSuccess?: () => void }) => {
   const { isFetching, isUpdating, t, hasData, ...props } = useUpdateTransactionForm(walletId, transactionId, onSuccess);
 
-  // Nie pokazujemy formularza, dopóki dane nie siedzą w state'cie.
   if (isFetching || !hasData) {
     return (
       <div className="flex h-72 items-center justify-center">
@@ -18,7 +17,7 @@ export const UpdateTransactionForm = ({ walletId, transactionId, onSuccess }: { 
 
   return (
     <TransactionFormInner 
-      {...props} 
+      {...props}
       t={t}
       isPending={isUpdating} 
       isTypeDisabled 

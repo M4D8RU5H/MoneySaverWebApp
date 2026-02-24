@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { useWallets } from "../../hooks/api/useWallets";
 import { WalletDisplay } from "./WalletDisplay";
 import { 
@@ -17,11 +18,26 @@ interface WalletSelectProps {
   onChange: (value: string) => void;
   placeholder?: string;
   error?: boolean;
+  autoSelect?: boolean; // <--- 1. DODANY PROP
 }
 
-export const WalletSelect = ({ value, onChange, placeholder, error }: WalletSelectProps) => {
+export const WalletSelect = ({ value, onChange, placeholder, error, autoSelect = true }: WalletSelectProps) => {
   const { data, isLoading } = useWallets();
   const wallets = data?.wallets ?? [];
+
+  React.useEffect(() => {
+    // 2. BLOKADA DLA EDYCJI
+    if (!autoSelect) return;
+
+    if (!isLoading && wallets.length > 0) {
+      const stringValue = value ? String(value) : undefined;
+      const isValid = wallets.some((w) => String(w.walletId) === stringValue);
+
+      if (!stringValue || !isValid) {
+        onChange(String(wallets[0].walletId));
+      }
+    }
+  }, [isLoading, wallets, value, onChange, autoSelect]);
 
   if (isLoading) {
     return <Skeleton className="h-16 w-full rounded-md" />;
@@ -29,6 +45,7 @@ export const WalletSelect = ({ value, onChange, placeholder, error }: WalletSele
 
   return (
     <Select 
+      key={wallets.length ? "loaded" : "loading"} 
       value={value ? String(value) : undefined} 
       onValueChange={onChange}
     >

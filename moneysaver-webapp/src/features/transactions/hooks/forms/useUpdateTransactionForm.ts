@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useEffect } from "react";
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
@@ -19,6 +19,7 @@ export const useUpdateTransactionForm = (walletId: string, transactionId: string
 
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(schema) as any,
+    // defaultValues - zabezpieczenie na start
     defaultValues: {
       walletId: walletId,
       categoryId: "",
@@ -26,22 +27,18 @@ export const useUpdateTransactionForm = (walletId: string, transactionId: string
       amount: 0,
       description: "",
       date: new Date(),
-    }
+    },
+    // WŁAŚCIWOŚĆ VALUES - klucz do wyeliminowania błędu nadpisywania!
+    // Aktualizuje formularz natychmiast, zanim CategorySelect zorientuje się, że ma puste pole.
+    values: transaction ? {
+      walletId: transaction.walletId ? String(transaction.walletId) : walletId,
+      categoryId: transaction.category?.categoryId ? String(transaction.category.categoryId) : "",
+      type: transaction.type as any,
+      amount: transaction.amount ?? 0,
+      description: transaction.description ?? "",
+      date: transaction.date ? parseISO(transaction.date) : new Date(),
+    } : undefined,
   });
-
-  // Manual reset when data arrives - more stable for subsequent opens
-  useEffect(() => {
-    if (transaction) {
-      form.reset({
-        walletId: transaction.walletId ? String(transaction.walletId) : walletId,
-        categoryId: transaction.category?.categoryId ? String(transaction.category.categoryId) : "",
-        type: transaction.type as any,
-        amount: transaction.amount ?? 0,
-        description: transaction.description ?? "",
-        date: transaction.date ? parseISO(transaction.date) : new Date(),
-      });
-    }
-  }, [transaction, form, walletId]);
 
   const onSubmit = (values: TransactionFormValues) => {
     mutate({
@@ -60,5 +57,12 @@ export const useUpdateTransactionForm = (walletId: string, transactionId: string
     });
   };
 
-  return { form, onSubmit: form.handleSubmit(onSubmit), isFetching, isUpdating, t, hasData: !!transaction };
+  return { 
+    form, 
+    onSubmit: form.handleSubmit(onSubmit), 
+    isFetching, 
+    isUpdating, 
+    t, 
+    hasData: !!transaction 
+  };
 };

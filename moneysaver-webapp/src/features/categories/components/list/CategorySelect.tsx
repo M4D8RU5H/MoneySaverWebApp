@@ -20,6 +20,7 @@ interface CategorySelectProps {
   onChange: (value: string) => void;
   placeholder?: string;
   error?: boolean;
+  autoSelect?: boolean; // Prop blokujący nadpisywanie w trybie edycji
 }
 
 export const CategorySelect = ({
@@ -28,9 +29,23 @@ export const CategorySelect = ({
   onChange,
   placeholder,
   error,
+  autoSelect = true,
 }: CategorySelectProps) => {
   const { data, isLoading } = useCategories({ type });
   const categories = data?.categories ?? [];
+
+  React.useEffect(() => {
+    if (!autoSelect) return; // W trybie edycji komponent jest głuchy na auto-wybór
+
+    if (!isLoading && categories.length > 0) {
+      const stringValue = value ? String(value) : undefined;
+      const isValid = categories.some((c) => String(c.categoryId) === stringValue);
+
+      if (!stringValue || !isValid) {
+        onChange(String(categories[0].categoryId));
+      }
+    }
+  }, [isLoading, categories, value, onChange, autoSelect]);
 
   if (isLoading) {
     return <Skeleton className="h-16 w-full rounded-xl" />;
@@ -38,10 +53,9 @@ export const CategorySelect = ({
 
   return (
     <Select 
-      // KLUCZOWE: Remontujemy komponent, gdy zmienia się typ LUB wartość.
-      // To czyści wewnętrzny stan Radixa, który blokuje wyświetlanie labela.
+      // TO JEST TEN BRAKUJĄCY KLUCZ: Wymusza odświeżenie wizualne Radixa, gdy wpadnie ID z bazy!
       key={`${type}-${value}-${categories.length}`} 
-      value={value ? String(value) : ""} 
+      value={value ? String(value) : undefined} 
       onValueChange={onChange}
     >
       <SelectTrigger

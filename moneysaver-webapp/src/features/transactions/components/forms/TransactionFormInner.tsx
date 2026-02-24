@@ -23,7 +23,14 @@ interface Props {
   isTypeDisabled?: boolean;
 }
 
-export const TransactionFormInner = ({ form, onSubmit, isPending, t, submitLabel, isTypeDisabled }: Props) => {
+export const TransactionFormInner = ({ 
+  form, 
+  onSubmit, 
+  isPending, 
+  t, 
+  submitLabel, 
+  isTypeDisabled 
+}: Props) => {
   const currentType = form.watch("type");
   const globalError = form.formState.errors.root?.message;
 
@@ -31,7 +38,6 @@ export const TransactionFormInner = ({ form, onSubmit, isPending, t, submitLabel
     <Form {...form}>
       <form onSubmit={onSubmit} className="space-y-5 p-1">
         
-        {/* Global Error Alert */}
         {globalError && (
           <div className="flex items-center gap-3 p-3 rounded-lg bg-destructive/10 text-destructive text-sm font-medium border border-destructive/20">
             <AlertCircle className="h-4 w-4" />
@@ -39,7 +45,6 @@ export const TransactionFormInner = ({ form, onSubmit, isPending, t, submitLabel
           </div>
         )}
 
-        {/* 1. Type Selection */}
         <FormField
           control={form.control}
           name="type"
@@ -65,7 +70,6 @@ export const TransactionFormInner = ({ form, onSubmit, isPending, t, submitLabel
           )}
         />
 
-        {/* 2. Amount - Updated Logic */}
         <FormField
           control={form.control}
           name="amount"
@@ -76,14 +80,13 @@ export const TransactionFormInner = ({ form, onSubmit, isPending, t, submitLabel
                 <Banknote className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
                 <Input 
                   {...fieldProps}
-                  type="text" // changed to text to control input via regex
+                  type="text"
                   inputMode="decimal" 
                   placeholder="0.00" 
                   className="pl-10 h-12 text-lg font-medium placeholder:text-muted-foreground/40 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" 
                   value={value ?? ""}
                   onChange={(e) => {
                     const val = e.target.value;
-                    // regex: allows empty, digits, optional dot, max 2 decimals
                     if (val === "" || /^\d*\.?\d{0,2}$/.test(val)) {
                       onChange(val);
                     }
@@ -95,25 +98,42 @@ export const TransactionFormInner = ({ form, onSubmit, isPending, t, submitLabel
           )}
         />
 
-        {/* 3. Wallet & Category */}
         <div className="grid grid-cols-2 gap-4">
-          <FormField control={form.control} name="walletId" render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("form.wallet.label")}</FormLabel>
-              <WalletSelect value={field.value} onChange={field.onChange} />
-              <FormMessage />
-            </FormItem>
-          )} />
-          <FormField control={form.control} name="categoryId" render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("form.category.label")}</FormLabel>
-              <CategorySelect type={currentType} value={field.value} onChange={field.onChange} />
-              <FormMessage />
-            </FormItem>
-          )} />
+          <FormField 
+            control={form.control} 
+            name="walletId" 
+            render={({ field, fieldState }) => (
+              <FormItem>
+                <FormLabel>{t("form.wallet.label")}</FormLabel>
+                <WalletSelect 
+                  value={field.value} 
+                  onChange={field.onChange} 
+                  error={!!fieldState.error}
+                  autoSelect={!isTypeDisabled}
+                />
+                <FormMessage />
+              </FormItem>
+            )} 
+          />
+          <FormField 
+            control={form.control} 
+            name="categoryId" 
+            render={({ field, fieldState }) => (
+              <FormItem>
+                <FormLabel>{t("form.category.label")}</FormLabel>
+                <CategorySelect 
+                  type={currentType} 
+                  value={field.value} 
+                  onChange={field.onChange} 
+                  error={!!fieldState.error}
+                  autoSelect={!isTypeDisabled}
+                />
+                <FormMessage />
+              </FormItem>
+            )} 
+          />
         </div>
 
-        {/* 4. Date */}
         <FormField control={form.control} name="date" render={({ field }) => (
           <FormItem>
             <FormLabel>{t("form.date.label")}</FormLabel>
@@ -122,7 +142,6 @@ export const TransactionFormInner = ({ form, onSubmit, isPending, t, submitLabel
           </FormItem>
         )} />
 
-        {/* 5. Description */}
         <FormField control={form.control} name="description" render={({ field: { value, ...fieldProps } }) => (
           <FormItem>
             <FormLabel>{t("form.description.label")}</FormLabel>
